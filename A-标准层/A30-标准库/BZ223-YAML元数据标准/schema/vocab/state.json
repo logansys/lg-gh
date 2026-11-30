@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/state/v1",
+  "title": "Logan 词表: state (域内进展态)",
+  "type": "string",
+  "enum": [
+    "pending",
+    "in_progress",
+    "paused",
+    "blocked",
+    "done",
+    "terminated",
+    "queued",
+    "running",
+    "succeeded",
+    "failed",
+    "skipped",
+    "unread",
+    "read",
+    "replied",
+    "unclassified",
+    "classified",
+    "mapped",
+    "discarded",
+    "open",
+    "closed",
+    "testing"
+  ],
+  "x-prefLabels": {
+    "pending": "待处理",
+    "in_progress": "进行中",
+    "paused": "已暂停",
+    "blocked": "受阻",
+    "done": "已完成",
+    "terminated": "已终止"
+  },
+  "x-aliases": {}
+}

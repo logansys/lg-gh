@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/publish_scope/v1",
+  "title": "Logan 词表: publish_scope (发布范围)",
+  "type": "string",
+  "enum": [
+    "server_only",
+    "client",
+    "both"
+  ],
+  "x-prefLabels": {
+    "server_only": "服务端独有，不随 A 层发布",
+    "client": "仅客户端本地",
+    "both": "随 A 层分发（默认）"
+  },
+  "x-aliases": {}
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/mail_state/v1",
+  "title": "Logan 词表: mail_state (邮件状态)",
+  "type": "string",
+  "enum": [
+    "unread",
+    "read",
+    "replied",
+    "sent",
+    "received",
+    "draft",
+    "trashed"
+  ],
+  "x-prefLabels": {
+    "unread": "未读",
+    "read": "已读",
+    "replied": "已回复",
+    "sent": "已发送",
+    "received": "已接收",
+    "draft": "草稿",
+    "trashed": "已删除"
+  },
+  "x-aliases": {}
+}

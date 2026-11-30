@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.0",
+  "instance_id": "<server|client>-<machine>",
+  "generated_at": "<YYYY-MM-DD HH:MM:SS>",
+  "entries": [
+    {
+      "skill_id": "<stable-skill-id>",
+      "authority_type": "a30_released|matter_incubating|vendor_snapshot",
+      "authority_source": "<LOGAN_ROOT-relative path or explicit local path>",
+      "source_version": "<version>",
+      "source_tree_sha256": "<sha256>",
+      "adaptations": [
+        {
+          "tool_id": "codex|workbuddy|qclaw|claude|other",
+          "runtime_path": "<tool-specific runtime path>",
+          "adapter_id": "identity|tool-specific-adapter-id",
+          "adapter_source": "<Obsidian source for adapter, optional for identity>",
+          "adapter_version": "<version>",
+          "contract_version": "<version>",
+          "runtime_tree_sha256": "<sha256>",
+          "deployment_state": "deployed_from_source",
+          "last_verified_at": "<YYYY-MM-DD HH:MM:SS>",
+          "verification_report": "<LOGAN_ROOT-relative evidence path>"
+        }
+      ]
+    }
+  ]
+}

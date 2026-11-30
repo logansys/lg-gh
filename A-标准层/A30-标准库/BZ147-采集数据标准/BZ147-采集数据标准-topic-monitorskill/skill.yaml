@@ -1,0 +1,20 @@
+﻿name: "topic-monitor"
+level: L3
+version: "1.1"
+description: "多主题定时监测——YAML配置驱动，搜索GitHub/npm，结果先归档 K02-草稿箱/收件并转交主责 K 事项"
+author: "logan-codex"
+owner: "主人"
+inputs:
+  - name: "topic"
+    type: "string"
+    required: false
+    description: "单主题ID（不传则全部执行）"
+outputs:
+  - type: "file"
+    description: "监测报告 .md 文件写入 K02-草稿箱/收件或主责 K 事项"
+dependencies: []
+triggers:
+  - type: manual
+    description: "用户提及监测/定时收集/行业信息时触发"
+  - type: schedule
+    description: "Windows 任务计划定时触发"

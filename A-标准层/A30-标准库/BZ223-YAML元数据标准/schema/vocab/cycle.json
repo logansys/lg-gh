@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/cycle/v1",
+  "title": "Logan 词表: cycle (周期类型)",
+  "type": "string",
+  "enum": [
+    "once",
+    "periodic",
+    "longterm"
+  ],
+  "x-prefLabels": {
+    "once": "一次性",
+    "periodic": "定期",
+    "longterm": "长期"
+  },
+  "x-aliases": {}
+}

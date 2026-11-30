@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/data_class/v1",
+  "title": "Logan 词表: data_class (数据分级)",
+  "type": "string",
+  "enum": [
+    "public",
+    "internal",
+    "business",
+    "sensitive",
+    "secret"
+  ],
+  "x-prefLabels": {
+    "public": "公开",
+    "internal": "内部",
+    "business": "业务",
+    "sensitive": "敏感",
+    "secret": "机密"
+  },
+  "x-aliases": {
+    "program": {
+      "data_class": "internal"
+    },
+    "server_only": {
+      "data_class": "internal",
+      "publish_scope": "server_only"
+    },
+    "mixed": {
+      "data_class": null,
+      "manual_review": true
+    }
+  }
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Logan自评审"
+  short_description: "执行证据化评审、风险验证和发布放行判断"
+  default_prompt: "使用 $logan-self-review 对目标执行独立评审并给出四态结论。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,261 @@
+﻿{
+    "config":  {
+                   "prefer_language":  "zh-CN",
+                   "relevance_first":  true,
+                   "collect_content":  true,
+                   "max_content_size_kb":  150,
+                   "min_abstract_chars":  50,
+                   "blacklist_keywords":  [
+                                              "dictatorship",
+                                              "propaganda"
+                                          ],
+                   "quality_checks":  {
+                                          "require_content":  true,
+                                          "require_abstract":  true,
+                                          "reject_empty":  true,
+                                          "reject_low_relevance":  true,
+                                          "min_keywords_matched":  1
+                                      },
+                   "translation":  {
+                                       "enabled":  true,
+                                       "fields":  [
+                                                      "title",
+                                                      "abstract",
+                                                      "description"
+                                                  ],
+                                       "keep_original":  true,
+                                       "fallback":  "mark_untranslated"
+                                   },
+                   "sorting":  {
+                                   "priority":  [
+                                                    "relevance",
+                                                    "language",
+                                                    "freshness"
+                                                ],
+                                   "chinese_boost":  true
+                               }
+               },
+    "sources":  {
+                    "github":  {
+                                   "name":  "GitHub",
+                                   "source_type":  "code",
+                                   "search_api":  "https://api.github.com/search/repositories?q={query}\u0026sort=stars\u0026order=desc\u0026per_page={per_page}",
+                                   "content_api":  "https://api.github.com/repos/{owner}/{repo}/readme",
+                                   "rate_limit_ms":  1500,
+                                   "content_rate_limit_ms":  800,
+                                   "timeout_sec":  15,
+                                   "max_per_page":  10,
+                                   "language_support":  [
+                                                            "en",
+                                                            "zh"
+                                                        ],
+                                   "enabled":  true
+                               },
+                    "pubmed":  {
+                                   "name":  "PubMed",
+                                   "source_type":  "academic",
+                                   "search_api":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed\u0026term={query}\u0026retmax={per_page}\u0026retmode=json",
+                                   "content_api":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed\u0026id={pmid}\u0026retmode=xml",
+                                   "rate_limit_ms":  1000,
+                                   "timeout_sec":  15,
+                                   "max_per_page":  10,
+                                   "language_support":  [
+                                                            "en"
+                                                        ],
+                                   "translate":  [
+                                                     "title",
+                                                     "abstract"
+                                                 ],
+                                   "enabled":  true
+                               },
+                    "arxiv":  {
+                                  "name":  "ArXiv",
+                                  "source_type":  "academic",
+                                  "search_api":  "http://export.arxiv.org/api/query?search_query=all:{query}\u0026max_results={per_page}",
+                                  "content_api":  null,
+                                  "rate_limit_ms":  3000,
+                                  "timeout_sec":  20,
+                                  "max_per_page":  10,
+                                  "language_support":  [
+                                                           "en"
+                                                       ],
+                                  "translate":  [
+                                                    "title",
+                                                    "abstract"
+                                                ],
+                                  "enabled":  true
+                              },
+                    "wikipedia":  {
+                                      "name":  "Wikipedia",
+                                      "source_type":  "encyclopedia",
+                                      "search_api":  "https://{lang}.wikipedia.org/w/api.php?action=query\u0026list=search\u0026srsearch={query}\u0026format=json\u0026srlimit={per_page}",
+                                      "content_api":  "https://{lang}.wikipedia.org/w/api.php?action=query\u0026prop=extracts\u0026exintro=1\u0026explaintext=1\u0026pageids={pageid}\u0026format=json",
+                                      "rate_limit_ms":  1000,
+                                      "timeout_sec":  15,
+                                      "max_per_page":  5,
+                                      "language_support":  [
+                                                               "zh",
+                                                               "en"
+                                                           ],
+                                      "enabled":  true,
+                                      "note":  "仅适合知识型主题"
+                                  },
+                    "web":  {
+                                "name":  "Web",
+                                "source_type":  "news",
+                                "search_api":  null,
+                                "content_api":  null,
+                                "method":  "Invoke-WebRequest via search engine scraping or direct URL",
+                                "rate_limit_ms":  2000,
+                                "timeout_sec":  20,
+                                "max_per_page":  5,
+                                "language_support":  [
+                                                         "zh",
+                                                         "en"
+                                                     ],
+                                "translate":  [
+                                                  "title",
+                                                  "summary"
+                                              ],
+                                "enabled":  true,
+                                "targets":  [
+                                                "行业案例",
+                                                "应用场景",
+                                                "成熟方案",
+                                                "新闻资讯",
+                                                "技术博客"
+                                            ],
+                                "sub_sources":  {
+                                                    "wechat":  {
+                                                                   "name":  "微信公众号",
+                                                                   "search_api":  "https://weixin.sogou.com/weixin?type=2\u0026query={query}",
+                                                                   "content_api":  null,
+                                                                   "method":  "搜狗微信搜索 → 提取标题+摘要+链接 → 可选逐篇抓取 mp.weixin.qq.com 正文",
+                                                                   "rate_limit_ms":  2000,
+                                                                   "max_per_page":  5
+                                                               }
+                                                }
+                            },
+                    "npm":  {
+                                "name":  "npm",
+                                "source_type":  "code",
+                                "search_api":  "https://registry.npmjs.org/-/v1/search?text={query}\u0026size={per_page}",
+                                "content_api":  null,
+                                "enabled":  false
+                            },
+                    "gitee":  {
+                                  "name":  "Gitee",
+                                  "enabled":  false
+                              }
+                },
+    "topics":  [
+                   {
+                       "id":  "q16",
+                       "name":  "心理疗愈",
+                       "keywords_cn":  [
+                                           "心理疗愈",
+                                           "AI心理健康",
+                                           "心理治疗",
+                                           "情绪识别",
+                                           "心理咨询AI",
+                                           "认知行为疗法",
+                                           "正念冥想AI"
+                                       ],
+                       "keywords_en":  [
+                                           "psychotherapy AI",
+                                           "mental health chatbot",
+                                           "emotion recognition deep learning",
+                                           "psychological counseling AI",
+                                           "digital therapy",
+                                           "CBT artificial intelligence"
+                                       ],
+                       "sources":  [
+                                       "pubmed",
+                                       "arxiv",
+                                       "wikipedia",
+                                       "web"
+                                   ],
+                       "web_queries":  {
+                                           "cn":  [
+                                                      "AI心理疗愈 案例",
+                                                      "心理健康AI 行业应用",
+                                                      "数字疗法 心理",
+                                                      "AI心理咨询 落地"
+                                                  ],
+                                           "en":  [
+                                                      "AI therapy case study",
+                                                      "mental health AI application",
+                                                      "digital therapeutic psychology"
+                                                  ],
+                                           "wechat_cn":  [
+                                                             "AI心理疗愈",
+                                                             "心理健康AI",
+                                                             "数字疗法",
+                                                             "AI心理咨询"
+                                                         ]
+                                       },
+      "output_dir":  "K-事项层/K02-草稿箱/收件/采集数据/心理疗愈",
+                       "max_results_per_source":  5,
+                       "relevance_threshold":  "medium",
+                       "freshness":  {
+                                         "mode":  "evergreen",
+                                         "note":  "心理疗愈知识不区分时效——经典疗法、基础理论永不过时"
+                                     },
+                       "schedule":  "paused"
+                   },
+                   {
+                       "id":  "q17",
+                       "name":  "进化监测",
+                       "keywords_cn":  [
+                                           "AI进化",
+                                           "持续学习",
+                                           "自适应系统",
+                                           "AI自我改进",
+                                           "Agent进化",
+                                           "LLM演进",
+                                           "模型更新策略"
+                                       ],
+                       "keywords_en":  [
+                                           "continual learning AI",
+                                           "self-improving AI",
+                                           "agent evolution",
+                                           "adaptive AI system",
+                                           "LLM continual pretraining",
+                                           "model updating strategy"
+                                       ],
+                       "sources":  [
+                                       "github",
+                                       "arxiv",
+                                       "web"
+                                   ],
+                       "web_queries":  {
+                                           "cn":  [
+                                                      "AI自我进化 案例",
+                                                      "大模型持续学习 行业方案",
+                                                      "AI Agent 自适应 落地",
+                                                      "模型更新 最佳实践"
+                                                  ],
+                                           "en":  [
+                                                      "AI self-improvement case study",
+                                                      "continual learning production",
+                                                      "adaptive AI deployment"
+                                                  ],
+                                           "wechat_cn":  [
+                                                             "AI自我进化",
+                                                             "大模型持续学习",
+                                                             "AI Agent 进化",
+                                                             "模型更新迭代"
+                                                         ]
+                                       },
+      "output_dir":  "K-事项层/K02-草稿箱/收件/采集数据/进化监测",
+                       "max_results_per_source":  5,
+                       "relevance_threshold":  "medium",
+                       "freshness":  {
+                                         "mode":  "timed",
+                                         "max_age_months":  6,
+                                         "note":  "进化领域时效敏感——超过6个月的文章自动降级或丢弃"
+                                     },
+                       "schedule":  "paused"
+                   }
+               ]
+}

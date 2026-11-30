@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/asset_category/v1",
+  "title": "Logan 词表: asset_category (素材分类)",
+  "type": "string",
+  "enum": [
+    "pathway",
+    "arrow",
+    "cell-element",
+    "cell",
+    "molecule",
+    "tissue",
+    "protein",
+    "receptor-ligand",
+    "channel"
+  ],
+  "x-prefLabels": {
+    "pathway": "细胞分子通路素材",
+    "arrow": "箭头素材",
+    "cell-element": "细胞元素素材",
+    "cell": "各种细胞素材",
+    "molecule": "分子素材",
+    "tissue": "人体组织素材",
+    "protein": "蛋白素材",
+    "receptor-ligand": "受体-配体素材",
+    "channel": "通道素材"
+  },
+  "x-aliases": {
+    "1、细胞分子通路素材": {
+      "asset_category": "pathway"
+    },
+    "2、箭头素材": {
+      "asset_category": "arrow"
+    },
+    "3、细胞元素素材": {
+      "asset_category": "cell-element"
+    },
+    "4、各种细胞素材": {
+      "asset_category": "cell"
+    },
+    "5、分子素材": {
+      "asset_category": "molecule"
+    },
+    "6、人体组织素材": {
+      "asset_category": "tissue"
+    },
+    "7、蛋白素材": {
+      "asset_category": "protein"
+    },
+    "8、受体-配体素材": {
+      "asset_category": "receptor-ligand"
+    },
+    "9、通道素材": {
+      "asset_category": "channel"
+    }
+  }
+}

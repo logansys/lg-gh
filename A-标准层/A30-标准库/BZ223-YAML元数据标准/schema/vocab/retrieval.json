@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/retrieval/v1",
+  "title": "Logan 词表: retrieval (检索准入)",
+  "type": "string",
+  "enum": [
+    "preferred",
+    "allowed",
+    "discouraged",
+    "excluded"
+  ],
+  "x-prefLabels": {
+    "preferred": "首选依据",
+    "allowed": "可读（默认）",
+    "discouraged": "不推荐读",
+    "excluded": "禁止默认读取"
+  },
+  "x-aliases": {}
+}

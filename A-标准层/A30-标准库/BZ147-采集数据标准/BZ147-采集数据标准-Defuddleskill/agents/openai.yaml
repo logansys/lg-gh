@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "defuddle"
+  short_description: "Extract clean markdown content from web pages using Defuddle CLI, removing clutt"
+  default_prompt: "调用 defuddle Skill"

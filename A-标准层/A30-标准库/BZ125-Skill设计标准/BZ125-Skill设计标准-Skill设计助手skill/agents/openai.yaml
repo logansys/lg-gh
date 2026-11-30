@@ -1,0 +1,6 @@
+interface:
+  display_name: "Skill设计助手"
+  short_description: "管理Logan Skill从需求到发布、升级和退役"
+  default_prompt: "使用 $skill-design-assistant 按Logan全生命周期创建或升级一个Skill。"
+policy:
+  allow_implicit_invocation: true

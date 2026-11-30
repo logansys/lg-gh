@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/mail_direction/v1",
+  "title": "Logan 词表: mail_direction (邮件方向)",
+  "type": "string",
+  "enum": [
+    "inbound",
+    "outbound",
+    "trash"
+  ],
+  "x-prefLabels": {
+    "inbound": "收件",
+    "outbound": "发件",
+    "trash": "回收"
+  },
+  "x-aliases": {}
+}

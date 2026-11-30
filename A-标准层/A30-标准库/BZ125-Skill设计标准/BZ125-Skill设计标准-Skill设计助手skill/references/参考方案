@@ -1,0 +1,49 @@
+---
+title: "方案1-Codex skill-creator"
+source: "Codex官方内置"
+type: 参考方案
+collected: "2026-07-08"
+---
+# 方案1：Codex skill-creator（官方标准）
+
+## 来源
+Codex CLI 内置的系统级 Skill，位于 `~/.codex/skills/.system/skill-creator/`
+
+## 核心理念
+
+1. **渐进披露**（Progressive Disclosure）：三层加载
+   - 元数据层（name+description）：始终在上下文，~100词
+   - SKILL.md 正文：触发后加载，<5k词
+   - 打包资源：按需加载，无限制
+
+2. **自由度分级**：高/中/低三级
+   - 高：文本指令，多方案均可
+   - 中：伪代码或参数化脚本
+   - 低：精确脚本，少量参数
+
+3. **简洁优先**：假设 AI 已经很聪明，只加 AI 不知道的内容
+
+## Skill 结构
+
+```
+skill-name/
+├── SKILL.md              ← 必需。YAML(name+description)+Markdown指令
+├── agents/openai.yaml    ← 推荐。UI元数据
+├── scripts/              ← 可执行脚本
+├── references/           ← 参考文档（按需加载）
+└── assets/               ← 输出模板/图标/字体
+```
+
+## 禁止内容
+README.md、CHANGELOG.md、INSTALLATION_GUIDE.md 等辅助文档。
+
+## 创建流程（6步）
+1. 理解需求（场景+示例）
+2. 规划资源（scripts/references/assets）
+3. 初始化目录（脚本生成骨架）
+4. 编写 SKILL.md（frontmatter+body）
+5. 验证（quick_validate.py）
+6. 迭代（前向测试+改进）
+
+## 对 Logan 的参考价值
+★★★★★ 核心参考。渐进披露、自由度分级、简洁优先 三条原则直接可用。

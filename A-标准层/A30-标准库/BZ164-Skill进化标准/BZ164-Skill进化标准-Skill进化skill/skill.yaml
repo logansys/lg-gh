@@ -1,0 +1,22 @@
+﻿name: "Skill进化"
+level: L3
+version: "0.1"
+description: "定期扫描外部Skill生态，匹配问题记录，生成升级建议"
+author: "logan-codex-260704"
+owner: "主人"
+inputs:
+  - name: target_skill
+    type: string
+    required: false
+    description: "指定Skill名，为空则扫描全部"
+outputs:
+  - type: report
+    description: "扫描报告+升级建议"
+dependencies:
+  - skill: "web_search"
+    version: ">=0.1"
+triggers:
+  - type: manual
+    description: "#进化扫描 或 #进化 [Skill名]"
+  - type: schedule
+    description: "每周自动触发（L4-L5）/ 每两周（L3）/ 每月（L1-L2）"

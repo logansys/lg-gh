@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "instance_id": "<instance-id>",
+  "instance_role": "server|client",
+  "authority_instance": "logan",
+  "fail_closed_on_missing": true,
+  "roles": {
+    "owner_identity_profile": {
+      "semantic_name": "主人身份与稳定偏好",
+      "source_ref": "Logan 的 JY01",
+      "path": "<relative-path-to-current-instance-document>",
+      "sha256": "<sha256>"
+    },
+    "agent_relationship_roles": {
+      "semantic_name": "Agent 关系与角色",
+      "source_ref": "Logan 的 JY02",
+      "path": "<relative-path-to-current-instance-document>",
+      "sha256": "<sha256>"
+    }
+  },
+  "registries": {
+    "item_registry": "K-事项层/K20-事项注册/事项注册表-Item-Registry.md"
+  },
+  "capabilities": {
+    "canonical_paths_verified": false
+  }
+}

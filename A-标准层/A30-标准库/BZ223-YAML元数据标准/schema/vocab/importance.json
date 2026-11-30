@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/importance/v1",
+  "title": "Logan 词表: importance (重要度)",
+  "type": "string",
+  "enum": [
+    "core",
+    "high",
+    "medium",
+    "low"
+  ],
+  "x-prefLabels": {
+    "core": "核心",
+    "high": "高",
+    "medium": "中",
+    "low": "低"
+  },
+  "x-aliases": {
+    "critical": {
+      "importance": "core"
+    },
+    "🔴": {
+      "importance": "core"
+    },
+    "🔴 高": {
+      "importance": "core"
+    },
+    "高": {
+      "importance": "high"
+    },
+    "high": {
+      "importance": "high"
+    },
+    "中": {
+      "importance": "medium"
+    },
+    "medium": {
+      "importance": "medium"
+    },
+    "🟡": {
+      "importance": "medium"
+    }
+  }
+}

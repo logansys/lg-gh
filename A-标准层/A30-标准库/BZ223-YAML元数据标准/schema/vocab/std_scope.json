@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/std_scope/v1",
+  "title": "Logan 词表: std_scope (标准范围)",
+  "type": "string",
+  "enum": [
+    "global",
+    "local"
+  ],
+  "x-prefLabels": {
+    "global": "通用标准（A 层）",
+    "local": "事项本地标准（K 层）"
+  },
+  "x-aliases": {
+    "通用": {
+      "std_scope": "global"
+    },
+    "本地": {
+      "std_scope": "local"
+    },
+    "本地化": {
+      "std_scope": "local"
+    }
+  }
+}

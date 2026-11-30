@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/record_type/v1",
+  "title": "Logan 词表: record_type (运行记录类型)",
+  "type": "string",
+  "enum": [
+    "execution",
+    "operation",
+    "obstacle",
+    "evaluation",
+    "review",
+    "release",
+    "version",
+    "snapshot"
+  ],
+  "x-prefLabels": {
+    "execution": "执行日志",
+    "operation": "操作日志",
+    "obstacle": "障碍记录",
+    "evaluation": "评估报告",
+    "review": "评审报告",
+    "release": "发布记录",
+    "version": "版本记录",
+    "snapshot": "历史快照"
+  },
+  "x-aliases": {
+    "障碍": {
+      "record_type": "obstacle"
+    },
+    "执行日志": {
+      "record_type": "execution"
+    },
+    "操作日志": {
+      "record_type": "operation"
+    },
+    "版本发布与升级记录": {
+      "record_type": "release"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/layer/v1",
+  "title": "Logan 词表: layer (归属层)",
+  "type": "string",
+  "enum": [
+    "A",
+    "K"
+  ],
+  "x-prefLabels": {
+    "A": "标准层",
+    "K": "事项层"
+  },
+  "x-aliases": {
+    "B": {
+      "layer": "A"
+    },
+    "F": {
+      "layer": "K"
+    },
+    "H": {
+      "layer": "K"
+    },
+    "Q": {
+      "layer": "K"
+    },
+    "S": {
+      "layer": "K"
+    },
+    "T": {
+      "layer": "K"
+    },
+    "U": {
+      "layer": "K"
+    },
+    "V": {
+      "layer": "K"
+    },
+    "Y": {
+      "layer": "K"
+    },
+    "Z": {
+      "layer": "K"
+    }
+  }
+}

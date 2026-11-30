@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/status/v1",
+  "title": "Logan 词表: status (对象生命周期)",
+  "type": "string",
+  "enum": [
+    "draft",
+    "review",
+    "active",
+    "deprecated",
+    "archived",
+    "terminated"
+  ],
+  "x-prefLabels": {
+    "draft": "起草中",
+    "review": "评审中",
+    "active": "生效",
+    "deprecated": "已弃用",
+    "archived": "已归档",
+    "terminated": "已终止"
+  },
+  "x-aliases": {
+    "current": {
+      "status": "active"
+    },
+    "stable": {
+      "status": "active"
+    },
+    "现行": {
+      "status": "active"
+    },
+    "accepted": {
+      "status": "active"
+    },
+    "resolved": {
+      "status": "active"
+    },
+    "已存档": {
+      "status": "archived"
+    },
+    "absorbed": {
+      "status": "archived"
+    },
+    "草案": {
+      "status": "draft"
+    },
+    "草稿": {
+      "status": "draft"
+    },
+    "proposed": {
+      "status": "review"
+    },
+    "candidate": {
+      "status": "review",
+      "stage": "incubation"
+    },
+    "passed": {
+      "status": "active",
+      "result": "passed"
+    },
+    "评审通过（待主人授权）": {
+      "status": "review",
+      "result": "passed"
+    },
+    "待主人审核": {
+      "status": "review"
+    },
+    "待主人裁定": {
+      "status": "review"
+    },
+    "待审阅": {
+      "status": "review"
+    },
+    "进行中": {
+      "state": "in_progress"
+    },
+    "in_progress": {
+      "state": "in_progress"
+    },
+    "评估中": {
+      "state": "in_progress"
+    },
+    "testing": {
+      "state": "testing"
+    },
+    "待归类": {
+      "state": "unclassified"
+    },
+    "已归类": {
+      "state": "classified"
+    },
+    "unread": {
+      "mail_state": "unread"
+    },
+    "sent": {
+      "mail_state": "sent"
+    },
+    "received": {
+      "mail_state": "received"
+    },
+    "completed": {
+      "state": "done"
+    },
+    "已完成": {
+      "state": "done"
+    },
+    "closed": {
+      "state": "done"
+    },
+    "open": {
+      "state": "open"
+    },
+    "pending": {
+      "state": "pending"
+    },
+    "paused": {
+      "state": "paused"
+    },
+    "cancelled": {
+      "status": "terminated"
+    },
+    "abolished": {
+      "status": "terminated"
+    },
+    "素材库": {
+      "status": "active"
+    },
+    "已终止": {
+      "status": "terminated"
+    },
+    "retired": {
+      "status": "terminated"
+    },
+    "待审核": {
+      "status": "review"
+    },
+    "待评估": {
+      "status": "review"
+    },
+    "待填": {
+      "status": "draft"
+    },
+    "设计定稿（待主人批准）": {
+      "status": "review"
+    },
+    "共识已达成": {
+      "status": "review"
+    },
+    "孵化中（待同步服务端）": {
+      "status": "review",
+      "stage": "incubation"
+    },
+    "孵化中（v3 待同步服务端）": {
+      "status": "review",
+      "stage": "incubation"
+    },
+    "孵化中（v3.2 待同步服务端）": {
+      "status": "review",
+      "stage": "incubation"
+    },
+    "孵化中（v3.3 待同步服务端）": {
+      "status": "review",
+      "stage": "incubation"
+    },
+    "upgraded": {
+      "status": "active"
+    },
+    "success": {
+      "status": "active",
+      "result": "passed"
+    },
+    "已暂停": {
+      "state": "paused"
+    },
+    "待处理": {
+      "state": "pending"
+    },
+    "待执行": {
+      "state": "pending"
+    },
+    "待分析": {
+      "state": "pending"
+    },
+    "待办": {
+      "state": "pending"
+    },
+    "complete": {
+      "state": "done"
+    },
+    "已执行": {
+      "state": "done"
+    },
+    "fixed": {
+      "state": "done"
+    },
+    "read": {
+      "mail_state": "read"
+    },
+    "open（Windows 侧未复现）": {
+      "state": "open"
+    }
+  }
+}

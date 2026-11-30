@@ -1,0 +1,17 @@
+{
+  "product": "Logan",
+  "release_version": "1.2.3-rc.2",
+  "release_id": "FB129",
+  "release_type": "compatibility",
+  "source_manifest_version": "8.03",
+  "client_sync_index_version": "1.153",
+  "structure_contract_version": "1.11",
+  "item_architecture": "K30-flat",
+  "built_at": "2026-11-24 15:28",
+  "payload_root": "A-标准层",
+  "package_manifest": "_package-manifest.json",
+  "bootstrap": {
+    "windows": "bootstrap/Install-LoganClient.ps1",
+    "posix": "bootstrap/Install-LoganClient.sh"
+  }
+}

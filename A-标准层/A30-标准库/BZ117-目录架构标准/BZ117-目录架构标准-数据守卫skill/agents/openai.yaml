@@ -1,0 +1,17 @@
+﻿id: sk110-data-guard
+name: data-guard
+name_zh: 数据守卫
+description: "Logan文件系统守卫——任何写操作前自动预检编号冲突、强制UTF-8BOM编码、记录操作日志、重命名时联动更新引用"
+model: gpt-5.2
+tool: shell_command
+trigger: auto
+trigger_on: [file_create, file_write, file_rename, file_delete]
+config:
+  enforce_encoding: true
+  enforce_unique_id: true
+  enforce_naming: true
+  auto_log: true
+  scan_on_startup: false
+created: "2026-07-08 06:30"
+creator: logan-codex
+commander: logan-nh

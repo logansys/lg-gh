@@ -1,0 +1,1541 @@
+{
+  "apiVersion": "logan/v1",
+  "generatedBy": "scripts/build-artifacts.py",
+  "layers": {
+    "A": "标准层",
+    "K": "事项层"
+  },
+  "fields": [
+    {
+      "name": "$schema",
+      "tier": "L1",
+      "type": "string",
+      "obsidian": "Text",
+      "note": "JSON Schema 关联路径，供编辑器实时校验"
+    },
+    {
+      "name": "apiVersion",
+      "tier": "L1",
+      "const": "logan/v1",
+      "required": true,
+      "obsidian": "Text",
+      "note": "信封结构版本"
+    },
+    {
+      "name": "kind",
+      "tier": "L1",
+      "ref": "kind",
+      "required": true,
+      "obsidian": "Text",
+      "note": "对象类型（受控）"
+    },
+    {
+      "name": "profile",
+      "tier": "L1",
+      "type": "string",
+      "pattern": "^logan/[a-z_]+@\\d+\\.\\d+\\.\\d+$",
+      "required": true,
+      "obsidian": "Text",
+      "note": "kind 内约束版本"
+    },
+    {
+      "name": "id",
+      "tier": "L1",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$",
+      "required": true,
+      "obsidian": "Text",
+      "note": "稳定身份，不可变，不承载分类"
+    },
+    {
+      "name": "title",
+      "tier": "L1",
+      "type": "string",
+      "required": true,
+      "obsidian": "Text",
+      "note": "显示标题，可修改"
+    },
+    {
+      "name": "status",
+      "tier": "L1",
+      "ref": "status",
+      "required": true,
+      "obsidian": "Text",
+      "note": "对象生命周期（受控）"
+    },
+    {
+      "name": "version",
+      "tier": "L1",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "required": true,
+      "obsidian": "Text",
+      "note": "SemVer 三段"
+    },
+    {
+      "name": "created",
+      "tier": "L1",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$",
+      "required": true,
+      "obsidian": "Date & time",
+      "note": "文档建立时间"
+    },
+    {
+      "name": "updated",
+      "tier": "L1",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$",
+      "required": true,
+      "obsidian": "Date & time",
+      "note": "最后修改时间"
+    },
+    {
+      "name": "creator",
+      "tier": "L1",
+      "type": "string",
+      "required": true,
+      "obsidian": "Text",
+      "note": "创建者标识"
+    },
+    {
+      "name": "owner",
+      "tier": "L1",
+      "type": "string",
+      "required": true,
+      "obsidian": "Text",
+      "note": "所有者"
+    },
+    {
+      "name": "layer",
+      "tier": "L1",
+      "ref": "layer",
+      "required": true,
+      "obsidian": "Text",
+      "note": "归属层（受控）"
+    },
+    {
+      "name": "data_class",
+      "tier": "L1",
+      "ref": "data_class",
+      "required": true,
+      "obsidian": "Text",
+      "note": "数据分级（受控）"
+    },
+    {
+      "name": "manager",
+      "tier": "L1",
+      "type": "string",
+      "obsidian": "Text",
+      "note": "维护者"
+    },
+    {
+      "name": "name",
+      "tier": "L1",
+      "type": "string",
+      "obsidian": "Text",
+      "note": "机器可读 slug，注册表键"
+    },
+    {
+      "name": "description",
+      "tier": "L1",
+      "type": "string",
+      "maxLength": 200,
+      "obsidian": "Text",
+      "note": "摘要，超出写正文"
+    },
+    {
+      "name": "aliases",
+      "tier": "L1",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "obsidian": "List",
+      "note": "Obsidian 原生保留名"
+    },
+    {
+      "name": "cssclasses",
+      "tier": "L1",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "obsidian": "List",
+      "note": "Obsidian 原生保留名"
+    },
+    {
+      "name": "tags",
+      "tier": "L1",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "obsidian": "Tags",
+      "note": "Obsidian 专用 Tags 类型"
+    },
+    {
+      "name": "domain",
+      "tier": "L2",
+      "type": "string",
+      "obsidian": "Text",
+      "note": "领域概念；禁止写路径"
+    },
+    {
+      "name": "level",
+      "tier": "L2",
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "obsidian": "Text",
+      "note": "层级"
+    },
+    {
+      "name": "constraint",
+      "tier": "L2",
+      "ref": "constraint",
+      "obsidian": "Text",
+      "note": "约束力；kind=standard 必填"
+    },
+    {
+      "name": "importance",
+      "tier": "L2",
+      "ref": "importance",
+      "obsidian": "Text"
+    },
+    {
+      "name": "confidence",
+      "tier": "L2",
+      "ref": "confidence",
+      "obsidian": "Text"
+    },
+    {
+      "name": "state",
+      "tier": "L2",
+      "ref": "state",
+      "obsidian": "Text",
+      "note": "域内进展态（按 kind 取子集）"
+    },
+    {
+      "name": "result",
+      "tier": "L2",
+      "ref": "result",
+      "obsidian": "Text",
+      "note": "判定结论"
+    },
+    {
+      "name": "stage",
+      "tier": "L2",
+      "ref": "stage",
+      "obsidian": "Text",
+      "note": "孵化/开发阶段"
+    },
+    {
+      "name": "cycle",
+      "tier": "L2",
+      "ref": "cycle",
+      "obsidian": "Text"
+    },
+    {
+      "name": "upgrade_target",
+      "tier": "L2",
+      "type": "string",
+      "obsidian": "Text",
+      "note": "事项内孵化候选的目标 A 层编号"
+    },
+    {
+      "name": "retrieval",
+      "tier": "L2",
+      "ref": "retrieval",
+      "obsidian": "Text",
+      "note": "检索准入：AI 默认可否读取"
+    },
+    {
+      "name": "publish_scope",
+      "tier": "L2",
+      "ref": "publish_scope",
+      "obsidian": "Text",
+      "note": "发布范围：是否随 A 层分发给客户端"
+    },
+    {
+      "name": "std_scope",
+      "tier": "L2",
+      "ref": "std_scope",
+      "obsidian": "Text",
+      "note": "标准范围：A 层通用或 K 层事项本地"
+    },
+    {
+      "name": "superseded_by",
+      "tier": "L2",
+      "type": "string",
+      "obsidian": "Text",
+      "note": "替代本文档的对象 id"
+    },
+    {
+      "name": "superseded_at",
+      "tier": "L2",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$",
+      "obsidian": "Date & time",
+      "note": "被取代时间"
+    },
+    {
+      "name": "retrieval_note",
+      "tier": "L2",
+      "type": "string",
+      "maxLength": 200,
+      "obsidian": "Text",
+      "note": "降级/排除理由"
+    },
+    {
+      "name": "owner_item",
+      "tier": "L2",
+      "type": "string",
+      "obsidian": "Text",
+      "note": "归属事项 SX 编号；仅 K 层本地标准必填"
+    },
+    {
+      "name": "project_scope",
+      "tier": "L2",
+      "enum": [
+        "global",
+        "project",
+        "shared"
+      ],
+      "obsidian": "Text",
+      "note": "项目作用域：全局/单项目/显式共享"
+    },
+    {
+      "name": "project_ids",
+      "tier": "L2",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "obsidian": "List",
+      "note": "适用项目 ID；project 必须 1 个，shared 至少 2 个"
+    },
+    {
+      "name": "cross_project_access",
+      "tier": "L2",
+      "enum": [
+        "allow",
+        "explicit-only",
+        "deny"
+      ],
+      "obsidian": "Text",
+      "note": "其他项目默认访问策略"
+    },
+    {
+      "name": "summary_only",
+      "tier": "L2",
+      "type": "boolean",
+      "obsidian": "Checkbox",
+      "note": "其他项目仅可读取汇总，不可展开原件"
+    },
+    {
+      "name": "period",
+      "tier": "L2",
+      "type": "string",
+      "obsidian": "Text",
+      "note": "周期表达式"
+    },
+    {
+      "name": "occurred_at",
+      "tier": "L2",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$",
+      "obsidian": "Date & time",
+      "note": "事件发生时间"
+    },
+    {
+      "name": "labels",
+      "tier": "L2",
+      "type": "object",
+      "obsidian": "(不编辑)",
+      "note": "冷字段：机器用键值对"
+    },
+    {
+      "name": "annotations",
+      "tier": "L2",
+      "type": "object",
+      "obsidian": "(不编辑)",
+      "note": "冷字段：外部系统引用，键形如 a/b"
+    },
+    {
+      "name": "relations",
+      "tier": "L2",
+      "type": "array",
+      "obsidian": "(不编辑)",
+      "note": "冷字段：关系对象数组",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "target"
+        ],
+        "properties": {
+          "type": {
+            "$vocab": "relation-type"
+          },
+          "target": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "provenance",
+      "tier": "L2",
+      "type": "object",
+      "obsidian": "(不编辑)",
+      "note": "冷字段：血缘",
+      "properties": {
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "generated_by": {
+          "type": "string"
+        },
+        "attributed_to": {
+          "type": "string"
+        }
+      }
+    }
+  ],
+  "kinds": {
+    "standard": {
+      "title": "标准",
+      "layers": [
+        "A",
+        "K"
+      ],
+      "prefix": "BZ / LS",
+      "required": [
+        "constraint"
+      ],
+      "optional": []
+    },
+    "layer_spec": {
+      "title": "层规范",
+      "layers": [
+        "A"
+      ],
+      "prefix": "",
+      "required": [],
+      "optional": [
+        "layer_spec_ref"
+      ]
+    },
+    "skill": {
+      "title": "Skill",
+      "layers": [
+        "A"
+      ],
+      "prefix": "SK",
+      "required": [
+        "contract_version",
+        "skill_id"
+      ],
+      "optional": [
+        "skill_trigger"
+      ]
+    },
+    "capability": {
+      "title": "能力",
+      "layers": [
+        "A"
+      ],
+      "prefix": "NL",
+      "required": [
+        "source_standard_id"
+      ],
+      "optional": [
+        "capability_scope"
+      ]
+    },
+    "template": {
+      "title": "模板",
+      "layers": [
+        "A"
+      ],
+      "prefix": "",
+      "required": [
+        "template_of"
+      ],
+      "optional": [
+        "source_standard_id",
+        "source_standard_ref",
+        "source_standard_title"
+      ]
+    },
+    "registry": {
+      "title": "注册表",
+      "layers": [
+        "A",
+        "K"
+      ],
+      "prefix": "",
+      "required": [
+        "registry_scope"
+      ],
+      "optional": [
+        "registry_count"
+      ]
+    },
+    "nav": {
+      "title": "导航",
+      "layers": [
+        "A",
+        "K"
+      ],
+      "prefix": "",
+      "required": [
+        "nav_scope"
+      ],
+      "optional": []
+    },
+    "report": {
+      "title": "报告",
+      "layers": [
+        "K"
+      ],
+      "prefix": "",
+      "required": [
+        "report_type"
+      ],
+      "optional": [
+        "report_period",
+        "report_target"
+      ]
+    },
+    "log": {
+      "title": "日志",
+      "layers": [
+        "K"
+      ],
+      "prefix": "",
+      "required": [
+        "log_type"
+      ],
+      "optional": [
+        "run_id"
+      ]
+    },
+    "item": {
+      "title": "事项",
+      "layers": [
+        "K"
+      ],
+      "prefix": "SX",
+      "required": [
+        "item_type",
+        "state"
+      ],
+      "optional": [
+        "child_refs",
+        "framework_refs",
+        "parent_ref",
+        "related_refs"
+      ]
+    },
+    "framework": {
+      "title": "框架",
+      "layers": [
+        "K"
+      ],
+      "prefix": "SX",
+      "required": [
+        "framework_goal"
+      ],
+      "optional": [
+        "child_refs",
+        "framework_refs"
+      ]
+    },
+    "comm_record": {
+      "title": "沟通记录",
+      "layers": [
+        "K"
+      ],
+      "prefix": "",
+      "required": [
+        "item_ref"
+      ],
+      "optional": [
+        "session_ref",
+        "turn_ref"
+      ]
+    },
+    "asset": {
+      "title": "素材",
+      "layers": [
+        "K"
+      ],
+      "prefix": "",
+      "required": [
+        "asset_category",
+        "asset_file",
+        "resource_kind"
+      ],
+      "optional": [
+        "cover",
+        "editable",
+        "embedded_image_count",
+        "group_count",
+        "source_file",
+        "text_count",
+        "viewbox"
+      ]
+    },
+    "input_item": {
+      "title": "输入内容",
+      "layers": [
+        "K"
+      ],
+      "prefix": "SR",
+      "required": [
+        "input_classification",
+        "input_type"
+      ],
+      "optional": [
+        "candidate_sx",
+        "classification_basis",
+        "classification_confidence",
+        "original_filename",
+        "original_path",
+        "source_batch",
+        "source_format",
+        "source_layer",
+        "target_sx"
+      ]
+    },
+    "session_archive": {
+      "title": "会话存档",
+      "layers": [
+        "K"
+      ],
+      "prefix": "",
+      "required": [
+        "ai_tool",
+        "archive_complete",
+        "archive_date",
+        "archive_generated_at",
+        "commander",
+        "content_hash",
+        "extractor",
+        "format",
+        "last_byte_offset",
+        "message_count",
+        "message_timezone",
+        "originator",
+        "parent_standard",
+        "schema_version",
+        "session_id",
+        "source",
+        "source_confidence",
+        "source_jsonl_path",
+        "source_thread_id"
+      ],
+      "optional": [
+        "archive_date_basis",
+        "assistant_count",
+        "excluded_technical_count",
+        "export_time",
+        "original_create_time",
+        "scope",
+        "session_source",
+        "tool_call_count",
+        "user_count"
+      ]
+    },
+    "memory": {
+      "title": "记忆",
+      "layers": [
+        "K"
+      ],
+      "prefix": "JY",
+      "required": [
+        "confidence",
+        "importance"
+      ],
+      "optional": [
+        "session_ref",
+        "source_session",
+        "source_topic"
+      ]
+    },
+    "run_record": {
+      "title": "运行记录",
+      "layers": [
+        "K"
+      ],
+      "prefix": "YX",
+      "required": [
+        "record_type",
+        "run_id"
+      ],
+      "optional": [
+        "agent",
+        "operation",
+        "recurrence_count",
+        "run_result",
+        "target"
+      ]
+    },
+    "mail_record": {
+      "title": "邮件记录",
+      "layers": [
+        "K"
+      ],
+      "prefix": "YJ",
+      "required": [
+        "mail_direction",
+        "mail_id",
+        "mail_state"
+      ],
+      "optional": [
+        "mail_from",
+        "mail_has_attachments",
+        "mail_message_id",
+        "mail_source_path",
+        "mail_subject",
+        "mail_thread_id",
+        "mail_to"
+      ]
+    },
+    "config": {
+      "title": "配置",
+      "layers": [
+        "K"
+      ],
+      "prefix": "JC",
+      "required": [
+        "config_scope"
+      ],
+      "optional": [
+        "agent",
+        "last_message_id",
+        "last_sync",
+        "pending_reminders",
+        "processed_ids"
+      ]
+    },
+    "release": {
+      "title": "发布",
+      "layers": [
+        "K"
+      ],
+      "prefix": "L",
+      "required": [
+        "release_version",
+        "target_client"
+      ],
+      "optional": [
+        "manifest_ref",
+        "release_channel"
+      ]
+    }
+  },
+  "vocabularies": {
+    "kind": {
+      "values": [
+        "standard",
+        "layer_spec",
+        "skill",
+        "capability",
+        "template",
+        "registry",
+        "nav",
+        "report",
+        "log",
+        "item",
+        "framework",
+        "comm_record",
+        "asset",
+        "input_item",
+        "session_archive",
+        "memory",
+        "run_record",
+        "mail_record",
+        "config",
+        "release"
+      ],
+      "labels": {
+        "standard": "标准",
+        "layer_spec": "层规范",
+        "skill": "Skill",
+        "capability": "能力",
+        "template": "模板",
+        "registry": "注册表",
+        "nav": "导航",
+        "report": "报告",
+        "log": "日志",
+        "item": "事项",
+        "framework": "框架",
+        "comm_record": "沟通记录",
+        "asset": "素材",
+        "input_item": "输入内容",
+        "session_archive": "会话存档",
+        "memory": "记忆",
+        "run_record": "运行记录",
+        "mail_record": "邮件记录",
+        "config": "配置",
+        "release": "发布"
+      },
+      "aliases": {}
+    },
+    "layer": {
+      "values": [
+        "A",
+        "K"
+      ],
+      "labels": {
+        "A": "标准层",
+        "K": "事项层"
+      },
+      "aliases": {
+        "B": {
+          "layer": "A"
+        },
+        "F": {
+          "layer": "K"
+        },
+        "H": {
+          "layer": "K"
+        },
+        "Q": {
+          "layer": "K"
+        },
+        "S": {
+          "layer": "K"
+        },
+        "T": {
+          "layer": "K"
+        },
+        "U": {
+          "layer": "K"
+        },
+        "V": {
+          "layer": "K"
+        },
+        "Y": {
+          "layer": "K"
+        },
+        "Z": {
+          "layer": "K"
+        }
+      }
+    },
+    "status": {
+      "values": [
+        "draft",
+        "review",
+        "active",
+        "deprecated",
+        "archived",
+        "terminated"
+      ],
+      "labels": {
+        "draft": "起草中",
+        "review": "评审中",
+        "active": "生效",
+        "deprecated": "已弃用",
+        "archived": "已归档",
+        "terminated": "已终止"
+      },
+      "aliases": {
+        "current": {
+          "status": "active"
+        },
+        "stable": {
+          "status": "active"
+        },
+        "现行": {
+          "status": "active"
+        },
+        "accepted": {
+          "status": "active"
+        },
+        "resolved": {
+          "status": "active"
+        },
+        "已存档": {
+          "status": "archived"
+        },
+        "absorbed": {
+          "status": "archived"
+        },
+        "草案": {
+          "status": "draft"
+        },
+        "草稿": {
+          "status": "draft"
+        },
+        "proposed": {
+          "status": "review"
+        },
+        "candidate": {
+          "status": "review",
+          "stage": "incubation"
+        },
+        "passed": {
+          "status": "active",
+          "result": "passed"
+        },
+        "评审通过（待主人授权）": {
+          "status": "review",
+          "result": "passed"
+        },
+        "待主人审核": {
+          "status": "review"
+        },
+        "待主人裁定": {
+          "status": "review"
+        },
+        "待审阅": {
+          "status": "review"
+        },
+        "进行中": {
+          "state": "in_progress"
+        },
+        "in_progress": {
+          "state": "in_progress"
+        },
+        "评估中": {
+          "state": "in_progress"
+        },
+        "testing": {
+          "state": "testing"
+        },
+        "待归类": {
+          "state": "unclassified"
+        },
+        "已归类": {
+          "state": "classified"
+        },
+        "unread": {
+          "mail_state": "unread"
+        },
+        "sent": {
+          "mail_state": "sent"
+        },
+        "received": {
+          "mail_state": "received"
+        },
+        "completed": {
+          "state": "done"
+        },
+        "已完成": {
+          "state": "done"
+        },
+        "closed": {
+          "state": "done"
+        },
+        "open": {
+          "state": "open"
+        },
+        "pending": {
+          "state": "pending"
+        },
+        "paused": {
+          "state": "paused"
+        },
+        "cancelled": {
+          "status": "terminated"
+        },
+        "abolished": {
+          "status": "terminated"
+        },
+        "素材库": {
+          "status": "active"
+        },
+        "已终止": {
+          "status": "terminated"
+        },
+        "retired": {
+          "status": "terminated"
+        },
+        "待审核": {
+          "status": "review"
+        },
+        "待评估": {
+          "status": "review"
+        },
+        "待填": {
+          "status": "draft"
+        },
+        "设计定稿（待主人批准）": {
+          "status": "review"
+        },
+        "共识已达成": {
+          "status": "review"
+        },
+        "孵化中（待同步服务端）": {
+          "status": "review",
+          "stage": "incubation"
+        },
+        "孵化中（v3 待同步服务端）": {
+          "status": "review",
+          "stage": "incubation"
+        },
+        "孵化中（v3.2 待同步服务端）": {
+          "status": "review",
+          "stage": "incubation"
+        },
+        "孵化中（v3.3 待同步服务端）": {
+          "status": "review",
+          "stage": "incubation"
+        },
+        "upgraded": {
+          "status": "active"
+        },
+        "success": {
+          "status": "active",
+          "result": "passed"
+        },
+        "已暂停": {
+          "state": "paused"
+        },
+        "待处理": {
+          "state": "pending"
+        },
+        "待执行": {
+          "state": "pending"
+        },
+        "待分析": {
+          "state": "pending"
+        },
+        "待办": {
+          "state": "pending"
+        },
+        "complete": {
+          "state": "done"
+        },
+        "已执行": {
+          "state": "done"
+        },
+        "fixed": {
+          "state": "done"
+        },
+        "read": {
+          "mail_state": "read"
+        },
+        "open（Windows 侧未复现）": {
+          "state": "open"
+        }
+      }
+    },
+    "state": {
+      "values": [
+        "pending",
+        "in_progress",
+        "paused",
+        "blocked",
+        "done",
+        "terminated",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "skipped",
+        "unread",
+        "read",
+        "replied",
+        "unclassified",
+        "classified",
+        "mapped",
+        "discarded",
+        "open",
+        "closed",
+        "testing"
+      ],
+      "labels": {
+        "pending": "待处理",
+        "in_progress": "进行中",
+        "paused": "已暂停",
+        "blocked": "受阻",
+        "done": "已完成",
+        "terminated": "已终止"
+      },
+      "aliases": {}
+    },
+    "result": {
+      "values": [
+        "passed",
+        "failed",
+        "partial",
+        "pending",
+        "not_applicable"
+      ],
+      "labels": {
+        "passed": "通过",
+        "failed": "未通过",
+        "partial": "部分通过",
+        "pending": "待判定",
+        "not_applicable": "不适用"
+      },
+      "aliases": {
+        "success": {
+          "result": "passed"
+        }
+      }
+    },
+    "relation-type": {
+      "values": [
+        "derives-from",
+        "generated-by",
+        "attributed-to",
+        "depends-on",
+        "part-of",
+        "contains",
+        "implements",
+        "instance-of",
+        "template-of",
+        "supersedes",
+        "superseded-by",
+        "relates-to",
+        "references",
+        "source-of",
+        "documents",
+        "blocks",
+        "blocked-by",
+        "supplies",
+        "supplied-by",
+        "reuses",
+        "reused-by",
+        "conflicts-with",
+        "duplicates"
+      ],
+      "labels": {
+        "depends-on": "依赖",
+        "supersedes": "取代",
+        "part-of": "属于",
+        "contains": "包含",
+        "template-of": "模板母体",
+        "derives-from": "派生自",
+        "generated-by": "生成自",
+        "attributed-to": "归属",
+        "implements": "实现",
+        "instance-of": "实例化于",
+        "relates-to": "相关",
+        "references": "引用",
+        "source-of": "来源",
+        "documents": "记载",
+        "blocks": "阻塞",
+        "blocked-by": "被阻塞",
+        "supplies": "供给",
+        "supplied-by": "被供给",
+        "reuses": "复用",
+        "reused-by": "被复用",
+        "conflicts-with": "冲突",
+        "duplicates": "重复"
+      },
+      "aliases": {
+        "depends_on": {
+          "relation-type": "depends-on"
+        },
+        "depended_by": {
+          "relation-type": "depends-on",
+          "reverse": true
+        },
+        "related_standards": {
+          "relation-type": "relates-to"
+        },
+        "related_skill": {
+          "relation-type": "relates-to"
+        },
+        "related_topic": {
+          "relation-type": "relates-to"
+        },
+        "related_matter": {
+          "relation-type": "relates-to"
+        },
+        "related_refs": {
+          "relation-type": "relates-to"
+        },
+        "supersedes": {
+          "relation-type": "supersedes"
+        },
+        "parent_ref": {
+          "relation-type": "part-of"
+        },
+        "parent_standard": {
+          "relation-type": "depends-on"
+        }
+      }
+    },
+    "data_class": {
+      "values": [
+        "public",
+        "internal",
+        "business",
+        "sensitive",
+        "secret"
+      ],
+      "labels": {
+        "public": "公开",
+        "internal": "内部",
+        "business": "业务",
+        "sensitive": "敏感",
+        "secret": "机密"
+      },
+      "aliases": {
+        "program": {
+          "data_class": "internal"
+        },
+        "server_only": {
+          "data_class": "internal",
+          "publish_scope": "server_only"
+        },
+        "mixed": {
+          "data_class": null,
+          "manual_review": true
+        }
+      }
+    },
+    "retrieval": {
+      "values": [
+        "preferred",
+        "allowed",
+        "discouraged",
+        "excluded"
+      ],
+      "labels": {
+        "preferred": "首选依据",
+        "allowed": "可读（默认）",
+        "discouraged": "不推荐读",
+        "excluded": "禁止默认读取"
+      },
+      "aliases": {}
+    },
+    "publish_scope": {
+      "values": [
+        "server_only",
+        "client",
+        "both"
+      ],
+      "labels": {
+        "server_only": "服务端独有，不随 A 层发布",
+        "client": "仅客户端本地",
+        "both": "随 A 层分发（默认）"
+      },
+      "aliases": {}
+    },
+    "std_scope": {
+      "values": [
+        "global",
+        "local"
+      ],
+      "labels": {
+        "global": "通用标准（A 层）",
+        "local": "事项本地标准（K 层）"
+      },
+      "aliases": {
+        "通用": {
+          "std_scope": "global"
+        },
+        "本地": {
+          "std_scope": "local"
+        },
+        "本地化": {
+          "std_scope": "local"
+        }
+      }
+    },
+    "importance": {
+      "values": [
+        "core",
+        "high",
+        "medium",
+        "low"
+      ],
+      "labels": {
+        "core": "核心",
+        "high": "高",
+        "medium": "中",
+        "low": "低"
+      },
+      "aliases": {
+        "critical": {
+          "importance": "core"
+        },
+        "🔴": {
+          "importance": "core"
+        },
+        "🔴 高": {
+          "importance": "core"
+        },
+        "高": {
+          "importance": "high"
+        },
+        "high": {
+          "importance": "high"
+        },
+        "中": {
+          "importance": "medium"
+        },
+        "medium": {
+          "importance": "medium"
+        },
+        "🟡": {
+          "importance": "medium"
+        }
+      }
+    },
+    "confidence": {
+      "values": [
+        "verified",
+        "likely",
+        "unverified"
+      ],
+      "labels": {
+        "verified": "已核验",
+        "likely": "较可信",
+        "unverified": "未核验"
+      },
+      "aliases": {
+        "high": {
+          "confidence": "verified"
+        },
+        "medium": {
+          "confidence": "likely"
+        },
+        "_numeric": {
+          "rule": ">=90 verified; 70-89 likely; <70 unverified"
+        }
+      }
+    },
+    "constraint": {
+      "values": [
+        "highest",
+        "high",
+        "medium",
+        "low"
+      ],
+      "labels": {
+        "highest": "最高",
+        "high": "高",
+        "medium": "中",
+        "low": "低"
+      },
+      "aliases": {
+        "最高": {
+          "constraint": "highest"
+        },
+        "高": {
+          "constraint": "high"
+        },
+        "中": {
+          "constraint": "medium"
+        },
+        "低": {
+          "constraint": "low"
+        },
+        "建议": {
+          "constraint": "low"
+        },
+        "最高 — 所有 Agent/Skill/标准 MUST 遵守": {
+          "constraint": "highest"
+        }
+      }
+    },
+    "stage": {
+      "values": [
+        "proposal",
+        "draft",
+        "design",
+        "development",
+        "verification",
+        "release",
+        "evolution",
+        "incubation",
+        "archive"
+      ],
+      "labels": {
+        "incubation": "孵化中",
+        "proposal": "提案",
+        "design": "设计",
+        "development": "开发",
+        "verification": "验证",
+        "release": "发布",
+        "evolution": "演进",
+        "archive": "归档"
+      },
+      "aliases": {}
+    },
+    "cycle": {
+      "values": [
+        "once",
+        "periodic",
+        "longterm"
+      ],
+      "labels": {
+        "once": "一次性",
+        "periodic": "定期",
+        "longterm": "长期"
+      },
+      "aliases": {}
+    },
+    "input_type": {
+      "values": [
+        "manual",
+        "collected",
+        "pushed",
+        "perceived",
+        "returned",
+        "collaborative"
+      ],
+      "labels": {
+        "manual": "人工录入",
+        "collected": "采集",
+        "pushed": "系统推送",
+        "perceived": "感知",
+        "returned": "回流",
+        "collaborative": "协作"
+      },
+      "aliases": {
+        "人工录入": {
+          "input_type": "manual"
+        }
+      }
+    },
+    "mail_direction": {
+      "values": [
+        "inbound",
+        "outbound",
+        "trash"
+      ],
+      "labels": {
+        "inbound": "收件",
+        "outbound": "发件",
+        "trash": "回收"
+      },
+      "aliases": {}
+    },
+    "mail_state": {
+      "values": [
+        "unread",
+        "read",
+        "replied",
+        "sent",
+        "received",
+        "draft",
+        "trashed"
+      ],
+      "labels": {
+        "unread": "未读",
+        "read": "已读",
+        "replied": "已回复",
+        "sent": "已发送",
+        "received": "已接收",
+        "draft": "草稿",
+        "trashed": "已删除"
+      },
+      "aliases": {}
+    },
+    "record_type": {
+      "values": [
+        "execution",
+        "operation",
+        "obstacle",
+        "evaluation",
+        "review",
+        "release",
+        "version",
+        "snapshot"
+      ],
+      "labels": {
+        "execution": "执行日志",
+        "operation": "操作日志",
+        "obstacle": "障碍记录",
+        "evaluation": "评估报告",
+        "review": "评审报告",
+        "release": "发布记录",
+        "version": "版本记录",
+        "snapshot": "历史快照"
+      },
+      "aliases": {
+        "障碍": {
+          "record_type": "obstacle"
+        },
+        "执行日志": {
+          "record_type": "execution"
+        },
+        "操作日志": {
+          "record_type": "operation"
+        },
+        "版本发布与升级记录": {
+          "record_type": "release"
+        }
+      }
+    },
+    "asset_category": {
+      "values": [
+        "pathway",
+        "arrow",
+        "cell-element",
+        "cell",
+        "molecule",
+        "tissue",
+        "protein",
+        "receptor-ligand",
+        "channel"
+      ],
+      "labels": {
+        "pathway": "细胞分子通路素材",
+        "arrow": "箭头素材",
+        "cell-element": "细胞元素素材",
+        "cell": "各种细胞素材",
+        "molecule": "分子素材",
+        "tissue": "人体组织素材",
+        "protein": "蛋白素材",
+        "receptor-ligand": "受体-配体素材",
+        "channel": "通道素材"
+      },
+      "aliases": {
+        "1、细胞分子通路素材": {
+          "asset_category": "pathway"
+        },
+        "2、箭头素材": {
+          "asset_category": "arrow"
+        },
+        "3、细胞元素素材": {
+          "asset_category": "cell-element"
+        },
+        "4、各种细胞素材": {
+          "asset_category": "cell"
+        },
+        "5、分子素材": {
+          "asset_category": "molecule"
+        },
+        "6、人体组织素材": {
+          "asset_category": "tissue"
+        },
+        "7、蛋白素材": {
+          "asset_category": "protein"
+        },
+        "8、受体-配体素材": {
+          "asset_category": "receptor-ligand"
+        },
+        "9、通道素材": {
+          "asset_category": "channel"
+        }
+      }
+    }
+  }
+}

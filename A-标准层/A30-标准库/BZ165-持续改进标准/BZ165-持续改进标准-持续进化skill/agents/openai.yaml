@@ -1,0 +1,4 @@
+﻿name: continuous-evolution
+version: "3.1"
+related_standard: "A3540-持续改进标准"
+description: Logan持续进化机制运行载体，支持执行异常与主人负反馈自动归档

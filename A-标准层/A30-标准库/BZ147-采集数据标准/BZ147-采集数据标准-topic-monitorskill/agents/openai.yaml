@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "topic-monitor"
+  short_description: "多主题定时监测——配置驱动，自动搜索归档"
+  default_prompt: "运行 topic-monitor 收集最新信息"

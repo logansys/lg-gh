@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/constraint/v1",
+  "title": "Logan 词表: constraint (约束力)",
+  "type": "string",
+  "enum": [
+    "highest",
+    "high",
+    "medium",
+    "low"
+  ],
+  "x-prefLabels": {
+    "highest": "最高",
+    "high": "高",
+    "medium": "中",
+    "low": "低"
+  },
+  "x-aliases": {
+    "最高": {
+      "constraint": "highest"
+    },
+    "高": {
+      "constraint": "high"
+    },
+    "中": {
+      "constraint": "medium"
+    },
+    "低": {
+      "constraint": "low"
+    },
+    "建议": {
+      "constraint": "low"
+    },
+    "最高 — 所有 Agent/Skill/标准 MUST 遵守": {
+      "constraint": "highest"
+    }
+  }
+}

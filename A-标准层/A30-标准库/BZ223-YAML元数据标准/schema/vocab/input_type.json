@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/input_type/v1",
+  "title": "Logan 词表: input_type (输入类型)",
+  "type": "string",
+  "enum": [
+    "manual",
+    "collected",
+    "pushed",
+    "perceived",
+    "returned",
+    "collaborative"
+  ],
+  "x-prefLabels": {
+    "manual": "人工录入",
+    "collected": "采集",
+    "pushed": "系统推送",
+    "perceived": "感知",
+    "returned": "回流",
+    "collaborative": "协作"
+  },
+  "x-aliases": {
+    "人工录入": {
+      "input_type": "manual"
+    }
+  }
+}

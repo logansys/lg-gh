@@ -1,0 +1,14 @@
+﻿skill_id: sk110-data-guard
+name: data-guard
+name_zh: 数据守卫
+version: "1.0"
+contract_version: "1.0"
+level: L1
+status: stable
+owner: "主人"
+description: "文件系统操作守卫——创建/修改/删除/重命名前自动预检，确保编号唯一、编码正确、命名合规"
+depends_on: [a1510-directory-architecture, a0505-naming-standard, a4010-file-encoding-standard]
+tags: [logan, guard, filesystem, data-integrity, encoding]
+created: "2026-07-08 06:30"
+creator: logan-codex
+commander: logan-nh

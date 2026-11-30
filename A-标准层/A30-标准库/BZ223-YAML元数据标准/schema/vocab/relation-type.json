@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/relation-type/v1",
+  "title": "Logan 词表: relation-type (关系类型)",
+  "type": "string",
+  "enum": [
+    "derives-from",
+    "generated-by",
+    "attributed-to",
+    "depends-on",
+    "part-of",
+    "contains",
+    "implements",
+    "instance-of",
+    "template-of",
+    "supersedes",
+    "superseded-by",
+    "relates-to",
+    "references",
+    "source-of",
+    "documents",
+    "blocks",
+    "blocked-by",
+    "supplies",
+    "supplied-by",
+    "reuses",
+    "reused-by",
+    "conflicts-with",
+    "duplicates"
+  ],
+  "x-prefLabels": {
+    "depends-on": "依赖",
+    "supersedes": "取代",
+    "part-of": "属于",
+    "contains": "包含",
+    "template-of": "模板母体",
+    "derives-from": "派生自",
+    "generated-by": "生成自",
+    "attributed-to": "归属",
+    "implements": "实现",
+    "instance-of": "实例化于",
+    "relates-to": "相关",
+    "references": "引用",
+    "source-of": "来源",
+    "documents": "记载",
+    "blocks": "阻塞",
+    "blocked-by": "被阻塞",
+    "supplies": "供给",
+    "supplied-by": "被供给",
+    "reuses": "复用",
+    "reused-by": "被复用",
+    "conflicts-with": "冲突",
+    "duplicates": "重复"
+  },
+  "x-aliases": {
+    "depends_on": {
+      "relation-type": "depends-on"
+    },
+    "depended_by": {
+      "relation-type": "depends-on",
+      "reverse": true
+    },
+    "related_standards": {
+      "relation-type": "relates-to"
+    },
+    "related_skill": {
+      "relation-type": "relates-to"
+    },
+    "related_topic": {
+      "relation-type": "relates-to"
+    },
+    "related_matter": {
+      "relation-type": "relates-to"
+    },
+    "related_refs": {
+      "relation-type": "relates-to"
+    },
+    "supersedes": {
+      "relation-type": "supersedes"
+    },
+    "parent_ref": {
+      "relation-type": "part-of"
+    },
+    "parent_standard": {
+      "relation-type": "depends-on"
+    }
+  }
+}

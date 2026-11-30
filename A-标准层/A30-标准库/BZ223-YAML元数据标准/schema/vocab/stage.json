@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/stage/v1",
+  "title": "Logan 词表: stage (阶段)",
+  "type": "string",
+  "enum": [
+    "proposal",
+    "draft",
+    "design",
+    "development",
+    "verification",
+    "release",
+    "evolution",
+    "incubation",
+    "archive"
+  ],
+  "x-prefLabels": {
+    "incubation": "孵化中",
+    "proposal": "提案",
+    "design": "设计",
+    "development": "开发",
+    "verification": "验证",
+    "release": "发布",
+    "evolution": "演进",
+    "archive": "归档"
+  },
+  "x-aliases": {}
+}

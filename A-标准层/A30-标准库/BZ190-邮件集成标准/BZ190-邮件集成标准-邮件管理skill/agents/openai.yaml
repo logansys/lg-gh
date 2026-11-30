@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "邮件管理"
+  short_description: "Logan 邮件全生命周期管理——草稿、发送、接收、归档、同步、提醒"
+  default_prompt: "使用 $邮件管理 帮我发一封邮件"

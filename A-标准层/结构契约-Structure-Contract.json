@@ -1,0 +1,137 @@
+{
+  "contract_version": "1.11",
+  "scope": "A/K 两层二级目录结构 + 目录命名；T/Y/V/U/Z/H/B/F/Q/S 仅保留历史追溯；AI 会话、原生日志和原始记忆缓存由各 AI 工具保存；K 事项保存稳定引用、摘要和业务状态；runtime_management 语义角色解析结构化运行摘要根",
+  "publish_scope": "both（随 A 层分发；客户端只消费、不修改）",
+  "generated_at": "2026-11-22 11:05",
+  "generated_by": "New-StructureContract.ps1 v1.8",
+  "generated_from": {
+    "layer_specs": {
+      "层规范-A-标准层.md": "2.07",
+      "层规范-K-事项层.md": "1.35"
+    },
+    "standards": {
+      "BZ117-目录架构标准.md": {
+        "version": "3.36",
+        "path": "A-标准层/A30-标准库/BZ117-目录架构标准/BZ117-目录架构标准.md"
+      },
+      "BZ101-命名规范.md": {
+        "version": "0.09",
+        "path": "A-标准层/A30-标准库/BZ101-命名规范/BZ101-命名规范.md"
+      },
+      "BZ223-YAML元数据标准.md": {
+        "version": "1.5.0",
+        "path": "A-标准层/A30-标准库/BZ223-YAML元数据标准/BZ223-YAML元数据标准.md"
+      }
+    }
+  },
+  "layers": [
+    {
+      "layer": "A",
+      "layer_name": "标准层",
+      "status": "current",
+      "spec_file": "A-标准层/A30-标准库/BZ123-层规范/层规范-A-标准层.md",
+      "spec_version": "2.07",
+      "dirs": [
+        {
+          "code": "A02",
+          "name": "草稿箱",
+          "path": "A-标准层/A02-草稿箱",
+          "required": true,
+          "note": ""
+        },
+        {
+          "code": "A10",
+          "name": "标准导航",
+          "path": "A-标准层/A10-标准导航",
+          "required": true,
+          "note": ""
+        },
+        {
+          "code": "A20",
+          "name": "标准注册",
+          "path": "A-标准层/A20-标准注册",
+          "required": true,
+          "note": ""
+        },
+        {
+          "code": "A30",
+          "name": "标准库",
+          "path": "A-标准层/A30-标准库",
+          "required": true,
+          "note": ""
+        },
+        {
+          "code": "A90",
+          "name": "标准管理区",
+          "path": "A-标准层/A90-标准管理区",
+          "required": true,
+          "note": ""
+        },
+        {
+          "code": "A98",
+          "name": "回收站",
+          "path": "A-标准层/A98-回收站",
+          "required": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "layer": "K",
+      "layer_name": "事项层",
+      "status": "current",
+      "spec_file": "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层.md",
+      "spec_version": "1.35",
+      "dirs": [
+        {
+          "code": "K02",
+          "name": "草稿箱",
+          "path": "K-事项层/K02-草稿箱",
+          "required": true,
+          "note": "未定稿事项、临时规划、未确认项目与待归类收件"
+        },
+        {
+          "code": "K10",
+          "name": "事项导航",
+          "path": "K-事项层/K10-事项导航",
+          "required": true,
+          "note": "主人浏览入口：总览、看板、重要/紧急/重复/状态视图"
+        },
+        {
+          "code": "K20",
+          "name": "事项注册",
+          "path": "K-事项层/K20-事项注册",
+          "required": true,
+          "note": "AI 检索入口：事项注册表、字段字典"
+        },
+        {
+          "code": "K30",
+          "name": "事项库",
+          "path": "K-事项层/K30-事项库",
+          "required": true,
+          "note": "事项清单；直接平铺 SX 事项目录"
+        },
+        {
+          "code": "K90",
+          "name": "事项管理区",
+          "path": "K-事项层/K90-事项管理区",
+          "required": true,
+          "note": "流程性管理材料"
+        },
+        {
+          "code": "K98",
+          "name": "回收站",
+          "path": "K-事项层/K98-回收站",
+          "required": true,
+          "note": "废弃事项与迁移备份"
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "client_notes": [
+    "本契约是结构对账的机器可读 SSOT；与层规范正文冲突时**以契约 + 层规范为准**，并请打包 [Logan-REQ] 回服务端（客户端 YJ227 提案的 C 类灰区通道）。",
+    "A 层只承诺现行 Logan 二级目录的存在性与命名；LOGAN_RUNTIME_ROOT 为兼容变量，由当前实例 runtime_management 语义角色解析到 K 事项。",
+    "允许客户端自建的位置：各层 02-草稿箱 / 90-管理区 / 98-回收站 内部可自建子项；其余位置新增二级目录属结构偏差（A 类）。"
+  ]
+}

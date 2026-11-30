@@ -1,0 +1,16 @@
+/K-事项层/
+/AGENTS.md
+/.codex/
+/.backup/
+/.obsidian/
+/.trash/
+**/历史版本*/
+**/_历史版本*/
+**/config.toml
+**/*密钥*
+**/*.sqlite
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.pytest_cache/
+*.tmp

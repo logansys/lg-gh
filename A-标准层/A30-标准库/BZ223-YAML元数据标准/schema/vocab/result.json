@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/result/v1",
+  "title": "Logan 词表: result (判定结论)",
+  "type": "string",
+  "enum": [
+    "passed",
+    "failed",
+    "partial",
+    "pending",
+    "not_applicable"
+  ],
+  "x-prefLabels": {
+    "passed": "通过",
+    "failed": "未通过",
+    "partial": "部分通过",
+    "pending": "待判定",
+    "not_applicable": "不适用"
+  },
+  "x-aliases": {
+    "success": {
+      "result": "passed"
+    }
+  }
+}

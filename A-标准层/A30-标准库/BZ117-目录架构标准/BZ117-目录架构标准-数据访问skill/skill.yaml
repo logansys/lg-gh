@@ -1,0 +1,16 @@
+skill_id: sk224-data-access
+name: data-access
+name_zh: 数据访问
+version: "1.0.0"
+contract_version: "1.0.0"
+level: L1
+status: stable
+owner: "主人"
+description: "Logan 数据访问的检索边界——默认排除历史版本与副本路径、命中降级、例外留痕、禁止反向引用"
+use_when: "对 Logan 执行任何检索、文件枚举、关键词搜索，或新建/修改文档涉及引用时"
+not_when: "不经检索的纯写入操作（走数据守卫）；主人显式要求的历史查阅（走例外流程）"
+depends_on: [BZ117-目录架构标准, JC116-检索排除清单, BZ223-YAML元数据标准]
+tags: [logan, retrieval, scope, data-access, anti-misread]
+created: "2026-09-28 00:44"
+creator: logan-codex-260704
+commander: logan-nh

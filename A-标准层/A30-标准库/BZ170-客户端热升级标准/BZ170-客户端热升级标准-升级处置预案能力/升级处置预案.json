@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "policy_set_version": "2026.11.0",
+  "effective_from": "2026-11-23",
+  "owner": "BZ170-客户端热升级标准",
+  "default_channel": "online-release",
+  "channel_order": [
+    "online-release",
+    "offline-package"
+  ],
+  "policies": [
+    {
+      "issue_code": "UPGRADE_CHANNEL_SELECTED",
+      "category": "info",
+      "severity": "info",
+      "detection": "客户端在 plan 前选择在线 Release 或离线包通道",
+      "impact": "决定升级来源和降级路径，不影响 A/K 数据边界",
+      "server_recommendation": "默认使用经过 SHA-256 校验的在线正式 Release；不可达时使用离线包",
+      "default_option": "online-release",
+      "options": [
+        "online-release",
+        "offline-package"
+      ],
+      "override_allowed": true,
+      "reason_required": false,
+      "evidence_required": false,
+      "feedback_policy": "non-default-only"
+    },
+    {
+      "issue_code": "ENV_GIT_UNAVAILABLE",
+      "category": "environment",
+      "severity": "warn",
+      "detection": "客户端环境无法调用 Git，或验收脚本无法读取 Git 状态",
+      "impact": "影响 clone/fetch、分支和 PR 工作流；HTTPS Release ZIP 下载通常不受影响",
+      "server_recommendation": "需要 Git 工作流时配置 Git；仅做 Release 升级时可继续在线 HTTP 或离线包",
+      "default_option": "keep-release-http",
+      "options": [
+        "keep-release-http",
+        "configure-git",
+        "offline-only"
+      ],
+      "override_allowed": true,
+      "reason_required": true,
+      "evidence_required": false,
+      "feedback_policy": "non-default-only"
+    },
+    {
+      "issue_code": "AI_TOOL_ADAPTER_UNSPECIFIED",
+      "category": "info",
+      "severity": "info",
+      "detection": "客户端未声明当前 AI 工具，且未自动识别到 Codex 适配器",
+      "impact": "不影响 Logan 核心升级；仅缺少工具专属环境诊断",
+      "server_recommendation": "声明能够操作 Logan 的当前 AI 工具；任何具备文件访问和批准脚本执行能力的工具均可使用",
+      "default_option": "declare-ai-tool",
+      "options": [
+        "declare-ai-tool",
+        "continue-without-tool-specific-check"
+      ],
+      "override_allowed": true,
+      "reason_required": false,
+      "evidence_required": false,
+      "feedback_policy": "none"
+    },
+    {
+      "issue_code": "ENV_ROOT_NOT_GIT",
+      "category": "info",
+      "severity": "info",
+      "detection": "Logan 正式根目录不是 Git 工作区",
+      "impact": "不能使用 root git pull；不影响 Release ZIP 的事务升级",
+      "server_recommendation": "保持正式库为非 Git 仓库，通过正式 Release 和事务脚本升级",
+      "default_option": "keep-non-git",
+      "options": [
+        "keep-non-git",
+        "separate-git-worktree"
+      ],
+      "override_allowed": true,
+      "reason_required": false,
+      "evidence_required": false,
+      "feedback_policy": "none"
+    },
+    {
+      "issue_code": "ENV_GIT_WORKTREE_DIRTY",
+      "category": "environment",
+      "severity": "warn",
+      "detection": "正式 Logan 根目录是 Git 工作区且存在未提交改动",
+      "impact": "不影响 Release ZIP 事务本身，但可能表示该 Git 工作区另有未审计改动",
+      "server_recommendation": "确认该工作区是否应继续使用 Git；保存差异后再决定提交、导出或隔离",
+      "default_option": "review-worktree",
+      "options": [
+        "review-worktree",
+        "keep-separate-git-worktree",
+        "archive-changes"
+      ],
+      "override_allowed": true,
+      "reason_required": true,
+      "evidence_required": false,
+      "feedback_policy": "non-default-only"
+    },
+    {
+      "issue_code": "ENV_CODEX_HOME_PARTIAL",
+      "category": "environment",
+      "severity": "warn",
+      "detection": "指定 CodexHome 缺少 config.toml、auth.json 或 state_5.sqlite",
+      "impact": "可能表示未安装 Codex、Home 路径错误或登录尚未初始化",
+      "server_recommendation": "需要使用 Codex 时指定真实 Home 并由用户完成登录初始化；不使用 Codex 时可忽略",
+      "default_option": "confirm-not-used",
+      "options": [
+        "use-correct-codex-home",
+        "initialize-codex",
+        "confirm-not-used"
+      ],
+      "override_allowed": true,
+      "reason_required": true,
+      "evidence_required": false,
+      "feedback_policy": "non-default-only"
+    },
+    {
+      "issue_code": "BASELINE_LEDGER_MISSING",
+      "category": "blocking",
+      "severity": "fail",
+      "detection": "客户端 runtime 中不存在 同步账本-Sync-Ledger.json",
+      "impact": "无法证明当前基线，下一次三方比对可能退化或误判",
+      "server_recommendation": "先验证当前 A 层等于目标正式 Release，再补建当前版本基线",
+      "default_option": "bootstrap-current-after-proof",
+      "options": [
+        "bootstrap-current-after-proof",
+        "restore-from-verified-release"
+      ],
+      "override_allowed": false,
+      "reason_required": false,
+      "evidence_required": true,
+      "feedback_policy": "always"
+    },
+    {
+      "issue_code": "BASELINE_LEDGER_UNREADABLE",
+      "category": "blocking",
+      "severity": "fail",
+      "detection": "同步账本存在但无法解析或缺少必要字段",
+      "impact": "无法可靠执行三方比对和完成门禁",
+      "server_recommendation": "从正式 Release 重建当前基线；不得静默忽略",
+      "default_option": "rebuild-from-verified-release",
+      "options": [
+        "rebuild-from-verified-release",
+        "restore-ledger-backup"
+      ],
+      "override_allowed": false,
+      "reason_required": false,
+      "evidence_required": true,
+      "feedback_policy": "always"
+    },
+    {
+      "issue_code": "BASELINE_TAG_MISMATCH",
+      "category": "blocking",
+      "severity": "fail",
+      "detection": "账本 release_tag 不等于目标正式 tag",
+      "impact": "账本与当前升级目标不一致",
+      "server_recommendation": "重新应用目标 Release 并写入正确 tag；失败则回滚",
+      "default_option": "reapply-target-or-rollback",
+      "options": [
+        "reapply-target-or-rollback"
+      ],
+      "override_allowed": false,
+      "reason_required": false,
+      "evidence_required": true,
+      "feedback_policy": "always"
+    },
+    {
+      "issue_code": "BASELINE_MANIFEST_MISMATCH",
+      "category": "blocking",
+      "severity": "fail",
+      "detection": "账本 manifest_version 不等于本机 A 层 Manifest",
+      "impact": "账本与当前文件版本不一致",
+      "server_recommendation": "恢复对应版本账本或重新执行目标升级",
+      "default_option": "rebuild-after-verification",
+      "options": [
+        "rebuild-after-verification",
+        "rollback"
+      ],
+      "override_allowed": false,
+      "reason_required": false,
+      "evidence_required": true,
+      "feedback_policy": "always"
+    },
+    {
+      "issue_code": "BASELINE_FILE_SET_MISMATCH",
+      "category": "blocking",
+      "severity": "fail",
+      "detection": "账本路径集合或文件数不等于目标 A 层",
+      "impact": "可能遗漏文件、混入多余文件或发生结构错代",
+      "server_recommendation": "停止完成判定；执行三方差异并恢复目标文件集合",
+      "default_option": "review-and-restore",
+      "options": [
+        "review-and-restore",
+        "rollback"
+      ],
+      "override_allowed": false,
+      "reason_required": false,
+      "evidence_required": true,
+      "feedback_policy": "always"
+    },
+    {
+      "issue_code": "BASELINE_FILE_HASH_MISMATCH",
+      "category": "blocking",
+      "severity": "fail",
+      "detection": "同一路径的账本 SHA-256 与本机 A 层文件不一致",
+      "impact": "本地文件已偏离当前基线，存在未解释修改或写入损坏",
+      "server_recommendation": "冻结自动完成；识别本地定制并迁移到 K/LS/overlay，或恢复目标文件",
+      "default_option": "freeze-and-review",
+      "options": [
+        "freeze-and-review",
+        "restore-target-file",
+        "rollback"
+      ],
+      "override_allowed": false,
+      "reason_required": false,
+      "evidence_required": true,
+      "feedback_policy": "always"
+    },
+    {
+      "issue_code": "POLICY_UNMATCHED",
+      "category": "blocking",
+      "severity": "fail",
+      "detection": "客户端报告的问题代码不在当前 policy_set_version 中",
+      "impact": "客户端无法获得服务端预置的确定性处置建议",
+      "server_recommendation": "停止自行发明处置，保留证据并请求服务端评审",
+      "default_option": "freeze-and-request-review",
+      "options": [
+        "freeze-and-request-review"
+      ],
+      "override_allowed": false,
+      "reason_required": true,
+      "evidence_required": true,
+      "feedback_policy": "always"
+    }
+  ]
+}

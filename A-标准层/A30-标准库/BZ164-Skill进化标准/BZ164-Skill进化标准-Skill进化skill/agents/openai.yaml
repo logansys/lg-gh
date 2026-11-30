@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "Skill进化"
+  short_description: "定期扫描外部Skill生态，生成升级建议"
+  default_prompt: "使用 $Skill进化 扫描已注册Skill的外部更新"

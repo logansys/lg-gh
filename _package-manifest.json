@@ -1,0 +1,1378 @@
+{
+  "artifact_hash": "71d08d4850f75c99966913578912cd1edd955eaf9fa46c40e0cc5660b899ecff",
+  "total_files": 339,
+  "generated_at": "2026-11-24 15:29:12",
+  "source": "D:\\知识库\\logan\\A-标准层",
+  "builder": "Build-LoganOfflinePackage.ps1 v1.4",
+  "exclude": [
+    "A02-草稿箱",
+    "A98-回收站",
+    "历史版本-*",
+    "历史版本",
+    "_历史版本*",
+    "_待归档",
+    "_package-source",
+    "__pycache__",
+    ".pytest_cache",
+    "*.pyc",
+    "*.pyo"
+  ],
+  "files": {
+    ".gitattributes": {
+      "md5": "f53bda7811a1eb48a8ab5b3086ac4994",
+      "size": 34
+    },
+    ".gitignore": {
+      "md5": "fa7a92124293a1497d5bdd2acd0d349a",
+      "size": 199
+    },
+    "A-标准层/版本清单-Manifest.md": {
+      "md5": "fbe3a404d3ae0966037c6cc494dfeb39",
+      "size": 118625
+    },
+    "A-标准层/结构契约-Structure-Contract.json": {
+      "md5": "48ea7b725ef653ae6330a86016f6f608",
+      "size": 4780
+    },
+    "A-标准层/结构映射表-Structure-Mapping.md": {
+      "md5": "58445169d066c7ca6018bad10a44dab2",
+      "size": 35783
+    },
+    "A-标准层/客户端同步索引.md": {
+      "md5": "0e0d8b6dbe0a526eddf8fc53a848dff6",
+      "size": 63607
+    },
+    "A-标准层/A10-标准导航/README.md": {
+      "md5": "4e8c4d35ebf93068261a60612cb89010",
+      "size": 7888
+    },
+    "A-标准层/A20-标准注册/标准注册表-Standard-Registry.md": {
+      "md5": "c0ed9bb332bd9f2571930f0dfcf90618",
+      "size": 28499
+    },
+    "A-标准层/A30-标准库/BZ100-编号规范/BZ100-编号规范.md": {
+      "md5": "68fe4cfc344b00acb79d2770ccb7d844",
+      "size": 4400
+    },
+    "A-标准层/A30-标准库/BZ101-命名规范/BZ101-命名规范.md": {
+      "md5": "d515bdf785270275ddccbba4f013c5eb",
+      "size": 7582
+    },
+    "A-标准层/A30-标准库/BZ102-状态规范/BZ102-状态规范.md": {
+      "md5": "608e14bfea7ec3dd7a8fbdac1badaa39",
+      "size": 2443
+    },
+    "A-标准层/A30-标准库/BZ103-生命周期规范/BZ103-生命周期规范.md": {
+      "md5": "2cd417edbe91af07b72f391e786720c1",
+      "size": 5583
+    },
+    "A-标准层/A30-标准库/BZ104-创建流程规范/BZ104-创建流程规范.md": {
+      "md5": "d636ffdd56641c6a2d476c3788372ee1",
+      "size": 3080
+    },
+    "A-标准层/A30-标准库/BZ105-评审流程规范/BZ105-评审流程规范.md": {
+      "md5": "8e8b311d98db6e2214adc00a113e6b0e",
+      "size": 1755
+    },
+    "A-标准层/A30-标准库/BZ106-原子结构规范/BZ106-原子结构规范.md": {
+      "md5": "8312469d30278765c4eeea9284b7c836",
+      "size": 3738
+    },
+    "A-标准层/A30-标准库/BZ108-愿景标准/BZ108-愿景标准.md": {
+      "md5": "d90707d775f77d6bcb6233a382342448",
+      "size": 13360
+    },
+    "A-标准层/A30-标准库/BZ109-宪法标准/BZ109-宪法标准.md": {
+      "md5": "6edc89953ddb8540a9ddadea1a5c40e4",
+      "size": 5263
+    },
+    "A-标准层/A30-标准库/BZ110-元模型标准/BZ110-元模型标准-能力注册表能力/NL100-能力注册表.md": {
+      "md5": "9d9c45e3c1fd0c6c00970eecb1a33bfe",
+      "size": 17555
+    },
+    "A-标准层/A30-标准库/BZ110-元模型标准/BZ110-元模型标准.md": {
+      "md5": "cc8262905754c8d9740e14e61c3405b6",
+      "size": 3117
+    },
+    "A-标准层/A30-标准库/BZ111-核心理念标准/BZ111-核心理念标准.md": {
+      "md5": "561568edbf757f2aa1ef2a65a40de015",
+      "size": 2984
+    },
+    "A-标准层/A30-标准库/BZ112-对抗性沟通标准/BZ112-对抗性沟通标准.md": {
+      "md5": "046bfa7b541c7c98c46ae190d4a51fab",
+      "size": 10079
+    },
+    "A-标准层/A30-标准库/BZ113-系统边界标准/BZ113-系统边界标准.md": {
+      "md5": "5463e8d5b90d527d17ff6b972093259f",
+      "size": 3991
+    },
+    "A-标准层/A30-标准库/BZ114-术语标准/术语对照表.md": {
+      "md5": "59b92c66a2e902ef2678b907e0c9712c",
+      "size": 22590
+    },
+    "A-标准层/A30-标准库/BZ114-术语标准/BZ114-术语标准.md": {
+      "md5": "a7003d6072f2f2aa8b97ae254dda3d65",
+      "size": 7226
+    },
+    "A-标准层/A30-标准库/BZ115-ADR标准/BZ115-ADR标准.md": {
+      "md5": "f775906b00d1bfbed147f30e6e18af94",
+      "size": 2321
+    },
+    "A-标准层/A30-标准库/BZ116-总体架构标准/BZ116-总体架构标准-标准管理skill/agents/openai.yaml": {
+      "md5": "523ca414855da0cbcff216a046420d67",
+      "size": 73
+    },
+    "A-标准层/A30-标准库/BZ116-总体架构标准/BZ116-总体架构标准-标准管理skill/SKILL.md": {
+      "md5": "7907e78cb851b9468f1d367c9f9634cb",
+      "size": 8207
+    },
+    "A-标准层/A30-标准库/BZ116-总体架构标准/BZ116-总体架构标准-DeepSeek视觉能力/DeepSeek视觉能力方案设计.md": {
+      "md5": "61ff11f1709f1919c1232608a0a7078a",
+      "size": 22471
+    },
+    "A-标准层/A30-标准库/BZ116-总体架构标准/BZ116-总体架构标准.md": {
+      "md5": "23e2f45790a152c9bc947713e5e195e8",
+      "size": 20727
+    },
+    "A-标准层/A30-标准库/BZ117-目录架构标准/BZ117-目录架构标准-编码校验能力/编码校验方案设计.md": {
+      "md5": "22bb518a4235e50c03e9a8492cbfbc6c",
+      "size": 4905
+    },
+    "A-标准层/A30-标准库/BZ117-目录架构标准/BZ117-目录架构标准-数据访问skill/SKILL.md": {
+      "md5": "15e85d64c500ad4c375d04fa0fd5f6d0",
+      "size": 4771
+    },
+    "A-标准层/A30-标准库/BZ117-目录架构标准/BZ117-目录架构标准-数据访问skill/skill.yaml": {
+      "md5": "bfffab0099c09499dd9400c0b9245b16",
+      "size": 759
+    },
+    "A-标准层/A30-标准库/BZ117-目录架构标准/BZ117-目录架构标准-数据守卫skill/agents/openai.yaml": {
+      "md5": "d5aeb2713e143de43e832fa713fd8d82",
+      "size": 532
+    },
+    "A-标准层/A30-标准库/BZ117-目录架构标准/BZ117-目录架构标准-数据守卫skill/guard.ps1": {
+      "md5": "a6aba06c1af3b0feb06abaa35f8aa12b",
+      "size": 17108
+    },
+    "A-标准层/A30-标准库/BZ117-目录架构标准/BZ117-目录架构标准-数据守卫skill/guard.sh": {
+      "md5": "8e202204f7f03f2d501a3e7afbeae757",
+      "size": 4879
+    },
+    "A-标准层/A30-标准库/BZ117-目录架构标准/BZ117-目录架构标准-数据守卫skill/SKILL.md": {
+      "md5": "fa8339a090c735fd4d9ca2f87ec17f25",
+      "size": 13017
+    },
+    "A-标准层/A30-标准库/BZ117-目录架构标准/BZ117-目录架构标准-数据守卫skill/skill.yaml": {
+      "md5": "55d805a15595deefd3bdf9500ec989e6",
+      "size": 514
+    },
+    "A-标准层/A30-标准库/BZ117-目录架构标准/BZ117-目录架构标准-写前备份能力/写前备份方案设计.md": {
+      "md5": "cbbd6b61becc59f8fbe58b7a33083970",
+      "size": 2863
+    },
+    "A-标准层/A30-标准库/BZ117-目录架构标准/BZ117-目录架构标准.md": {
+      "md5": "ca4e0a4d6d9f8695581bd7cdba7255c1",
+      "size": 30424
+    },
+    "A-标准层/A30-标准库/BZ118-数据管线标准/BZ118-数据管线标准.md": {
+      "md5": "915ea1a2358b49590be5232def3c4bc1",
+      "size": 9592
+    },
+    "A-标准层/A30-标准库/BZ119-Skill生命周期标准/BZ119-Skill生命周期标准.md": {
+      "md5": "625350adc231ea39cab0829bb9802981",
+      "size": 9323
+    },
+    "A-标准层/A30-标准库/BZ120-Agent架构标准/BZ120-Agent架构标准.md": {
+      "md5": "0bd9760569160216177f9d3e4b4a2e6c",
+      "size": 9958
+    },
+    "A-标准层/A30-标准库/BZ121-安全架构标准/BZ121-安全架构标准.md": {
+      "md5": "01a8235d8d8ac0f1101bb5e6a9a0b84f",
+      "size": 8573
+    },
+    "A-标准层/A30-标准库/BZ122-集成架构标准/BZ122-集成架构标准.md": {
+      "md5": "4767cd2714c2127ce355af132ca6c235",
+      "size": 7230
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-A-标准层.md": {
+      "md5": "c26d20633cc68a250e5cd510e8b8a993",
+      "size": 5298
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层.md": {
+      "md5": "af1b79baceb2e54ec41bbef6325e4f07",
+      "size": 23145
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板-极简/LS事项本地标准.md": {
+      "md5": "1496632064cb548cb04e75f1a4e9544f",
+      "size": 1555
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板-极简/SX事项导航.md": {
+      "md5": "d104161832d43cc8a32d2fbe076da34a",
+      "size": 770
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板-极简/SX事项对象登记.md": {
+      "md5": "34957714be7b4bc97495ce627434a7b8",
+      "size": 978
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板-极简/SX事项记忆.md": {
+      "md5": "dcf1cf8c1b35bb33eaa211182a2f43cb",
+      "size": 821
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板-极简/SX事项进度.md": {
+      "md5": "cd0b415a1f6ab1ddd550606bb703f289",
+      "size": 540
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板-极简/SX事项决策.md": {
+      "md5": "1afa99c3c6efaf760b27cc19358ebffa",
+      "size": 588
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板-极简/SX事项任务.md": {
+      "md5": "c7086453139f06ba88bf19c906e3bbdb",
+      "size": 645
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板-极简/SX事项文件库-README.md": {
+      "md5": "1eba50bcf98ae2a45ebffd0ddc819cb2",
+      "size": 713
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板-极简/SX事项需求.md": {
+      "md5": "828fbb7ecf79d8ca3ff9d38d3aeaba86",
+      "size": 557
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板-极简/SX事项主文档.md": {
+      "md5": "21335c334d879047643d380cd960b17e",
+      "size": 1060
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板-极简/SX专属标准索引.md": {
+      "md5": "e19d62e3713e0ee8906ce9967cbb706e",
+      "size": 1998
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/事项容器模板设计方案.md": {
+      "md5": "5c7742eb34f83c47f9264c99488c1809",
+      "size": 5991
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/SX事项成果交付.md": {
+      "md5": "f5f858af85620f2a4fdcf3bf04e5f61a",
+      "size": 1046
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/SX事项复盘总结.md": {
+      "md5": "21d5ae1eddc337c92f5b2dd68d0bf9d5",
+      "size": 1229
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/SX事项沟通记录.md": {
+      "md5": "0fbca8cf1151613e0aa685aacf352939",
+      "size": 1870
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/SX事项关系索引.md": {
+      "md5": "d708ef675cca589e1625b47906c60044",
+      "size": 1974
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/SX事项会话来源索引.md": {
+      "md5": "741926653e01ec5480c107e3c763e5c8",
+      "size": 1440
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/SX事项决策记录.md": {
+      "md5": "6883bbd46ee3c97386416a0c4a49e755",
+      "size": 1327
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/SX事项审计记录.md": {
+      "md5": "bf80a75b419c49eb312c39a1bd96d17d",
+      "size": 1533
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/SX事项推进记录.md": {
+      "md5": "14f3facf152f425565700ef6c900f622",
+      "size": 1263
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/SX事项文件清单.md": {
+      "md5": "602fd2ae6a61bd3537af1c0b0e076183",
+      "size": 2754
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/SX事项主文档.md": {
+      "md5": "ca7a407f980dcac352aeae7fece983ce",
+      "size": 3017
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/SX事项资料附件.md": {
+      "md5": "94c38d4a26f07773c1ecef0b9b2d0f4e",
+      "size": 1139
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/模板/SX专属标准索引.md": {
+      "md5": "e836a4e58f65d15d1f4d91238c6c8ed3",
+      "size": 1801
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/层规范-K-事项层/MB109-事项容器模板/MB109-事项容器模板.md": {
+      "md5": "dccb9d370ffcb58db6683651657ff560",
+      "size": 8982
+    },
+    "A-标准层/A30-标准库/BZ123-层规范/BZ123-层规范.md": {
+      "md5": "37e82b471b68b34c48cd761a52f584b4",
+      "size": 4255
+    },
+    "A-标准层/A30-标准库/BZ124-Agent设计标准/BZ124-Agent设计标准.md": {
+      "md5": "c553ec4d6b7146b50b4c736f5b47bdeb",
+      "size": 10674
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-评审skill/agents/openai.yaml": {
+      "md5": "dd95482f9c5c27c4e6642c7270b33e73",
+      "size": 265
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-评审skill/SK101-评审-定稿方案.md": {
+      "md5": "2ad086a20faf67440cbfec99b7f5983e",
+      "size": 5743
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-评审skill/SKILL.md": {
+      "md5": "76d6347dee4cfae138c77049de5f18a6",
+      "size": 6064
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-SKILL模板模板/模板/SKILL.md": {
+      "md5": "e8b54ed0ddc45562b50969f975443b27",
+      "size": 1936
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-SKILL模板模板/模板/Skill模板设计方案.md": {
+      "md5": "20277da3f8cb986840af5e60ed14cb82",
+      "size": 1855
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-SKILL模板模板/MB102-Skill模板.md": {
+      "md5": "ada506ae797bb845c1b050bbfbdf1f46",
+      "size": 2526
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-Skill设计助手skill/agents/openai.yaml": {
+      "md5": "ac103da3102704282f6c034687f3c279",
+      "size": 270
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-Skill设计助手skill/references/参考方案": {
+      "md5": "0095026ba8cf686428fa8e1beed9fbf5",
+      "size": 1641
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-Skill设计助手skill/references/Skill运行权威清单模板.json": {
+      "md5": "8505aac7197bf4a3e53536af9b337e19",
+      "size": 1043
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-Skill设计助手skill/scripts/monitor-upgrades.ps1": {
+      "md5": "82e2135bd35667f8dd675aef9c80dc7c",
+      "size": 11988
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-Skill设计助手skill/scripts/monitor-upgrades.sh": {
+      "md5": "87ba195c25518e35d25ec70aa69b0f16",
+      "size": 6019
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-Skill设计助手skill/scripts/Test-SkillRuntimeAuthority.ps1": {
+      "md5": "4d02f8c09f91d011d55c34410eff9bcc",
+      "size": 7252
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-Skill设计助手skill/SKILL.md": {
+      "md5": "70a40b10658ed22804517799ceb4e841",
+      "size": 7857
+    },
+    "A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准.md": {
+      "md5": "f561e7cc36afabef647382cda4acd59a",
+      "size": 10999
+    },
+    "A-标准层/A30-标准库/BZ126-Resource设计标准/BZ126-Resource设计标准.md": {
+      "md5": "75440f21181a387219ac04d92d0f841c",
+      "size": 3541
+    },
+    "A-标准层/A30-标准库/BZ127-Prompt设计标准/BZ127-Prompt设计标准.md": {
+      "md5": "50f89101b7e38827a8a5ef29235cd4a2",
+      "size": 2641
+    },
+    "A-标准层/A30-标准库/BZ128-Workflow设计标准/BZ128-Workflow设计标准.md": {
+      "md5": "d1e733be94dd63c3716d38ea5c34bfef",
+      "size": 2788
+    },
+    "A-标准层/A30-标准库/BZ130-Context设计标准/BZ130-Context设计标准.md": {
+      "md5": "6858153ad9b2f3cbe843a2f7f1330f76",
+      "size": 7550
+    },
+    "A-标准层/A30-标准库/BZ131-Planner设计标准/BZ131-Planner设计标准.md": {
+      "md5": "d18f52bb8a85c3756453bc0089d03f7b",
+      "size": 3531
+    },
+    "A-标准层/A30-标准库/BZ132-协作设计标准/BZ132-协作设计标准.md": {
+      "md5": "3ff7e6cfd3e063c5545ebd15f5f0d9e7",
+      "size": 3947
+    },
+    "A-标准层/A30-标准库/BZ133-会话回复标准/BZ133-会话回复标准.md": {
+      "md5": "e665db1436ca90a0dd0b7b4bfd949df3",
+      "size": 28674
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/模板/会话存档.md": {
+      "md5": "dc417f16a4142cde39a7d297ff08758d",
+      "size": 8876
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/模板/会话存档模板设计方案.md": {
+      "md5": "7519e0f682b2b2174aee5d096b29b319",
+      "size": 6432
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/BZ134-会话管理标准-会话存档能力/会话存档方案设计.md": {
+      "md5": "986c21c2c329b3c94da334aaa6ed2527",
+      "size": 5474
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/BZ134-会话管理标准-会话管理skill/scripts/Archive-CodexDayToSession.ps1": {
+      "md5": "57c99518fc4d5aca785fbeef3d7587ec",
+      "size": 12033
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/BZ134-会话管理标准-会话管理skill/scripts/Convert-CodexJsonlToSession.ps1": {
+      "md5": "636ae5eb71da15e36436a30abca91db9",
+      "size": 40284
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/BZ134-会话管理标准-会话管理skill/scripts/Convert-WorkBuddyJsonlToSession.py": {
+      "md5": "3ebcf9e6ecadc2524c8681877afab7be",
+      "size": 20554
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/BZ134-会话管理标准-会话管理skill/scripts/extract-jsonl-context-companion.py": {
+      "md5": "b472e8043590f31ee95e698f843161a8",
+      "size": 9550
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/BZ134-会话管理标准-会话管理skill/scripts/Extract-JsonlContextToSessionCompanion.ps1": {
+      "md5": "04837264d795e103a68e9750193a55ad",
+      "size": 16437
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/BZ134-会话管理标准-会话管理skill/scripts/plan-session-dedup.py": {
+      "md5": "8600016578fdee41ae2f186388c29250",
+      "size": 10696
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/BZ134-会话管理标准-会话管理skill/scripts/plan-session-reprojection.py": {
+      "md5": "871798fe526fe399dbb930d23c5b8b27",
+      "size": 12964
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/BZ134-会话管理标准-会话管理skill/scripts/Resolve-SessionSource.ps1": {
+      "md5": "a8957a342a4be405c5d6f8a13ffc35bc",
+      "size": 9686
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/BZ134-会话管理标准-会话管理skill/scripts/validate-session-frontmatter.py": {
+      "md5": "0ea0bb303671fbf5e3cc2960a95f4232",
+      "size": 9480
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/BZ134-会话管理标准-会话管理skill/SKILL.md": {
+      "md5": "e40517cd186b05e985ae3407c8ad5e0f",
+      "size": 31730
+    },
+    "A-标准层/A30-标准库/BZ134-会话管理标准/BZ134-会话管理标准.md": {
+      "md5": "f79d3e8c96aed4a33d6aa4159917c6fc",
+      "size": 45778
+    },
+    "A-标准层/A30-标准库/BZ135-会话与事项绑定标准/模板/沟通记录.md": {
+      "md5": "d8a707928de63f7f303636595f48756d",
+      "size": 2043
+    },
+    "A-标准层/A30-标准库/BZ135-会话与事项绑定标准/模板/沟通记录模板设计方案.md": {
+      "md5": "e77e93938fb8de042191d061e5ce108c",
+      "size": 3048
+    },
+    "A-标准层/A30-标准库/BZ135-会话与事项绑定标准/模板/事项状态.md": {
+      "md5": "4c6f99b29762bd9d770b462113cff426",
+      "size": 2041
+    },
+    "A-标准层/A30-标准库/BZ135-会话与事项绑定标准/模板/事项状态模板设计方案.md": {
+      "md5": "f4ffc31a67ad15951110f27a6104d3ee",
+      "size": 3733
+    },
+    "A-标准层/A30-标准库/BZ135-会话与事项绑定标准/BZ135-会话与事项绑定标准-话题管理能力/话题管理方案设计.md": {
+      "md5": "1358e1e3f5c4dea92461e976a604e3a8",
+      "size": 3432
+    },
+    "A-标准层/A30-标准库/BZ135-会话与事项绑定标准/BZ135-会话与事项绑定标准.md": {
+      "md5": "8ca0e3774637b0f62f483469198cdc4e",
+      "size": 30073
+    },
+    "A-标准层/A30-标准库/BZ136-操作体验标准/BZ136-操作体验标准.md": {
+      "md5": "8ee6af247ac10ccfb7f71fbcc6fb5c82",
+      "size": 7361
+    },
+    "A-标准层/A30-标准库/BZ138-分级分类标准/BZ138-分级分类标准.md": {
+      "md5": "44dfef1bbf3bca0a90448ac56b707f0d",
+      "size": 4682
+    },
+    "A-标准层/A30-标准库/BZ139-ID体系标准/BZ139-ID体系标准.md": {
+      "md5": "6fd30245a797774a3db8bbb018337b59",
+      "size": 9033
+    },
+    "A-标准层/A30-标准库/BZ140-关系标准/BZ140-关系标准.md": {
+      "md5": "cfe60d269154b537e2a6c1b2bfab05ed",
+      "size": 5177
+    },
+    "A-标准层/A30-标准库/BZ141-追溯标准/BZ141-追溯标准.md": {
+      "md5": "dfe9d548219f33df3f3ecbcbd37e7a9b",
+      "size": 3521
+    },
+    "A-标准层/A30-标准库/BZ142-索引标准/BZ142-索引标准-注册表模板模板/模板/通用注册表.md": {
+      "md5": "7596e15df0cad77153828015cae3dcf3",
+      "size": 946
+    },
+    "A-标准层/A30-标准库/BZ142-索引标准/BZ142-索引标准-注册表模板模板/MB111-注册表模板.md": {
+      "md5": "aee645a1b60eaed7246e078a47628654",
+      "size": 3944
+    },
+    "A-标准层/A30-标准库/BZ142-索引标准/BZ142-索引标准.md": {
+      "md5": "34533b560181e765314f57fefbcf6710",
+      "size": 2704
+    },
+    "A-标准层/A30-标准库/BZ143-知识建模标准/BZ143-知识建模标准.md": {
+      "md5": "962530f70f9d638c44396265768e9534",
+      "size": 3008
+    },
+    "A-标准层/A30-标准库/BZ144-语义标准/BZ144-语义标准.md": {
+      "md5": "7aca8b61e575279c560c079c006031dd",
+      "size": 2740
+    },
+    "A-标准层/A30-标准库/BZ145-质量元标准/BZ145-质量元标准.md": {
+      "md5": "1fc543a7a156ae51a047bfe6bb68c630",
+      "size": 2746
+    },
+    "A-标准层/A30-标准库/BZ146-生命周期标准/BZ146-生命周期标准.md": {
+      "md5": "b327941a88dee24fe85a3830c5d3cc08",
+      "size": 3693
+    },
+    "A-标准层/A30-标准库/BZ147-采集数据标准/BZ147-采集数据标准-Defuddleskill/agents/openai.yaml": {
+      "md5": "a42a96ece5510e7d0bd4cfa199c9cd79",
+      "size": 187
+    },
+    "A-标准层/A30-标准库/BZ147-采集数据标准/BZ147-采集数据标准-Defuddleskill/SKILL.md": {
+      "md5": "53b64e8a0a0e834eece53825a02c7906",
+      "size": 860
+    },
+    "A-标准层/A30-标准库/BZ147-采集数据标准/BZ147-采集数据标准-Defuddleskill/skill.yaml": {
+      "md5": "83501eb1606f151d0949e1fe7beaa3ab",
+      "size": 436
+    },
+    "A-标准层/A30-标准库/BZ147-采集数据标准/BZ147-采集数据标准-topic-monitorskill/agents/openai.yaml": {
+      "md5": "2c5d6d7dc57541c18de122c6a0738154",
+      "size": 190
+    },
+    "A-标准层/A30-标准库/BZ147-采集数据标准/BZ147-采集数据标准-topic-monitorskill/README.md": {
+      "md5": "4dd2cd08dd6e4470faf077978e8c4e30",
+      "size": 390
+    },
+    "A-标准层/A30-标准库/BZ147-采集数据标准/BZ147-采集数据标准-topic-monitorskill/scripts/run-monitor.ps1": {
+      "md5": "d2f5147e28bcc4acec562e8388fc46c1",
+      "size": 14710
+    },
+    "A-标准层/A30-标准库/BZ147-采集数据标准/BZ147-采集数据标准-topic-monitorskill/scripts/topics.json": {
+      "md5": "fe6049ab27294fa7a52f21fa51cc53eb",
+      "size": 15613
+    },
+    "A-标准层/A30-标准库/BZ147-采集数据标准/BZ147-采集数据标准-topic-monitorskill/SKILL.md": {
+      "md5": "eae22457f4c25f3b39c5c191cc4e2a96",
+      "size": 10621
+    },
+    "A-标准层/A30-标准库/BZ147-采集数据标准/BZ147-采集数据标准-topic-monitorskill/skill.yaml": {
+      "md5": "ed3b120e1ef95ea244a4bf916f849175",
+      "size": 654
+    },
+    "A-标准层/A30-标准库/BZ147-采集数据标准/BZ147-采集数据标准.md": {
+      "md5": "0e14274ddcace18f98a5ddf0edcc7ccd",
+      "size": 11540
+    },
+    "A-标准层/A30-标准库/BZ149-RBAC标准/BZ149-RBAC标准.md": {
+      "md5": "cc9ca67b8c10055d3ed5bc11217cd9aa",
+      "size": 4623
+    },
+    "A-标准层/A30-标准库/BZ150-Policy标准/BZ150-Policy标准.md": {
+      "md5": "2b74cbb259c337e40ce36e97d9faa8e0",
+      "size": 2858
+    },
+    "A-标准层/A30-标准库/BZ151-审计标准/BZ151-审计标准.md": {
+      "md5": "7855a06ad39fe22e498c618cf314d259",
+      "size": 3443
+    },
+    "A-标准层/A30-标准库/BZ152-合规标准/BZ152-合规标准.md": {
+      "md5": "02a45b5b14a10186ca696fa241b78dbe",
+      "size": 3126
+    },
+    "A-标准层/A30-标准库/BZ153-决策标准/BZ153-决策标准.md": {
+      "md5": "84587164caee76b0a9c84e90c735dde6",
+      "size": 2824
+    },
+    "A-标准层/A30-标准库/BZ154-所有权标准/BZ154-所有权标准.md": {
+      "md5": "34afd8e7a03847877baa1fa450744613",
+      "size": 2823
+    },
+    "A-标准层/A30-标准库/BZ155-责任标准/BZ155-责任标准.md": {
+      "md5": "1febc3c1e9e5f7c0e4f57e4c152426aa",
+      "size": 2698
+    },
+    "A-标准层/A30-标准库/BZ156-透明度标准/BZ156-透明度标准.md": {
+      "md5": "72a3d888ddbbc58c5052a4c43a7163a2",
+      "size": 2637
+    },
+    "A-标准层/A30-标准库/BZ157-文件访问权限治理标准/BZ157-文件访问权限治理标准.md": {
+      "md5": "b1833e323ce5783594ea03b6f682720b",
+      "size": 2545
+    },
+    "A-标准层/A30-标准库/BZ158-Experiment标准/BZ158-Experiment标准.md": {
+      "md5": "604b91ef8800b06dd20ad716a372d6c3",
+      "size": 3212
+    },
+    "A-标准层/A30-标准库/BZ159-Benchmark标准/BZ159-Benchmark标准.md": {
+      "md5": "51ad0a156e022b092c80c93374c27064",
+      "size": 2582
+    },
+    "A-标准层/A30-标准库/BZ160-Compare标准/BZ160-Compare标准.md": {
+      "md5": "c2b72b3f4620d79811fe2a49a6cb8946",
+      "size": 2241
+    },
+    "A-标准层/A30-标准库/BZ161-Upgrade标准/BZ161-Upgrade标准.md": {
+      "md5": "049ac4ee07496c808d48723cfcbc169d",
+      "size": 6723
+    },
+    "A-标准层/A30-标准库/BZ162-Migration标准/BZ162-Migration标准.md": {
+      "md5": "965a48111ff84239abf1040177235b29",
+      "size": 7451
+    },
+    "A-标准层/A30-标准库/BZ163-Rollback标准/BZ163-Rollback标准.md": {
+      "md5": "3aa32b46a531454aea8c0257b3097d1e",
+      "size": 2601
+    },
+    "A-标准层/A30-标准库/BZ164-Skill进化标准/BZ164-Skill进化标准-Skill进化skill/agents/openai.yaml": {
+      "md5": "cbb47ab8d1bd47f5753254f2328d1b2e",
+      "size": 193
+    },
+    "A-标准层/A30-标准库/BZ164-Skill进化标准/BZ164-Skill进化标准-Skill进化skill/SKILL.md": {
+      "md5": "3d986afa544b5ea5e25a41edf5ffd69c",
+      "size": 2614
+    },
+    "A-标准层/A30-标准库/BZ164-Skill进化标准/BZ164-Skill进化标准-Skill进化skill/skill.yaml": {
+      "md5": "cb3c33e35e14f61b98ccc52b953c430f",
+      "size": 624
+    },
+    "A-标准层/A30-标准库/BZ164-Skill进化标准/BZ164-Skill进化标准.md": {
+      "md5": "9352cd9be7a8c25820f3ce92a60a51a7",
+      "size": 8284
+    },
+    "A-标准层/A30-标准库/BZ165-持续改进标准/BZ165-持续改进标准-持续进化skill/agents/openai.yaml": {
+      "md5": "b424c5ec064df7f983ec131baa1bc561",
+      "size": 190
+    },
+    "A-标准层/A30-标准库/BZ165-持续改进标准/BZ165-持续改进标准-持续进化skill/SKILL.md": {
+      "md5": "7e0918a6fd3645ce063b25f86a2ccae8",
+      "size": 8386
+    },
+    "A-标准层/A30-标准库/BZ165-持续改进标准/BZ165-持续改进标准.md": {
+      "md5": "23dc7ac7cd176167c21df7594df6ffce",
+      "size": 8107
+    },
+    "A-标准层/A30-标准库/BZ166-进化记录标准/BZ166-进化记录标准.md": {
+      "md5": "f80483681e477e7a61d284d2d9a62470",
+      "size": 6741
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-服务端同步部署能力/服务端同步部署方案设计.md": {
+      "md5": "e5c2c5228554b3a3cf17ceec31efa623",
+      "size": 2357
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-服务端同步部署skill/SKILL.md": {
+      "md5": "e0ac9330a305b55e2e92d6dbfeaac16a",
+      "size": 5152
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新能力/客户端更新方案设计.md": {
+      "md5": "df9e17247d41dd527df05ce02fec7483",
+      "size": 6921
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新skill/references/客户端升级前自检清单-跨平台.md": {
+      "md5": "de6a0d24df794c76f1729ac1b6499030",
+      "size": 6826
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新skill/scripts/扫描-旧A层内容覆盖率.py": {
+      "md5": "78eb37c539cce38c2fad4e50a97d03c8",
+      "size": 8323
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新skill/scripts/Get-LoganClientMigrationAudit.ps1": {
+      "md5": "3b696c19a5fd90902dda2d1a4124a9a8",
+      "size": 6207
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新skill/scripts/Initialize-LoganClientStructure.ps1": {
+      "md5": "e48da18588be4b9936ccdac38b6eab26",
+      "size": 28455
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新skill/scripts/Invoke-LoganClientUpgrade.ps1": {
+      "md5": "e1d743ec0bf577fdbe2c3a95c396e043",
+      "size": 30769
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新skill/scripts/Invoke-LoganUpgradeResolution.ps1": {
+      "md5": "2062c9d2752af8261b72e2c1169ab788",
+      "size": 13273
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新skill/scripts/Logan客户端升级后一键验收.ps1": {
+      "md5": "9da52026628b6ec253ca241e67983dcc",
+      "size": 39480
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新skill/scripts/Test-CrossInstanceBaseline.ps1": {
+      "md5": "12e1c38ea61c5c08077e65ee20ea18cb",
+      "size": 5131
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新skill/SKILL.md": {
+      "md5": "f773583ea40342cb02ec7ffeb8796c01",
+      "size": 19737
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-知识库Git管理能力/知识库Git管理方案.md": {
+      "md5": "36471b0fd3575be5287734e192930e11",
+      "size": 6674
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-Gitee操作能力/Gitee操作流程.md": {
+      "md5": "1295a508cd7996f4715033d0756d66f8",
+      "size": 10182
+    },
+    "A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准.md": {
+      "md5": "70c9822f18c4b480eb98dd419148fab0",
+      "size": 32132
+    },
+    "A-标准层/A30-标准库/BZ168-客户端回传标准/BZ168-客户端回传标准.md": {
+      "md5": "c98fe050c9dc908a6f68092aaa6cbe44",
+      "size": 23647
+    },
+    "A-标准层/A30-标准库/BZ169-模块重构标准/模板/重构调整方案.md": {
+      "md5": "6f94077d484a2e63737b7af3bb30445e",
+      "size": 1311
+    },
+    "A-标准层/A30-标准库/BZ169-模块重构标准/模板/重构前分析评估报告.md": {
+      "md5": "aa3f4c21911f88cb1e73610d81432c68",
+      "size": 1234
+    },
+    "A-标准层/A30-标准库/BZ169-模块重构标准/模板/重构完成情况报告.md": {
+      "md5": "bc0716ccda1b87ed26b245196f088ffb",
+      "size": 1390
+    },
+    "A-标准层/A30-标准库/BZ169-模块重构标准/模板/重构执行记录.md": {
+      "md5": "7972249499eae327ce932d0ddd033376",
+      "size": 989
+    },
+    "A-标准层/A30-标准库/BZ169-模块重构标准/BZ169-模块重构标准.md": {
+      "md5": "44cd94ef5b3dfe0b7b29d3f46e790363",
+      "size": 8191
+    },
+    "A-标准层/A30-标准库/BZ170-客户端热升级标准/BZ170-客户端热升级标准-升级处置预案能力/升级处置预案.json": {
+      "md5": "c4f878f528c022df7f8c50b95b38d9fb",
+      "size": 8998
+    },
+    "A-标准层/A30-标准库/BZ170-客户端热升级标准/BZ170-客户端热升级标准.md": {
+      "md5": "548d7ef624fb8c73d26448e20076bb6a",
+      "size": 20237
+    },
+    "A-标准层/A30-标准库/BZ172-开发流程标准/BZ172-开发流程标准.md": {
+      "md5": "d87c237b1564286cc73a5e4fcd8bbf65",
+      "size": 5960
+    },
+    "A-标准层/A30-标准库/BZ173-编码标准/BZ173-编码标准.md": {
+      "md5": "59c4dafc9292999166ca23a52866d3ff",
+      "size": 2624
+    },
+    "A-标准层/A30-标准库/BZ174-文档开发标准/BZ174-文档开发标准.md": {
+      "md5": "1f7f985bd0476b7176f7e1639f027125",
+      "size": 2946
+    },
+    "A-标准层/A30-标准库/BZ175-Skill开发标准/BZ175-Skill开发标准.md": {
+      "md5": "0759c6bd74828a573af0f573d3b76256",
+      "size": 6863
+    },
+    "A-标准层/A30-标准库/BZ176-Prompt开发标准/BZ176-Prompt开发标准.md": {
+      "md5": "ea0e4d5b0ca1d6d29f1c8339f502ed94",
+      "size": 3042
+    },
+    "A-标准层/A30-标准库/BZ177-Workflow开发标准/BZ177-Workflow开发标准.md": {
+      "md5": "35d2e7a217d306143a2bd57691536a41",
+      "size": 2549
+    },
+    "A-标准层/A30-标准库/BZ178-Release标准/BZ178-Release标准.md": {
+      "md5": "8a14365cfa1a9bf132c600deb6389fcc",
+      "size": 9828
+    },
+    "A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管能力/场景矩阵-GitHub-Gitee.md": {
+      "md5": "c3f38cf8a3a44d07bf735ced61dc0051",
+      "size": 2576
+    },
+    "A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管能力/客户端下载与反馈.md": {
+      "md5": "113c5f92b21b716abd8716e4d385e95a",
+      "size": 1718
+    },
+    "A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管能力/能力说明.md": {
+      "md5": "3a277113330673b3d430b64236b3a898",
+      "size": 1358
+    },
+    "A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管协作skill/agents/openai.yaml": {
+      "md5": "43a9e1b9d3026947e83f256bbdc7bf79",
+      "size": 162
+    },
+    "A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管协作skill/references/feedback.md": {
+      "md5": "04e071ab33e28af4710ed687fb15e5db",
+      "size": 1374
+    },
+    "A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管协作skill/references/mirror-validation.md": {
+      "md5": "8ba1f07c9f4f8ac4e2c7e4c966f6bc8b",
+      "size": 2880
+    },
+    "A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管协作skill/references/scenarios.md": {
+      "md5": "8b58da697dc718b3cb85ebb0fc680624",
+      "size": 1975
+    },
+    "A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管协作skill/scripts/Invoke-CodeHostingWorkflow.ps1": {
+      "md5": "5a22703913aae60f23af8d8eaa223943",
+      "size": 23520
+    },
+    "A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管协作skill/SKILL.md": {
+      "md5": "5425b6a3c70332554c0c772e0650c024",
+      "size": 7442
+    },
+    "A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准.md": {
+      "md5": "b643127d3d18a0cdd302c39ab3faab23",
+      "size": 11812
+    },
+    "A-标准层/A30-标准库/BZ180-PowerShell开发标准/BZ180-PowerShell开发标准.md": {
+      "md5": "5d5b6de00190ac71273933e3a1c586a4",
+      "size": 5573
+    },
+    "A-标准层/A30-标准库/BZ181-Markdown表格标准/BZ181-Markdown表格标准.md": {
+      "md5": "6908273a898fe00ece3b70b6ad421251",
+      "size": 6607
+    },
+    "A-标准层/A30-标准库/BZ182-MCP标准/BZ182-MCP标准.md": {
+      "md5": "45ebfe0123f099dca6e11e038d50e079",
+      "size": 2185
+    },
+    "A-标准层/A30-标准库/BZ183-API标准/BZ183-API标准.md": {
+      "md5": "347a49ebf64cee5441b29ec48fa6a47d",
+      "size": 2326
+    },
+    "A-标准层/A30-标准库/BZ184-Tool标准/BZ184-Tool标准.md": {
+      "md5": "3dbc4c1afbc6433e82dc00546295bbcf",
+      "size": 2458
+    },
+    "A-标准层/A30-标准库/BZ185-配置标准/BZ185-配置标准-服务端接口能力/服务端接口说明.md": {
+      "md5": "088930643a7eb231515256e3b98fc08d",
+      "size": 2805
+    },
+    "A-标准层/A30-标准库/BZ185-配置标准/BZ185-配置标准.md": {
+      "md5": "933a3e6fc3435fbb31d2f048c74206d3",
+      "size": 10558
+    },
+    "A-标准层/A30-标准库/BZ186-日志标准/BZ186-日志标准.md": {
+      "md5": "02a5460991e98f8afb6b1461f6e938aa",
+      "size": 7866
+    },
+    "A-标准层/A30-标准库/BZ187-监控标准/BZ187-监控标准-系统自检能力/系统自检方案设计.md": {
+      "md5": "9a2735329abf2288241a4d8ee40432e8",
+      "size": 3390
+    },
+    "A-标准层/A30-标准库/BZ187-监控标准/BZ187-监控标准-系统自检skill/agents/openai.yaml": {
+      "md5": "78aadeb64edd71bb83c300437bc05f76",
+      "size": 68
+    },
+    "A-标准层/A30-标准库/BZ187-监控标准/BZ187-监控标准-系统自检skill/SKILL.md": {
+      "md5": "085786575b28caf7b13cf1042034d2f6",
+      "size": 10348
+    },
+    "A-标准层/A30-标准库/BZ187-监控标准/BZ187-监控标准.md": {
+      "md5": "319a1c10c18dd50049dfb95ec9edd990",
+      "size": 9017
+    },
+    "A-标准层/A30-标准库/BZ188-性能标准/BZ188-性能标准.md": {
+      "md5": "942072594b2d23981f2703f5518d947d",
+      "size": 1972
+    },
+    "A-标准层/A30-标准库/BZ189-审计追踪标准/BZ189-审计追踪标准.md": {
+      "md5": "ca5492a06df79158b8c9136c01b2e892",
+      "size": 3453
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-默认邮箱配置能力/默认邮箱配置.md": {
+      "md5": "63e419b954c6fc3f2e7584f0a87c8186",
+      "size": 4282
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-邮件管理skill/agents/openai.yaml": {
+      "md5": "f87e6e85ddde6fbe3f1e5c35e80be3bf",
+      "size": 221
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-邮件管理skill/references/参考文档.md": {
+      "md5": "7fa7426cd7be7faba65b35e2516221a1",
+      "size": 1272
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-邮件管理skill/SKILL.md": {
+      "md5": "fb98264f715e8c40d4c1b6b922875808",
+      "size": 11149
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-邮件模板族模板/测试邮件模板.md": {
+      "md5": "fd51b0a1637b45f481303063418690f0",
+      "size": 364
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-邮件模板族模板/对外联系邮件模板.md": {
+      "md5": "f2a528d0b58a27171fccc3d292851328",
+      "size": 384
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-邮件模板族模板/内部通知邮件模板.md": {
+      "md5": "99a5d295aee277f69fc998a5f20b611b",
+      "size": 362
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-邮件模板族模板/正式函件邮件模板.md": {
+      "md5": "e0b046bc3d565a71db82ff0e2ab127f9",
+      "size": 375
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-邮件模板族模板/README.md": {
+      "md5": "7cc4648999ab4b07be32d7c044c53139",
+      "size": 1281
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-邮件收发能力/邮件收发方案设计.md": {
+      "md5": "d0670a03dcffc6970dc84e0f5a28d0f1",
+      "size": 7904
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-agently-mailskill/agents/openai.yaml": {
+      "md5": "fc11da44fb4f2750509fbc9baa58a1e6",
+      "size": 308
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-agently-mailskill/SKILL.md": {
+      "md5": "3c82d412d785471105e120a425bb9728",
+      "size": 12349
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准-agently-mailskill/skill.yaml": {
+      "md5": "bd6199b5bae94b21b6d0a344ebfbf17e",
+      "size": 402
+    },
+    "A-标准层/A30-标准库/BZ190-邮件集成标准/BZ190-邮件集成标准.md": {
+      "md5": "d510ff07826b54563cc675e31188bcb7",
+      "size": 18751
+    },
+    "A-标准层/A30-标准库/BZ191-定时任务标准/BZ191-定时任务标准.md": {
+      "md5": "66022416db0cccc19e4fdce72054d01d",
+      "size": 6657
+    },
+    "A-标准层/A30-标准库/BZ192-浏览器操作标准/BZ192-浏览器操作标准-多模型网页评审能力/多模型网页评审方案设计.md": {
+      "md5": "7573911b77473c6d270256cd0bcf85f4",
+      "size": 8116
+    },
+    "A-标准层/A30-标准库/BZ192-浏览器操作标准/BZ192-浏览器操作标准-浏览器操作skill/SKILL.md": {
+      "md5": "62bf7bc2a442b6a2153ad2c8ddf959be",
+      "size": 5574
+    },
+    "A-标准层/A30-标准库/BZ192-浏览器操作标准/BZ192-浏览器操作标准-浏览器自动化能力/浏览器自动化方案设计.md": {
+      "md5": "d981453f0a97213d0329bcac0db4a21f",
+      "size": 4899
+    },
+    "A-标准层/A30-标准库/BZ192-浏览器操作标准/BZ192-浏览器操作标准.md": {
+      "md5": "13a2034886be159d360dbb4197724d61",
+      "size": 5358
+    },
+    "A-标准层/A30-标准库/BZ193-PDF转MD标准/BZ193-PDF转MD标准-PDF转MD能力/PDF转MD方案设计.md": {
+      "md5": "7b3b3cca8179e3970d8eea6fbc5582ab",
+      "size": 6312
+    },
+    "A-标准层/A30-标准库/BZ193-PDF转MD标准/BZ193-PDF转MD标准-PDF转MDskill/SKILL.md": {
+      "md5": "565ee94f25acb196933c1a20794eeb20",
+      "size": 4198
+    },
+    "A-标准层/A30-标准库/BZ193-PDF转MD标准/BZ193-PDF转MD标准.md": {
+      "md5": "4d7273e0def1b8d41f0126ea7af45109",
+      "size": 3353
+    },
+    "A-标准层/A30-标准库/BZ195-自评审标准/BZ195-自评审标准.md": {
+      "md5": "8156a3b54f9f42b1dcfc4a14242dfbf4",
+      "size": 2981
+    },
+    "A-标准层/A30-标准库/BZ196-Bug标准/BZ196-Bug标准.md": {
+      "md5": "e068eb65dba89c82382a53ef44ca1ca6",
+      "size": 2918
+    },
+    "A-标准层/A30-标准库/BZ197-合规标准/BZ197-合规标准.md": {
+      "md5": "8ce2d4ba940a093501309f0fdbbdf617",
+      "size": 2277
+    },
+    "A-标准层/A30-标准库/BZ198-验收标准/BZ198-验收标准.md": {
+      "md5": "a8700919b8a01027136563407ae64c75",
+      "size": 2143
+    },
+    "A-标准层/A30-标准库/BZ199-性能标准/BZ199-性能标准.md": {
+      "md5": "ecc3a042efd5331e3017343c6f916f00",
+      "size": 2077
+    },
+    "A-标准层/A30-标准库/BZ200-安全标准/BZ200-安全标准.md": {
+      "md5": "8770dff7889d90056f56bb54f65a4397",
+      "size": 2150
+    },
+    "A-标准层/A30-标准库/BZ201-回滚标准/BZ201-回滚标准.md": {
+      "md5": "9ba82ab13d9a260b326fccc365ef7419",
+      "size": 2006
+    },
+    "A-标准层/A30-标准库/BZ202-Checklist标准/BZ202-Checklist标准-Checklist模板模板/模板/Skill生命周期Checklist.md": {
+      "md5": "d5418de85c3a915c4ab7bb8c23f0a888",
+      "size": 2211
+    },
+    "A-标准层/A30-标准库/BZ202-Checklist标准/BZ202-Checklist标准-Checklist模板模板/模板/Skill生命周期Checklist设计方案.md": {
+      "md5": "69c0ad5ea55372bcd8eba1f85260dcc4",
+      "size": 1196
+    },
+    "A-标准层/A30-标准库/BZ202-Checklist标准/BZ202-Checklist标准-Checklist模板模板/MB108-Checklist模板.md": {
+      "md5": "b4583ec9cd509708b97a9b1aed369b73",
+      "size": 1962
+    },
+    "A-标准层/A30-标准库/BZ202-Checklist标准/BZ202-Checklist标准.md": {
+      "md5": "a3cbec337addfd74033ed6d6ab26255d",
+      "size": 2013
+    },
+    "A-标准层/A30-标准库/BZ203-Skill验证标准/BZ203-Skill验证标准.md": {
+      "md5": "c49e6e55f1c805c163386914f01dea63",
+      "size": 7902
+    },
+    "A-标准层/A30-标准库/BZ204-编码修复标准/BZ204-编码修复标准-编码修复skill/README.md": {
+      "md5": "a01ff236ca8a127f78a7493d90ee4a53",
+      "size": 353
+    },
+    "A-标准层/A30-标准库/BZ204-编码修复标准/BZ204-编码修复标准-编码修复skill/SKILL.md": {
+      "md5": "67e36715e9a4b1a24f4ad5aa7fa4b805",
+      "size": 6383
+    },
+    "A-标准层/A30-标准库/BZ204-编码修复标准/BZ204-编码修复标准.md": {
+      "md5": "2847f8a2e715270ec0c110a6c7d4b138",
+      "size": 3516
+    },
+    "A-标准层/A30-标准库/BZ205-初始化标准/BZ205-初始化标准.md": {
+      "md5": "4a38e63d388c18a379b8bd5a23b23b8b",
+      "size": 3087
+    },
+    "A-标准层/A30-标准库/BZ206-环境部署标准/BZ206-环境部署标准.md": {
+      "md5": "7e16dd7da7e448bc3ca76029ebb55570",
+      "size": 2430
+    },
+    "A-标准层/A30-标准库/BZ207-Git部署标准/BZ207-Git部署标准.md": {
+      "md5": "ac300bff1d7df4ec918972a82fe15e25",
+      "size": 2079
+    },
+    "A-标准层/A30-标准库/BZ208-MCP部署标准/BZ208-MCP部署标准.md": {
+      "md5": "30c6df3def18c41f954029f94f37a5f0",
+      "size": 1975
+    },
+    "A-标准层/A30-标准库/BZ209-Skill注册标准/BZ209-Skill注册标准.md": {
+      "md5": "dfa782a36bc1631336796dee58c3abda",
+      "size": 8683
+    },
+    "A-标准层/A30-标准库/BZ210-Agent注册标准/BZ210-Agent注册标准.md": {
+      "md5": "df068fc94f9dc954b2b0019a80c4ab80",
+      "size": 2515
+    },
+    "A-标准层/A30-标准库/BZ211-Backup标准/BZ211-Backup标准.md": {
+      "md5": "9350f6646fbee3f642c1dd0873e16ccd",
+      "size": 2164
+    },
+    "A-标准层/A30-标准库/BZ212-恢复标准/BZ212-恢复标准.md": {
+      "md5": "0acbbf2804af619ace757d9fb470a42e",
+      "size": 2479
+    },
+    "A-标准层/A30-标准库/BZ213-客户端冷启动标准/启动logan版本-操作说明.md": {
+      "md5": "8c3a8df2c7f76434f70b74eb26127418",
+      "size": 4252
+    },
+    "A-标准层/A30-标准库/BZ213-客户端冷启动标准/启动Logan版本.cmd": {
+      "md5": "7bf41ba63ffd9d6091540dc7fbe965e4",
+      "size": 235
+    },
+    "A-标准层/A30-标准库/BZ213-客户端冷启动标准/BZ213-客户端冷启动标准-客户端部署能力/客户端新手部署指南.md": {
+      "md5": "b99fbde69385c46598fc579e71b9c63a",
+      "size": 30213
+    },
+    "A-标准层/A30-标准库/BZ213-客户端冷启动标准/BZ213-客户端冷启动标准-客户端部署能力/bootstrap/Install-LoganClient.ps1": {
+      "md5": "0b73a73bc433f0b24643177c6d0e40ef",
+      "size": 5648
+    },
+    "A-标准层/A30-标准库/BZ213-客户端冷启动标准/BZ213-客户端冷启动标准-客户端部署能力/bootstrap/Install-LoganClient.sh": {
+      "md5": "a644773383c3d0994398e9c498077de7",
+      "size": 323
+    },
+    "A-标准层/A30-标准库/BZ213-客户端冷启动标准/BZ213-客户端冷启动标准-客户端部署能力/bootstrap/Verify-LoganClient.ps1": {
+      "md5": "0e155da835c611ac7ca342fbd4b7d7ab",
+      "size": 2101
+    },
+    "A-标准层/A30-标准库/BZ213-客户端冷启动标准/BZ213-客户端冷启动标准-客户端试点能力/客户端试点执行手册.md": {
+      "md5": "1a69f1bdbde9b50803827557a484a0ff",
+      "size": 5646
+    },
+    "A-标准层/A30-标准库/BZ213-客户端冷启动标准/BZ213-客户端冷启动标准-客户端自定义改动能力/客户端自定义改动与层治理方案.md": {
+      "md5": "27ad357019122190419783809609edd9",
+      "size": 6274
+    },
+    "A-标准层/A30-标准库/BZ213-客户端冷启动标准/BZ213-客户端冷启动标准.md": {
+      "md5": "f65737c0582ac418c19148c408f15ce8",
+      "size": 20138
+    },
+    "A-标准层/A30-标准库/BZ213-客户端冷启动标准/Logan-Activate.ps1": {
+      "md5": "da7a0166cc2c13cd05ce91a89fbda462",
+      "size": 11560
+    },
+    "A-标准层/A30-标准库/BZ215-Logan问题自动反馈标准/BZ215-Logan问题自动反馈标准.md": {
+      "md5": "00c86dd22c5540debc234248efbc0dfb",
+      "size": 12472
+    },
+    "A-标准层/A30-标准库/BZ218-已知问题防复发标准/BZ218-已知问题防复发标准.md": {
+      "md5": "79bbcbc9c03517a65251234ff933a593",
+      "size": 15656
+    },
+    "A-标准层/A30-标准库/BZ219-模板管理标准/模板/实例启动绑定-模板.json": {
+      "md5": "06d52248de2858283d159b945faa8f06",
+      "size": 791
+    },
+    "A-标准层/A30-标准库/BZ219-模板管理标准/AGENTS-模板.md": {
+      "md5": "a4c5639ac23555bd88642aa3a6a97153",
+      "size": 84254
+    },
+    "A-标准层/A30-标准库/BZ219-模板管理标准/BZ219-模板管理标准.md": {
+      "md5": "6574529aa2642b6acd4757ebf69137f8",
+      "size": 14517
+    },
+    "A-标准层/A30-标准库/BZ222-注册一致性标准/BZ222-注册一致性标准-外部对标与附录.md": {
+      "md5": "8d6b07169e08e614f3b48003c023ef4c",
+      "size": 6117
+    },
+    "A-标准层/A30-标准库/BZ222-注册一致性标准/BZ222-注册一致性标准-注册一致性能力/注册一致性-接入点清单.md": {
+      "md5": "f4aa257c557a74bd10478c868ce25bc4",
+      "size": 3844
+    },
+    "A-标准层/A30-标准库/BZ222-注册一致性标准/BZ222-注册一致性标准-注册一致性能力/注册一致性能力方案设计.md": {
+      "md5": "15826af4da945d12aa4cda60134b3670",
+      "size": 6386
+    },
+    "A-标准层/A30-标准库/BZ222-注册一致性标准/BZ222-注册一致性标准-注册一致性能力/资产包-注册一致性/README-部署说明.md": {
+      "md5": "606ee7f5f7afbf61e01381a8bd5f70e4",
+      "size": 3384
+    },
+    "A-标准层/A30-标准库/BZ222-注册一致性标准/BZ222-注册一致性标准-注册一致性能力/资产包-注册一致性/Remove-DuplicateSessionNotes.ps1": {
+      "md5": "d01043d2ccaf32e241b7b040a593a415",
+      "size": 5519
+    },
+    "A-标准层/A30-标准库/BZ222-注册一致性标准/BZ222-注册一致性标准-注册一致性能力/资产包-注册一致性/Sync-SessionRegistry.ps1": {
+      "md5": "fc8835e58f7c14e593b904a0b82ae810",
+      "size": 13869
+    },
+    "A-标准层/A30-标准库/BZ222-注册一致性标准/BZ222-注册一致性标准.md": {
+      "md5": "2e2385dfbcae05f1f17b6688100c3d60",
+      "size": 9230
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/BZ223-YAML元数据标准.md": {
+      "md5": "95221e22d9356874b9742aa764cf164d",
+      "size": 18766
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/registry/字段登记表.md": {
+      "md5": "7d519e43002ff6321c348b0a6b0e8dd3",
+      "size": 15218
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/envelope.schema.json": {
+      "md5": "056cc07cd28f8d4ea9c74f0871835f0b",
+      "size": 10661
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/asset.schema.json": {
+      "md5": "f010e98796cd1964f8394df8712abfe4",
+      "size": 13088
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/capability.schema.json": {
+      "md5": "05eef6c0628d7daa2d51ccc3362120e1",
+      "size": 12305
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/comm_record.schema.json": {
+      "md5": "d27340129384563a0b0225f7b6b7b79d",
+      "size": 12359
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/config.schema.json": {
+      "md5": "d26f0b32f2ad2739fc70e7d70f5e07b3",
+      "size": 12672
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/framework.schema.json": {
+      "md5": "b63d8938f2f9d664891ad9a3a40f86d1",
+      "size": 12464
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/input_item.schema.json": {
+      "md5": "5174d1430af59e01d8d800ade285b55f",
+      "size": 13150
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/item.schema.json": {
+      "md5": "47eb59c77035b6bb14865da0980479cf",
+      "size": 12648
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/layer_spec.schema.json": {
+      "md5": "2a1f13f61e596617abc461a1ef35900c",
+      "size": 12200
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/log.schema.json": {
+      "md5": "b880f07eacc375949bf42caf3afc3462",
+      "size": 12254
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/mail_record.schema.json": {
+      "md5": "1c2ef5ee27ddef20eb6bf163b955b98e",
+      "size": 13129
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/memory.schema.json": {
+      "md5": "78dfb693192c8473284a7675c8ba90ce",
+      "size": 12368
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/nav.schema.json": {
+      "md5": "fa5f6bc0b196e854081dd9fd491915cb",
+      "size": 12188
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/registry.schema.json": {
+      "md5": "2cc99c0765f3f6042378e1f5b60ce814",
+      "size": 12293
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/release.schema.json": {
+      "md5": "6a8a08f4702c561991bea2f893e3eff2",
+      "size": 12459
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/report.schema.json": {
+      "md5": "8eec8cae84360cc5d610fe06e92b85c6",
+      "size": 12351
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/run_record.schema.json": {
+      "md5": "1ce9819b9b7b8d0738911ae7b85f875a",
+      "size": 12833
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/session_archive.schema.json": {
+      "md5": "7eb09fb3779bb7acab7ca5cdf8881c1f",
+      "size": 14833
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/skill.schema.json": {
+      "md5": "d2e9d92f9657012c63ede38352e25bb6",
+      "size": 12368
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/standard.schema.json": {
+      "md5": "624f3b2edcf3529b98921105f38e8f87",
+      "size": 13337
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/kinds/template.schema.json": {
+      "md5": "1416bfecd2338024f247de9c5ba117ca",
+      "size": 12451
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/registry.json": {
+      "md5": "9e36c73008922ea673602b5dbb60668b",
+      "size": 32680
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/asset_category.json": {
+      "md5": "e8c15cf5c5c24d9696a97fede1341b48",
+      "size": 1360
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/confidence.json": {
+      "md5": "6454e4c5fece0d379c20d74fa2dea4d3",
+      "size": 558
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/constraint.json": {
+      "md5": "ee76ea6ab0b1da12fef17e6e69399080",
+      "size": 708
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/cycle.json": {
+      "md5": "4f6a3904b02124dba72012929919e308",
+      "size": 346
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/data_class.json": {
+      "md5": "7eeec2d1c8e9a4d647f07aa2d19d1aff",
+      "size": 669
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/importance.json": {
+      "md5": "1b493ada25af28237242b27996d49ec1",
+      "size": 761
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/input_type.json": {
+      "md5": "98026b71e69d860c2994a048be949c03",
+      "size": 565
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/kind.json": {
+      "md5": "8df79aaeaddf05c5aa02c175e380eea0",
+      "size": 1088
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/layer.json": {
+      "md5": "19f44fa027ef808a2773a946d0cd6cee",
+      "size": 656
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/mail_direction.json": {
+      "md5": "3d464c0a618516567c89764b3a66f042",
+      "size": 361
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/mail_state.json": {
+      "md5": "7bfe7fa2465ab20443610dbd020568d5",
+      "size": 511
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/publish_scope.json": {
+      "md5": "003f47fe5224b7e8e656a74b34a40588",
+      "size": 424
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/record_type.json": {
+      "md5": "a5b7a81ded9035dbfa43624ba8394750",
+      "size": 883
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/relation-type.json": {
+      "md5": "3cccbe7f3bbc7c6f0762a124f7c328f2",
+      "size": 1970
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/result.json": {
+      "md5": "f8c8e141f7e13e8bbcd42c96d2a2f568",
+      "size": 503
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/retrieval.json": {
+      "md5": "aa6dbe6baa71f551db1a828cf4024031",
+      "size": 443
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/stage.json": {
+      "md5": "e31417f36bdff022952f2f2a661e0305",
+      "size": 583
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/state.json": {
+      "md5": "d0a66a536deba23a667f1739f56bbdad",
+      "size": 715
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/status.json": {
+      "md5": "8cce68cf24fc6dc4f82f284ec2427f4d",
+      "size": 3783
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/schema/vocab/std_scope.json": {
+      "md5": "cc6f86ec6eb1f0765756ea44a94d5ae3",
+      "size": 503
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/scripts/apply-a-layer-upgrade.py": {
+      "md5": "2f784ab9baa10fb244380477cf24af56",
+      "size": 7932
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/scripts/apply-migration.py": {
+      "md5": "d9de6475e40b589efa71d0169519638e",
+      "size": 11670
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/scripts/build-artifacts.py": {
+      "md5": "18cfda1c6e91045a327c3ff8febd64b6",
+      "size": 3289
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/scripts/logan_registry.py": {
+      "md5": "a885b756e4b98b60a2aaf6179ef0b545",
+      "size": 40108
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/scripts/plan-migration.py": {
+      "md5": "8a22f2d74a5792ef929bd8246c6e92c3",
+      "size": 9114
+    },
+    "A-标准层/A30-标准库/BZ223-YAML元数据标准/scripts/validate-frontmatter.py": {
+      "md5": "dec46119ad76a6dce1e6fb3632f0af0e",
+      "size": 9430
+    },
+    "A-标准层/A90-标准管理区/README.md": {
+      "md5": "01bb2f21e8e072e95007d9e8e55e8340",
+      "size": 355
+    },
+    "A-标准层/Logan客户端升级后一键验收.ps1": {
+      "md5": "589bbde92e45bf0a9cb935c6d33a8c22",
+      "size": 2068
+    },
+    "A-标准层/README.md": {
+      "md5": "341f38fcad44597efffc07245dcdefb4",
+      "size": 5516
+    },
+    "bootstrap/Install-LoganClient.ps1": {
+      "md5": "0b73a73bc433f0b24643177c6d0e40ef",
+      "size": 5648
+    },
+    "bootstrap/Install-LoganClient.sh": {
+      "md5": "a644773383c3d0994398e9c498077de7",
+      "size": 323
+    },
+    "bootstrap/Verify-LoganClient.ps1": {
+      "md5": "0e155da835c611ac7ca342fbd4b7d7ab",
+      "size": 2101
+    },
+    "INSTALL.md": {
+      "md5": "7ae8a2d12e0748f86d9a910ba3a7c5f1",
+      "size": 2715
+    },
+    "README.md": {
+      "md5": "9abed0f8d4c368d637ff1a8cb8d55293",
+      "size": 2087
+    },
+    "release.json": {
+      "md5": "05d142760a58750fb52a0a2b2251bd57",
+      "size": 509
+    }
+  }
+}

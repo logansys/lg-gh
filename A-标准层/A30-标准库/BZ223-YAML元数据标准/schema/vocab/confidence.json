@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "logan/vocab/confidence/v1",
+  "title": "Logan 词表: confidence (可信度)",
+  "type": "string",
+  "enum": [
+    "verified",
+    "likely",
+    "unverified"
+  ],
+  "x-prefLabels": {
+    "verified": "已核验",
+    "likely": "较可信",
+    "unverified": "未核验"
+  },
+  "x-aliases": {
+    "high": {
+      "confidence": "verified"
+    },
+    "medium": {
+      "confidence": "likely"
+    },
+    "_numeric": {
+      "rule": ">=90 verified; 70-89 likely; <70 unverified"
+    }
+  }
+}
