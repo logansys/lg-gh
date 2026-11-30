@@ -3,7 +3,7 @@ title: "SX{n}-{事项名称}-45-复盘总结"
 id: "SX{n}-45-retrospective"
 type: "事项复盘总结"
 status: "draft"
-version: "1.01"
+version: "1.02"
 created: "{YYYY-MM-DD HH:MM}"
 updated: "{YYYY-MM-DD HH:MM}"
 creator: "logan-codex-260704"
@@ -38,10 +38,11 @@ lifecycle: "随事项生命周期"
 | 类型 | 内容 | 后续动作 |
 |------|------|----------|
 | 标准升级 | {内容} | {是否写入 A 层} |
-| 记忆沉淀 | {内容} | {是否写入当前事项 SX-记忆.md} |
+| 事项记忆 | {一句话摘要} | {写入当前事项 `10-主文档/事项记忆入口`，并附唯一来源链接} |
 | Skill 改进 | {内容} | {是否创建/升级 Skill} |
 
 ## 变更记录
 
+- v1.02 ({YYYY-MM-DD HH:MM}): 废止独立 `SX-记忆.md`；复盘摘要写入当前事项 `10-主文档/事项记忆入口`。
 - v1.01 ({YYYY-MM-DD HH:MM}): 记忆落点改为当前事项 `SX-记忆.md`。
 - v1.00 ({YYYY-MM-DD HH:MM}): 创建。

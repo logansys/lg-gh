@@ -25,7 +25,9 @@ function Get-TreeFingerprint([string]$Path) {
         return [pscustomobject]@{exists=$false;files=0;bytes=0;sha256=$null}
     }
     $files = @(Get-ChildItem -LiteralPath $Path -Recurse -File | Where-Object {
-        $_.FullName -notmatch '\\历史版本-' -and $_.FullName -notmatch '\\__pycache__\\' -and $_.FullName -notmatch '\\.git\\'
+        $_.FullName -notmatch '[\\/]历史版本-' -and
+        $_.FullName -notmatch '[\\/]__pycache__[\\/]' -and
+        $_.FullName -notmatch '[\\/]\.git[\\/]'
     } | Sort-Object FullName)
     $lines = foreach ($file in $files) {
         $relative = $file.FullName.Substring($Path.TrimEnd('\','/').Length).TrimStart('\','/').Replace('\','/')

@@ -1,0 +1,68 @@
+﻿{
+  "target": "BZ124-Agent设计标准",
+  "version": "0.23",
+  "change": "MUST-18 短口令触发",
+  "review_type": "standard-change",
+  "level": "L2",
+  "scope": "主人只发送“发现问题”“解决问题”“处理问题”且无补充时，直接基于当前选区和紧邻上下文执行 MUST-18 完整闭环。",
+  "result": "passed",
+  "reviewed_at": "2026-11-30 10:47:36 +0800",
+  "owner_directive": {
+    "source": "2026-11-30 主人对分支保护未知项的注释",
+    "summary": "仅说发现问题/解决问题/处理问题且无补充时，按BZ124 MUST-18执行。"
+  },
+  "evidence": {
+    "root_template_section_equal": true,
+    "trigger_forms_present": [
+      "发现问题",
+      "解决问题",
+      "处理问题"
+    ],
+    "manifest_versions_match": true,
+    "sync_index_hashes_match": true,
+    "yaml_parse_valid": true,
+    "bom_valid": true,
+    "pua_characters": 0,
+    "replacement_characters": 0,
+    "validator_regression": false,
+    "issue_recorded": "GitHub 正式分支保护缺口，归发布治理语义角色记录"
+  },
+  "branch_protection_problem": {
+    "repository": "GitHub 旧发布仓库（迁移期）",
+    "branch": "publish/a-layer",
+    "protected": false,
+    "protection_enabled": false,
+    "dry_run_accepted": "604ad38..4cb7c68 HEAD -> publish/a-layer",
+    "remote_head_before_after": "604ad38ad222b1878a5dfe779b0896f1d7741caa",
+    "rulesets_http_status": 403,
+    "branch_protection_http_status": 404,
+    "decision": "blocked_pending_owner_admin_action_or_equivalent_gate"
+  },
+  "file_hashes": {
+    "standard": {
+      "md5": "f91f63ba43a356b8acede38f7e3e32ad",
+      "sha256": "dae1bea74672d7143f993882f7784e9807149f82d2a6ad66761a5b7049968ef2"
+    },
+    "agents": {
+      "md5": "f0f13a6201f8bfbaaa742929b33743ac",
+      "sha256": "fff7a467347a6873d786d7ba6b6fef6896b9c7e53bad3e4a0302efa39cc8d562"
+    },
+    "template": {
+      "md5": "b767ed587aaf8832c31c37ff7065fab8",
+      "sha256": "48fa884355c45218cd2eccbe0ad8fd0dc18a1f2d6f7a4abd35e43ac855ccc3ef"
+    },
+    "manifest": {
+      "md5": "ef0acaa8da7fddfe278604bb7a138fd0",
+      "sha256": "d213609f1f802d828c2fdcf58bff13336ee7e128f2b56cbfa6e6c010adf68ec3"
+    },
+    "sync_index": {
+      "md5": "30f3f95ebf722b96c9c25b8b4133011f",
+      "sha256": "2cbea1496ffb5a693a84e12539a71c49a60cc5a8dbc4d1f0cda5b4e16f59ec5b"
+    },
+    "issue_record": {
+      "md5": "eeaa2e2eed0e0de8a362f27e4d2306ba",
+      "sha256": "6c9aeda931ecb4db619fe1e5e7d3aff54ced170563fc621fe05ce34df2dbea1e"
+    }
+  },
+  "decision": "短口令规则增量评审通过。正式分支保护缺口已按 MUST-18 核查并归发布治理语义角色记录，远端配置未修改，待仓库所有者处理或批准等效门禁。"
+}

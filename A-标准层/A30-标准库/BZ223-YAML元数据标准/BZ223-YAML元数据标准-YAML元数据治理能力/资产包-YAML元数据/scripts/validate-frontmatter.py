@@ -197,7 +197,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--path", default=None)
     ap.add_argument("--all", action="store_true")
-    ap.add_argument("--root", default=str(Path(__file__).resolve().parents[4]))
+    ap.add_argument("--root", default=str(Path(__file__).resolve().parents[6]))
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--limit", type=int, default=30)

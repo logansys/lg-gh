@@ -2,7 +2,7 @@
 skill_id: BZ167-版本管理标准-服务端同步部署skill-服务端同步部署-Skill
 name: "服务端同步部署"
 name_zh: "服务端同步部署"
-version: "1.03"
+version: "1.06"
 contract_version: "1.0"
 level: L3
 status: stable
@@ -134,13 +134,20 @@ errors: []
 | 配置项 | 默认值 | 说明 |
 |--------|------|------|
 | 客户端路径 | D:\知识库\logan-nanhu | 客户端本地仓库路径 |
-| 远程仓库 | https://gitee.com/loganos/logan.git | Git远程地址 |
+| GitHub 外部贡献仓 | https://github.com/loganhk/lg-gh-hk.git | Mike 提交候选分支与固定 commit SHA；不直接发布 |
+| GitHub 公开发布仓 | https://github.com/logansys/lg-gh.git | `logansys` 审核整合后的正式来源 `publish/a-layer` |
+| 旧私有协作仓 | logansys/lg-gh-p / loganos/lg-ge-p | 退出 Mike 日常入口；权限保留待主人另行处置 |
+| Gitee 公开发布仓 | https://gitee.com/loganos/lg-ge.git | 与 GitHub 同提交、tag、ZIP、SHA-256 |
 | 临时目录 | $env:TEMP\logan-deploy | 模拟克隆的临时目录 |
 | 自动推送 | false | 是否跳过用户确认直接推送 |
 
 ---
 
 ## 变更记录
+
+- v1.06 (2026-11-30): 外部贡献来源改为 `loganhk/lg-gh-hk`，只有 `logansys` 审核整合后的内容进入官方公开仓；旧私有仓退出日常入口。
+- v1.05 (2026-11-30): 同步部署来源更新为仓库分离模式。
+- v1.04 (2026-11-24): 服务端同步部署改为 GitHub 官方仓库，Gitee 仅作一致性镜像；双发布节点按同一提交和制品协作。
 - v1.03 (2026-11-19): 同步范围收敛为 A 层发布资产；触发条件、过滤规则与 Skill 位置不再引用退役层。
 - v1.02 (2026-11-17): U-运行层退役，现行运行证据路径重接到 Logan 外置运行面；历史变更记录不改写。
 - v1.01 (2026-08-10 20:58): 元数据迁移——skill_id 对齐 BZ167-版本管理标准-服务端同步部署skill 目录编号。

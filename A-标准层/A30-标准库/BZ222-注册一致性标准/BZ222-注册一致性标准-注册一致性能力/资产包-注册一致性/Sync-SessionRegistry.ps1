@@ -234,7 +234,7 @@ if ($tableChanged) {
 $changed = -not (($planned -join "`n") -ceq ($regLines -join "`n"))
 $written = $false
 if ($Fix -and $changed) {
-  $bkDir = Join-Path (Split-Path $RegistryPath -Parent) "历史版本-会话注册表"
+  $bkDir = Join-Path ([System.IO.Path]::GetTempPath()) "LoganSessionRegistryTransactions"
   New-Item -ItemType Directory -Force -Path $bkDir | Out-Null
   $bk = Join-Path $bkDir ((Get-Date -Format "yyyyMMdd-HHmm") + "-会话注册表-Session-Registry.md")
   Copy-Item -LiteralPath $RegistryPath -Destination $bk -Force

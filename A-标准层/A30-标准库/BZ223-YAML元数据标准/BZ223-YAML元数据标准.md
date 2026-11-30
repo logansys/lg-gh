@@ -5,7 +5,7 @@ profile: "logan/standard@1.3.0"
 id: "bz223-yaml-metadata-standard"
 title: "BZ223-YAML元数据标准"
 status: "active"
-version: "1.5.0"
+version: "1.5.1"
 created: "2026-09-27T23:19:00"
 updated: "2026-11-22T11:09:00"
 creator: "logan-codex-260704"
@@ -94,7 +94,7 @@ tags: ["元数据", "YAML", "标准", "标准/通用"]
 
 ## 三、约束集（Description Set Profile）
 
-完整字段词典见 [[A-标准层/A30-标准库/BZ223-YAML元数据标准/registry/字段登记表|字段登记表]]（`registry/字段登记表.md`，由 `scripts/build-artifacts.py` 生成）；机器可读约束见 `schema/kinds/*.schema.json`。要点：
+完整字段词典见 [[A-标准层/A30-标准库/BZ223-YAML元数据标准/BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/registry/字段登记表|字段登记表]]（`BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/registry/字段登记表.md`，由 `BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/scripts/build-artifacts.py` 生成）；机器可读约束见 `BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/schema/kinds/*.schema.json`。要点：
 
 **L1 保留字段（20）**：`$schema`、`apiVersion`、`kind`、`profile`、`id`、`title`、`status`、`version`、`created`、`updated`、`creator`、`owner`、`layer`、`data_class`、`manager`、`name`、`description`、`aliases`、`cssclasses`、`tags`。
 
@@ -138,10 +138,10 @@ tags: ["元数据", "YAML", "标准", "标准/通用"]
 
 1. **新建文档**：先确定 `kind`，再打开对应 `schema/kinds/<kind>.schema.json` 取必填字段集；`profile` 写 `logan/<kind>@<当前版本>`。
 2. **kind 选择**：优先按编号前缀（BZ/SK/NL/SX/JY/JC/SR/YJ/YX/L）判定；无编号时按文档职能判定（注册→`registry`，导航→`nav`，报告→`report`，日志→`log`）。
-3. **新增字段**：MUST 先修改 `scripts/logan_registry.py` 并重新生成产物；同类概念 MUST 先查登记表复用，不得新造同义字段。
+3. **新增字段**：MUST 先修改 `BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/scripts/logan_registry.py` 并重新生成产物；同类概念 MUST 先查登记表复用，不得新造同义字段。
 4. **Obsidian 配置**：属性显示建议设为 **Hidden**；`tags` 使用 Obsidian 专用 Tags 类型；禁止使用已废弃的单数形式 `tag`/`alias`/`cssclass`。
 5. **校验时机**：写入前由数据守卫调用校验器；每日/每次启动由编码校验通道全库审计。
-6. **迁移**：只读预检（`plan-migration.py`）→ 人工复核未映射取值 → 分批改写（带备份）→ 回读验证。
+6. **迁移**：只读预检（`BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/scripts/plan-migration.py`）→ 人工复核未映射取值 → 分批改写（带备份）→ 回读验证。
 
 ## 五、编码规范（Encoding Syntax Guidelines）
 
@@ -160,10 +160,10 @@ tags: ["元数据", "YAML", "标准", "标准/通用"]
 
 | 闸门 | 机制 | 脚本 |
 |---|---|---|
-| 写入前 | 数据守卫预检调用校验器，error 阻塞 | `scripts/validate-frontmatter.py --path <file>` |
-| 编辑器 | `$schema` 关联 + glob 映射，实时报错与补全 | `schema/kinds/*.schema.json` |
-| 定时 | 全库审计并入编码校验通道 | `scripts/validate-frontmatter.py --all` |
-| 漂移 | 产物与注册源一致性检测 | `scripts/build-artifacts.py --check` |
+| 写入前 | 数据守卫预检调用校验器，error 阻塞 | `BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/scripts/validate-frontmatter.py --path <file>` |
+| 编辑器 | `$schema` 关联 + glob 映射，实时报错与补全 | `BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/schema/kinds/*.schema.json` |
+| 定时 | 全库审计并入编码校验通道 | `BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/scripts/validate-frontmatter.py --all` |
+| 漂移 | 产物与注册源一致性检测 | `BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/scripts/build-artifacts.py --check` |
 
 **演进规则**：信封核心字段兼容等级 `FULL_TRANSITIVE`；kind 必填字段 `BACKWARD_TRANSITIVE`；字段生命周期 `experimental → active → deprecated → removed`，弃用期 ≥1 个次版本；主版本变更 MUST 附迁移脚本与回滚预案；新增 kind MUST 出影响面报告。
 
@@ -174,6 +174,7 @@ tags: ["元数据", "YAML", "标准", "标准/通用"]
 详见 [[全库只读体检报告]] 与 [[BZ223-迁移方案与回滚预案]]。
 
 ## 变更记录
+- v1.5.1 (2026-11-24 22:44): 实现资产迁入 `BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/`，正文的登记表、Schema、生成、校验和迁移路径同步更新。
 - v1.5.0 (2026-11-22 11:09): 取消事项区；item schema 移除 `area_id` / `project_id` 必填与定义，项目作用域仅保留逻辑标签。
 - v1.4.0 (2026-11-21 09:48): 新增 `std_scope` 受控字段与 `标准/通用`、`标准/本地` 标签约定；`standard` 支持 A/K 两层，A 层使用 BZ，K 层使用 `LS1000` 起编号；K 层标准 schema 强制本地项目作用域与禁止跨项目访问。
 - v1.3.11 (2026-11-19): Z-临时层退役；YAML 扫描与迁移脚本移除 Z 特殊保留路径，现行扫描面收敛为 A/K。
@@ -191,7 +192,7 @@ tags: ["元数据", "YAML", "标准", "标准/通用"]
 - v1.2.4 (2026-11-04 16:05): 修复升级脚本仍引用已归档 BZ107-标准总索引的问题；引用重接清单只保留现有 A 层文档，避免后续重跑时把归档路径当成活动依赖。
 - v1.2.3 (2026-11-04 15:53): 增加新旧 Schema 身份与状态映射说明；保留 ASCII `id` 和 `active` 语义，A20 映射为 `current`。
 - v1.2.2 (2026-11-03 22:06): `upgrade_target` 字段说明去除 B 层依赖，统一为“事项内孵化候选的目标 A 层编号”；同步重新生成 schema 与字段登记表。
-- v1.2.1 (2026-10-05 01:35): 断链修复——§三 字段词典链接原指向不存在的 `BZ223-字段登记表`，改为实际存在的「字段登记表」（`registry/字段登记表.md`）并补路径说明。依据：发布门禁 C6 检出断链（FB112 模拟发布问题清单）。
+- v1.2.1 (2026-10-05 01:35): 断链修复——§三 字段词典链接原指向不存在的 `BZ223-字段登记表`，改为实际存在的「字段登记表」（`BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/registry/字段登记表.md`）并补路径说明。依据：发布门禁 C6 检出断链（FB112 模拟发布问题清单）。
 - v1.2.0 (2026-09-28 01:02): O3 未映射取值复核完成——`status` 22 种历史取值（30 次）全部落映射（已终止/retired→terminated、待处理/待执行/待分析/待办→state pending、已暂停→state paused、待审核/待评估/设计定稿（待主人批准）/共识已达成/孵化中（各版本）→review、upgraded→active、complete/已执行/fixed→state done、read→mail_state、success→active+result passed、open（Windows 侧未复现）→state open）；新增 `publish_scope` 字段与词表（`server_only` 从 `data_type` 收归）；`constraint` 长句归 highest。复跑体检：未映射取值 **0**。
 - v1.1.0 (2026-09-28 00:16): 新增检索准入字段组（主人指令）——L2 增 `retrieval`/`superseded_by`/`superseded_at`/`retrieval_note`；新增 `retrieval` 词表（4 值）；`relation-type` 补 `superseded-by`；kind schema 增 `allOf/if-then` 配对校验（`excluded` 必须带替代指向或理由），已用 4 组样例实测（无指向被拦截、带指向/理由通过、allowed 通过）；profile 升 1.0.0→1.1.0（旧文档声明 1.0.0 仍向后兼容）。配套 [[BZ117-目录架构标准]] §十三 检索域与 [[JC116-检索排除清单]]。
 - v1.0.1 (2026-09-27 23:18): 自 B 层候选 FH-BZ223-YAML元数据标准-candidate 升格 A 层；layer B→A、status review→active、id 去 fh- 前缀；承接 BZ137-Schema标准。

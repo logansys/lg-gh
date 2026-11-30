@@ -3,7 +3,7 @@ title: "GitHub/Gitee 场景参考"
 id: "bz179-code-hosting-scenarios"
 type: "能力参考"
 status: "current"
-version: "1.00"
+version: "1.03"
 created: "2026-11-22 23:11"
 owner: "主人"
 layer: "A"
@@ -63,10 +63,14 @@ tags: ["GitHub", "Gitee", "场景", "参考"]
 ## 网络故障
 
 - 先区分认证失败、限频、403、DNS/TLS 和超时；
-- Gitee/GitHub 互备；
+- GitHub 外部贡献仓 `loganhk/lg-gh-hk` 承接受控候选，`logansys` 按固定 SHA 审核后发布到 GitHub `logansys/lg-gh`；Gitee `loganos/lg-ge` 作一致性镜像；旧仓仅作迁移期兼容；
 - Release 不可用时使用源码 tag 或离线包；
 - 不通过重复盲目重试触发封禁。
 
 ## 变更记录
+
+- v1.03 (2026-11-30): 平台参考改为 Mike 自有贡献仓、`logansys` 审核和官方公开仓发布链路。
+- v1.02 (2026-11-30): 平台参考更新为候选与发布仓库分离模型。
+- v1.01 (2026-11-24): 明确 GitHub 官方来源与 Gitee 一致性镜像，不再将双平台表述为无主次的互备。
 
 - v1.00 (2026-11-22 23:11): 建立平台差异、分支、PR、冲突、Release 和网络故障参考。

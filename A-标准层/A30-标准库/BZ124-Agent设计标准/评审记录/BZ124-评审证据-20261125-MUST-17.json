@@ -1,0 +1,64 @@
+{
+  "target": "BZ124-Agent设计标准",
+  "version": "0.21",
+  "change": "MUST-17 运行模式选择与切换提醒",
+  "review_type": "standard-change",
+  "level": "L2",
+  "scope": "本地 Logan 文件/跨目录写入默认建议 Codex 工作模式；权限边界失败时提示切换或重启并做最小可逆测试；同步根 AGENTS 与 A 层模板。",
+  "result": "passed",
+  "reviewed_at": "2026-11-25 11:11",
+  "evidence": {
+    "external_sessions": [
+      "https://chatgpt.com/share/6b064ea9-bf14-83ec-85ae-1c7b7d668d0e",
+      "https://chatgpt.com/share/6b064f75-cdcc-83ee-8994-c55d35e8390e"
+    ],
+    "root_template_section_equal": true,
+    "new_links_resolved": true,
+    "dependency_cycle": false,
+    "manifest_versions_match": true,
+    "sync_index_hashes_match": true,
+    "bom_valid": true,
+    "pua_characters": 0,
+    "replacement_characters": 0,
+    "yaml_parse_valid": true,
+    "guard_audit": "passed"
+  },
+  "pre_existing_debt": {
+    "source": "BZ223-YAML元数据标准 validate-frontmatter.py",
+    "before": {
+      "error": 12,
+      "warn": 3,
+      "migrate": 3
+    },
+    "after": {
+      "error": 12,
+      "warn": 3,
+      "migrate": 3
+    },
+    "regression": false,
+    "note": "存量标准仍使用历史 frontmatter；本次不扩大范围执行 BZ223 全量迁移。"
+  },
+  "file_hashes": {
+    "standard": {
+      "md5": "47f3bd6801453ec9464b471e36efe79f",
+      "sha256": "244d9e755281862e8f5a904e7a4c460ca83af68f0b65bac66104d2b86016f2c5"
+    },
+    "agents": {
+      "md5": "617ede01c4c6facb15be4846af786396",
+      "sha256": "e7d12793adbf92b4d340ddb70e02fdb8cbe884fcf470722fd322fbc2ca331905"
+    },
+    "template": {
+      "md5": "348ee5faf994522db0a6b1b010362264",
+      "sha256": "13c24ed692b775f9332637cdf17bf46eb1bb5271e2faee11c729f47cd05614f2"
+    },
+    "manifest": {
+      "md5": "8402639263f6f71816414fd0ad89f0c6",
+      "sha256": "5b5e96e7d28bd076c46d66b47765f05dee8bf02726180be4132a9a38251a5949"
+    },
+    "sync_index": {
+      "md5": "207968319289adf2d05d2cfab1eee95c",
+      "sha256": "a18f2b03a83f7ee1a77b545820469f235ac2ebebbd61b1caf228ec604a73ad11"
+    }
+  },
+  "decision": "本次增量变更通过；不宣称全库 YAML 已迁移。"
+}

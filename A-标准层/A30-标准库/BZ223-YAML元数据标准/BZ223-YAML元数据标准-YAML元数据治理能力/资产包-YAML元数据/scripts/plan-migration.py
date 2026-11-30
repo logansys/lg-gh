@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """BZ223 YAML 元数据标准 —— 全库只读体检 + 迁移预检（只读，不修改任何文件）。
 
@@ -86,7 +86,7 @@ def map_value(scheme, value):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=str(Path(__file__).resolve().parents[4]))
+    ap.add_argument("--root", default=str(Path(__file__).resolve().parents[6]))
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     root, out = os.path.abspath(args.root), os.path.abspath(args.out)

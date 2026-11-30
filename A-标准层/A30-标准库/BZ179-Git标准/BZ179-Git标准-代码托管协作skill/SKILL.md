@@ -2,7 +2,7 @@
 title: "BZ179-Git标准-代码托管协作-Skill"
 skill_id: "BZ179-Git标准-代码托管协作skill"
 name: code-hosting-workflow
-version: "1.02"
+version: "1.05"
 level: "L2"
 lifecycle_stage: "operation"
 status: "active"
@@ -10,7 +10,7 @@ description: "Guide GitHub/Gitee repository workflows for Logan clients and main
 use_when: "需要处理 GitHub/Gitee 仓库、分支、PR、Release 下载，或生成 Logan 异常/需求反馈草稿时"
 not_when: "仅发送邮件、只读取本地文件、正式发布决策、无授权的外部写入时"
 owner: "主人"
-updated: "2026-11-24 10:09"
+updated: "2026-11-22 23:30"
 depends_on: ["BZ179-Git标准", "BZ185-配置标准", "BZ190-邮件集成标准"]
 standards_basis: ["BZ167", "BZ168", "BZ178", "BZ179", "BZ185", "BZ190", "BZ207", "BZ213", "BZ215"]
 tags: [github, gitee, git, release, feedback, client]
@@ -53,12 +53,17 @@ tags: [github, gitee, git, release, feedback, client]
 |---|---|
 | 中国大陆、Gitee 可达 | Gitee 优先 |
 | 境外、GitHub 生态或需要 PR 协作 | GitHub 优先 |
+| 外部贡献审核 | 贡献者自有私有仓 |
 | 首选平台不可达 | 使用已登记镜像或离线包 |
 | 客户端无仓库写权限 | fork + PR、patch 或邮件反馈 |
 
 不得根据用户所在国家仅凭猜测选择平台；应实际检查远端可达性或使用已登记配置。
 
 ## 操作流程
+
+### 0. 远端解析
+
+任何 sync、push、比较或读回前 MUST 先运行 `resolve-remote` 或检查 `git remote -v`。不得假设仓库使用 `origin`。解析顺序为：显式远端且 URL 匹配 → 当前分支 upstream → 唯一 URL 匹配目标仓库的远端 → 仓库仅有一个远端。多个候选、名称不存在或 URL 指向其他仓库时必须停止并列出候选。
 
 ### 1. 诊断
 
@@ -73,7 +78,7 @@ pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action doctor -Rep
 ### 2. 获取仓库
 
 ```powershell
-pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action clone -Provider gitee -Repository <owner/repo> -Branch publish/a-layer -TargetPath <空目录>
+pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action clone -Provider github -Repository loganhk/lg-gh-hk -Branch <贡献分支> -TargetPath <空目录>
 ```
 
 目标目录非空时停止。不得用 clone 覆盖现有 Logan。
@@ -83,7 +88,8 @@ pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action clone -Prov
 先只读检查：
 
 ```powershell
-pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action sync -RepositoryPath <repo> -Remote origin
+pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action resolve-remote -RepositoryPath <repo> -Repository <URL或owner/repo> -Provider auto
+pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action sync -RepositoryPath <repo>
 ```
 
 只有工作区干净且用户需要更新时，才加 `-Update` 执行 fast-forward。冲突、脏工作区或分叉时停止并报告。
@@ -91,15 +97,17 @@ pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action sync -Repos
 ### 4. 分支与 PR
 
 ```powershell
-pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action prepare-branch -RepositoryPath <repo> -Branch fix/client-feedback -BaseBranch main
+pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action prepare-branch -RepositoryPath <repo> -Branch fix/client-feedback -BaseBranch publish/a-layer
 ```
 
-GitHub 可用 `gh pr create`；Gitee 使用网页/API。PR 描述必须包含目标、变更、验证和回滚。push、PR、review、merge 都需要主人明确授权。
+外部贡献以 `loganhk/lg-gh-hk` 为入口。贡献者推送短生命周期分支并回传仓库、分支、固定 commit SHA 和 tree；审核者只读该固定 SHA，不能把移动分支后来新增的提交自动纳入批准范围。GitHub 可用 `gh pr create`；Gitee 使用网页/API。PR 描述必须包含目标、变更、验证和回滚。push、PR、review、merge 都需要主人明确授权。
+
+审核通过后由 `logansys` 将最小差异整合到权威 A 层，再发布到 `logansys/lg-gh`。不得把 `logansys/lg-gh-p` 继续当作 Mike 的日常提交入口，也不得直接合并或覆盖外部贡献仓。
 
 ### 5. Release 下载
 
 ```powershell
-pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action download-release -Provider gitee -Repository loganos/logan -Tag latest -AssetPattern 'Logan-*.zip' -OutputDirectory <目录>
+pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action download-release -Provider github -Repository logansys/lg-gh -Tag latest -AssetPattern 'Logan-*.zip' -OutputDirectory <目录>
 ```
 
 脚本选择唯一资产、下载同名 `.sha256` 并核对哈希。资产不唯一、哈希缺失或校验失败时停止。不要自动执行下载的脚本。
@@ -108,7 +116,7 @@ pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action download-re
 
 当用户口令是“升级 Logan”而不是单纯“下载”时：
 
-1. 本 Skill 只负责选择 Gitee/GitHub、下载正式 Release 并验证 SHA-256；
+1. 本 Skill 只负责选择官方 GitHub 或已登记一致性镜像、下载正式 Release 并验证 SHA-256；
 2. 解压到 Logan 根目录外；
 3. 交给 [[BZ167-版本管理标准-客户端更新skill|客户端更新 Skill]] 的 `Invoke-LoganClientUpgrade.ps1` 执行 `plan → apply → verify`；
 4. 不得把下载完成或解压完成等同于 Logan 升级完成。
@@ -127,16 +135,6 @@ pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action feedback-dr
 
 详细字段见 [references/feedback.md](references/feedback.md)。
 
-### 8. 镜像发布与跨平台验证
-
-当用户要求把同一 Logan 版本同时发布到 Gitee/GitHub，或让另一台机器作为辅助发布/验证节点时，读取 [references/mirror-validation.md](references/mirror-validation.md)。执行原则：
-
-1. 服务端先冻结提交、tag、Manifest、同步索引和 Release 资产 SHA-256；
-2. 辅助平台只发布同一冻结对象，不得重新打包；
-3. 辅助平台完成本机安装/升级验收并回传结构化证据；
-4. 发起端从辅助平台重新下载同一资产，在隔离目录完成交叉验收；
-5. 单端通过不标记 `verified`，只能标记 `published_unverified`。
-
 ## 主流场景
 
 平台差异、同步、fork/PR、Release 和故障回退见 [references/scenarios.md](references/scenarios.md)。
@@ -145,6 +143,8 @@ pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action feedback-dr
 
 - 目标仓库不是用户指定或已登记仓库；
 - 工作区有未解释改动；
+- 远端名称不存在、URL 不匹配、多个远端无法唯一确定或被猜测；
+- 外部贡献没有固定 `source_commit`，或审核期间来源 SHA/tree 发生变化；
 - 目标目录非空；
 - Token 将进入命令行、URL、日志或文档；
 - Release 校验失败；
@@ -157,12 +157,18 @@ pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action feedback-dr
 
 - `status`：`ok / degraded / failed / blocked`；
 - provider、仓库、分支/tag、提交/资产；
+- 外部贡献的 `source_repo`、`source_commit`、`source_tree` 和审核结论；
+- 解析后的远端名、fetch/push URL 和解析依据；
 - 本地路径、哈希和验证结论；
 - 外部副作用是否执行；
 - 失败原因和安全的下一步。
 
 ## 变更记录
 
-- v1.02 (2026-11-24 10:09): 增加双平台镜像发布、辅助平台实机验证与发起端回下载交叉验收流程。
+- v1.05 (2026-11-30): Mike 外部贡献入口改为 `loganhk/lg-gh-hk`，强制按固定 SHA 审核；通过后由 `logansys` 整合并发布到 `logansys/lg-gh`，输出补充来源仓库、提交和 tree。
+- v1.04 (2026-11-30): 示例区分私有协作仓与公开发布仓。
+- v1.03（2026-11-30 10:30:10 +0800）：新增远端解析门禁与 `resolve-remote` 调用。禁止假设 `origin`/`github`，多远端或 URL 不匹配时硬失败。
+- v1.02 (2026-11-24): 示例与默认发布来源切换为 GitHub `logansys/loganos`，PR 基线和发布分支统一为 `publish/a-layer`。
+
 - v1.01 (2026-11-22 23:30): 将“升级 Logan”拆分为 Release 下载/验证与 BZ167 升级事务两个阶段，禁止把下载或解压当成升级完成。
 - v1.00 (2026-11-22 23:11): 从验证通过的来源事项候选晋级为 A 层正式 Skill，覆盖双平台诊断、clone/sync、分支准备、Release 下载和反馈草稿。

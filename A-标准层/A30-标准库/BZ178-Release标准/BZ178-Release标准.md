@@ -4,14 +4,14 @@ id: BZ178-Release标准
 type: 开发标准
 constraint: 高
 status: current
-version: "1.10"
+version: "1.13"
 created: "2026-07-07 18:08"
 updated: "2026-11-22 16:37"
 creator: logan-codex-260704
 owner: 主人
 manager: 主人
 domain: A30-标准库
-depends_on: ["BZ119-Skill生命周期标准", "BZ167-版本管理标准", "BZ172-开发流程标准", "BZ203-Skill验证标准"]
+depends_on: ["BZ119-Skill生命周期标准", "BZ167-版本管理标准", "BZ172-开发流程标准", "BZ179-Git标准", "BZ203-Skill验证标准", "BZ207-Git部署标准"]
 depended_by: ["BZ209", "SK198", "SK199"]
 lifecycle: 长期有效
 ---
@@ -27,6 +27,8 @@ lifecycle: 长期有效
 发布不是长期生命周期阶段，而是“候选版本 → 正式可运行版本”的转换门禁。对 Skill 而言，发布完成意味着进入 P25、Registry 与 Manifest 一致、状态可被路由；仅移动目录或更新版本号都不构成发布完成。
 
 **MUST-00：发布落点**：发布对象、发布包、模拟发布、回滚记录和客户端补丁 MUST 存放在当前实例 `release_management` 语义角色指向的 K 事项内，默认结构为 `SX-文件库/发布管理/`。A 层 MUST 只描述流程规则，不得写死本机 SX 编号；Logan MUST NOT 再创建独立发布层。
+
+**MUST-00a：授权发布主体**：发布权限由主人授权和仓库实际身份共同确定。外部贡献者只提交候选，不取得正式发布资格；维护者按固定 `source_commit` 审核并整合后，由已授权维护账号完成正式发布。发布账号、平台、来源提交、整合提交、tag 和制品哈希 MUST 完整留痕。
 
 ## 二、发布前置门禁
 
@@ -51,7 +53,7 @@ lifecycle: 长期有效
 
 ### MUST-03：审批
 
-Skill 发布审批按 BZ119 Level 门禁执行；其他组件按各自专用标准执行。审批证据必须与候选版本绑定，版本变化后原审批失效。
+Skill 发布审批按 BZ119 Level 门禁执行；其他组件按各自专用标准执行。审批证据必须与候选版本绑定，版本、来源 SHA 或来源 tree 变化后原审批失效。外部贡献仓通过审核不构成发布审批；维护者整合后的候选仍须复用同一冻结提交和同一制品，并完成发布后读回。
 
 ## 三、版本与发布包
 
@@ -64,7 +66,7 @@ Skill 发布审批按 BZ119 Level 门禁执行；其他组件按各自专用标�
 - 兼容修复：按组件规则递增修订版本或最小可用粒度；
 - Logan 采用 X.Y 的存量组件，继续使用大改 `+1.0`、小改 `+0.1`，不得使用无依据的 `+0.5`。
 
-版本必须同时写入组件元数据、变更记录、Registry 和 Manifest。
+版本必须同时写入组件元数据、变更记录、Registry 和 Manifest。Mike 的外部候选在自有仓 `loganhk/lg-gh-hk` 提交固定 commit SHA，由 `logansys` 审核并整合；正式发布只进入 GitHub 公开仓 `logansys/lg-gh` 的 `publish/a-layer`。Gitee 公开仓 `loganos/lg-ge` 使用同一提交、tag、ZIP 和 SHA-256。旧 `logansys/loganos` 与 `loganos/logan` 只用于迁移期兼容。
 
 ### MUST-05：发布包
 
@@ -159,6 +161,10 @@ Registry、正式入口、Manifest、版本日志和依赖声明必须在同一�
 - **MUST-NOT-05**：不得在 Registry 损坏或不可查询时声称 Skill 已正式发布。
 
 ## 变更记录
+
+- v1.13 (2026-11-30): 外部候选入口改为 `loganhk/lg-gh-hk`，固定 SHA 审核后由 `logansys` 整合并正式发布到 `logansys/lg-gh`。
+- v1.12 (2026-11-30): 正式发布入口更新为 GitHub `logansys/lg-gh`，候选与发布入口分离。
+- v1.11 (2026-11-24): 增加同级授权发布节点、正式仓库与制品同源规则；发布完成后必须远端读回，其他节点复用同一冻结候选。
 - v1.10 (2026-11-22 16:37): MUST-05 将 Python/测试运行时缓存纳入发布阻断。
 - v1.09 (2026-11-22 16:32): MUST-05 允许标准发布包装文件，同时继续阻断历史版本和本地数据。
 - v1.08 (2026-11-22 11:42): MUST-05 增加客户端包洁净性硬门禁，禁止历史版本与归档目录随包分发。

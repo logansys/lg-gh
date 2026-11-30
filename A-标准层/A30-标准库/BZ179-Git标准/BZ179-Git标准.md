@@ -4,9 +4,9 @@ id: "BZ179-Git标准"
 type: "开发标准"
 constraint: "中"
 status: "current"
-version: "1.03"
+version: "1.06"
 created: "2026-07-07 18:08"
-updated: "2026-11-24 10:09"
+updated: "2026-11-22 23:11"
 creator: "logan-codex-260704"
 owner: "主人"
 manager: "主人"
@@ -14,7 +14,7 @@ domain: "A30-标准库"
 layer: "A"
 std_scope: "global"
 depends_on: []
-depended_by: ["BZ207-Git部署标准"]
+depended_by: ["BZ167-版本管理标准", "BZ178-Release标准", "BZ207-Git部署标准"]
 lifecycle: "长期有效"
 tags: ["标准/通用", "Git", "GitHub", "Gitee", "客户端协作", "反馈"]
 related_standards: ["BZ167-版本管理标准", "BZ168-客户端回传标准", "BZ178-Release标准", "BZ185-配置标准", "BZ190-邮件集成标准", "BZ207-Git部署标准", "BZ213-客户端冷启动标准", "BZ215-Logan问题自动反馈标准"]
@@ -50,7 +50,8 @@ related_standards: ["BZ167-版本管理标准", "BZ168-客户端回传标准", "
 |---|---|---|---|
 | 中国大陆客户端下载/升级 | Gitee | GitHub / 离线包 | 优先减少网络阻断；必须验证正式 tag 和资产哈希 |
 | 境外或 GitHub 生态协作 | GitHub | Gitee / 离线补丁 | fork + PR 优先；无法访问时回退邮件补丁 |
-| 服务端发布镜像 | Gitee 主发布面 | GitHub 镜像 | 两平台版本、tag、提交和资产必须可对账 |
+| 外部贡献与审核 | GitHub `loganhk/lg-gh-hk` 私有贡献仓 | 后续经主人授权的等价外部私有仓 | Mike 推送短生命周期分支并回传固定 commit SHA；`logansys` 只读审核，不直接把外部仓作为正式来源 |
+| 正式版本发布 | GitHub `logansys/lg-gh` 公开发布仓 | Gitee `loganos/lg-ge` 公开发布仓 / 离线包 | 只接收主电脑验收后的固定提交、tag、ZIP 与 SHA-256 |
 | 异常/需求反馈 | 邮件 | Issue/PR（已登记仓库且用户授权） | 邮件仍是客户端反馈与自动闭环的权威兜底通道 |
 
 服务端实际仓库地址、反馈邮箱和发布通道 MUST 从 [[服务端接口说明]] 或当前实例受保护配置解析，禁止在 Skill/脚本里直接写死。
@@ -59,7 +60,7 @@ related_standards: ["BZ167-版本管理标准", "BZ168-客户端回传标准", "
 
 ### MUST-01：仓库身份先于操作
 
-执行前 MUST 明确 provider、`owner/repo`、目标分支/tag、目标路径和期望动作。发现仓库不是已登记 Logan 仓库或用户指定项目时，停止并要求确认。
+执行前 MUST 明确 provider、`owner/repo`、目标分支/tag、目标路径和期望动作。发现仓库不是已登记 Logan 仓库或用户指定项目时，停止并要求确认。当前外部贡献入口为 GitHub `loganhk/lg-gh-hk`，公开发布仓库为 GitHub `logansys/lg-gh`，Gitee 一致性发布仓为 `loganos/lg-ge`。`logansys/lg-gh-p`、`loganos/lg-ge-p` 不再作为 Mike 的日常候选入口；旧 `logansys/loganos` 与 `loganos/logan` 只作迁移期兼容。
 
 ### MUST-02：凭据与认证
 
@@ -74,7 +75,7 @@ related_standards: ["BZ167-版本管理标准", "BZ168-客户端回传标准", "
 
 ### MUST-04：变更走分支
 
-有写权限时使用 `{type}/{scope}-{short-description}` 形式分支；无写权限时使用 fork + PR，或生成 patch/邮件补丁。不得直接向 `main`/`publish/a-layer` 提交未评审变更。
+有写权限时使用 `{type}/{scope}-{short-description}` 形式分支；无写权限时使用 fork + PR，或生成 patch/邮件补丁。不得直接向 `publish/a-layer` 提交未评审变更；该分支在官方仓库中 MUST 启用保护规则。平台或套餐不支持时，MUST 先取得主人对等效外部发布门禁的明确批准，并在发布管理事项记录审批与远端读回证据。
 
 ### MUST-05：PR/Issue 证据完整
 
@@ -132,16 +133,25 @@ Logan 项目的 `.gitignore` 至少排除：
 
 Agent MUST NOT 在未告知主人的情况下执行 `git commit`、`push`、创建 PR/Issue/Release、合并或强制更新远端。读取、诊断、生成草稿和本地分支准备不等于外部写入授权。
 
-### MUST-13：镜像发布与跨平台交叉验收
+### MUST-13：发布来源与镜像一致性
 
-同一 Logan 版本声明在 GitHub/Gitee 双平台发布时，MUST 同时满足：
+1. 客户端发布来源 MUST 从 [[服务端接口说明]] 解析。当前公开发布仓库为 GitHub `logansys/lg-gh`，正式分支为 `publish/a-layer`；外部贡献仓 `loganhk/lg-gh-hk` 不得配置为客户端下载源。
+2. 外部贡献 MUST 固定 `source_commit` 审核。审核者 MUST 记录 `source_repo`、分支、commit、tree、范围、结论和验证证据；移动分支后来新增的提交不得自动纳入已批准范围。
+3. 审核通过后只能由 `logansys` 将最小差异整合到权威 A 层并重新冻结正式制品。正式 tag MUST 指向官方分支上的已整合提交；Release MUST 附带 ZIP 与 `.sha256`。
+4. Gitee 或其他镜像存在时 MUST 与 GitHub 官方仓使用同一提交、tag、ZIP 和 SHA-256。镜像不一致时 MUST 停止对外声明发布完成。
+5. 发布记录 MUST 串联外部来源、审核结论、整合提交、正式发布提交、Release ID 和资产哈希，形成可回查的审计链。
 
-1. 两端发布分支指向同一提交树，正式 tag 指向同一提交；分支更新但没有 tag 和 Release 不得称为“已发布”；
-2. 同一 tag 的 Release 资产 MUST 使用同一不可变文件，不得由各平台分别重新打包；文件名、字节数和 SHA-256 MUST 一致；
-3. 服务端实例冻结候选提交、tag、Manifest、同步索引和资产哈希；辅助平台执行者只可在明确授权范围内推送该冻结版本并创建 Release；
-4. 辅助平台可为 macOS 等本机未覆盖的平台执行实机安装、升级和回滚验证，但 MUST 回传操作系统、CPU 架构、PowerShell/Git 版本、测试路径、验收结果和资产哈希；
-5. 外部写入完成后 MUST 从辅助平台回读分支、tag、Release ID 和资产哈希；另一端 MUST 重新下载同一资产，并在隔离目录安装/升级后完成交叉验收；
-6. 只有单端成功的版本状态为 `published_unverified`，不得标记 `verified`；私有仓库访问 MUST 通过协作者权限或受保护凭据授予，不得在聊天、Markdown 或命令输出中传递明文 Token。
+### MUST-14：远端名称运行时解析
+
+Agent MUST NOT 根据上一次会话、克隆工具或示例假设远端别名为 `origin`、`github` 或 `upstream`。任何 fetch、push、sync、比较或远端读回前，MUST 先读取 `git remote` 与 `git remote get-url`，并按以下顺序解析目标远端：
+
+1. 用户显式指定远端时，MUST 验证该名称实际存在；同时指定目标仓库时，MUST 验证该远端的 fetch/push URL 确实指向目标 provider 与 `owner/repo`。
+2. 未显式指定时，优先使用当前分支 upstream 对应的远端。
+3. 没有 branch upstream 时，若指定了目标仓库，选择唯一 URL 匹配该仓库的远端。
+4. 仍无法唯一确定时，只有仓库存在且仅有一个远端才可使用该远端。
+5. 多个远端均可能匹配、指定名称不存在或 URL 指向其他仓库时，MUST 停止并输出全部候选名称与 URL。MUST NOT 猜选、回退到 `origin` 或再次尝试其他别名。
+
+解析结果 MUST 写入操作输出，至少包含远端名、fetch URL、push URL 和解析依据。推送后 MUST 通过 commit SHA 或远端分支 URL 读回验证。
 
 ## 四、禁止规则
 
@@ -184,7 +194,8 @@ Agent MUST NOT 在未告知主人的情况下执行 `git commit`、`push`、创�
 
 - `doctor`：检查 Git、GitHub CLI、provider、remote；
 - `clone`：按 provider 和 branch 克隆；
-- `sync`：只读状态和可选 fast-forward；
+- `resolve-remote`：按 branch upstream、目标仓库 URL 和唯一远端规则解析实际远端；
+- `sync`：运行时解析远端后执行只读状态和可选 fast-forward；
 - `prepare-branch`：在干净工作区创建变更分支；
 - `download-release`：下载 Release 资产并校验 SHA-256；
 - `feedback-draft`：生成 JSON + Markdown 反馈草稿。
@@ -202,7 +213,11 @@ Agent MUST NOT 在未告知主人的情况下执行 `git commit`、`push`、创�
 
 ## 变更记录
 
-- v1.03 (2026-11-24 10:09): 新增镜像发布与跨平台交叉验收规则，要求双平台提交、tag、Release 资产与 SHA-256 对账，并支持辅助平台实机验证后由服务端回下载复验。
+- v1.06 (2026-11-30): 外部贡献入口改为 `loganhk/lg-gh-hk`；审核固定来源 SHA，整合和正式发布仅由 `logansys` 执行到 `logansys/lg-gh`；旧私有协作仓退出 Mike 日常入口并补充审计链字段。
+- v1.05 (2026-11-30 22:05): 对齐双平台四仓模型；私有仓承接日常分支与 PR，公开仓承接主电脑验收后的正式制品，旧仓仅迁移期兼容。
+- v1.04（2026-11-30 10:31:42 +0800）：新增 MUST-14 远端名称运行时解析。禁止假设 `origin`/`github` 等别名，按 branch upstream、目标仓库 URL 和唯一远端顺序确定目标；多候选或 URL 不匹配时硬失败。根因：2026-11-30 临时克隆后的首次测试误用未存在的 `github` 远端，推送被本地拒绝。
+- v1.03 (2026-11-24): 将 GitHub `logansys/loganos` 定为官方仓库，Gitee 降为一致性镜像；补充同级发布节点、保护分支和来源留痕规则。
+
 - v1.02 (2026-11-22 23:30): 明确“下载/解压”与“A 层升级完成”边界，正式升级路由到 BZ167 事务编排。
 - v1.01 (2026-11-22 23:13): 修复 BZ185 接口引用目标，并为 Skill 参考文档补齐 A 层元数据。
 - v1.00 (2026-11-22 23:11): 在保留 Git 忽略、提交格式和授权规则的基础上，新增 GitHub/Gitee 双平台仓库协作、PR/Issue、Release 下载、客户端反馈能力、统一 Skill 与脚本。

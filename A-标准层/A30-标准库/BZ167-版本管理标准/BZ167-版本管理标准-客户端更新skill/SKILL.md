@@ -2,19 +2,19 @@
 skill_id: BZ167-版本管理标准-客户端更新skill-客户端更新-Skill
 name: "客户端更新"
 name_zh: "客户端更新"
-version: "1.36"
+version: "1.35"
 contract_version: "1.0"
 level: L3
 status: stable
 owner: "主人"
 instance_role: "客户端通用"
-description: "任意具备 Logan 文件操作与批准脚本调用能力的 AI 工具，从 Gitee/GitHub 正式 tag 或离线包升级 Logan A 层：三方比对、预案匹配、冲突分类、事务应用、基线硬门禁、跨平台验收、回滚和差异选择回传。"
+description: "任意具备 Logan 文件操作与批准脚本调用能力的 AI 工具，从 Gitee/GitHub 正式 tag 或离线包升级 Logan A 层：三方比对、预案匹配、冲突分类、事务应用、基线硬门禁、验收、回滚和差异选择回传。"
 use_when: "客户端 AI 工具检查更新；用户说“升级 Logan”/“升级 Logan 到最新正式版”/“更新”/“拉取最新”/“同步”时触发；需要记录未采纳升级默认建议时触发"
 not_when: "服务端推送部署（应由 BZ167-版本管理标准-服务端同步部署skill 处理）"
 depends_on: ["BZ167-版本管理标准", "BZ170-客户端热升级标准", "BZ179-Git标准", "BZ117-目录架构标准", "MB111-注册表模板"]
 tags: [基础能力, logan-core, update, git, 客户端, 更新, pull]
 created: "2026-07-21 14:33"
-updated: "2026-11-24 10:09"
+updated: "2026-11-22 23:30"
 creator: logan-codex-260704
 ---
 
@@ -163,18 +163,9 @@ pwsh -NoProfile -File scripts/Invoke-LoganUpgradeResolution.ps1 `
 
 ### 模块I：当前基线硬门禁
 
-- 一键验收脚本 `Logan客户端升级后一键验收.ps1` v1.39 起检查账本存在、release tag、Manifest、路径集合和逐文件 SHA-256。
+- 一键验收脚本 `Logan客户端升级后一键验收.ps1` v1.36 起检查账本存在、release tag、Manifest、路径集合和逐文件 SHA-256。
 - 任一不一致均返回 FAIL，问题代码使用 `BASELINE_LEDGER_MISSING / BASELINE_LEDGER_UNREADABLE / BASELINE_TAG_MISMATCH / BASELINE_MANIFEST_MISMATCH / BASELINE_FILE_SET_MISMATCH / BASELINE_FILE_HASH_MISMATCH`。
 - 账本有效时报告 `valid_current`；不得以“A 层文件看起来没报错”替代当前基线检查。
-
-### 模块J：Windows/macOS 跨平台兼容
-
-- 初始化、升级、快照、验收和发布构建 MUST 使用跨平台路径，不得把反斜杠当作唯一分隔符，也不得把 `$env:USERPROFILE` 当作唯一 Home。
-- `robocopy` 只允许在 Windows 分支调用；macOS/Linux 使用 PowerShell 文件 API或 `Copy-Item` 完成同一复制语义。
-- Windows 的 `-ExecutionPolicy Bypass` MUST 通过平台判断后再传；非 Windows 不依赖执行策略。
-- macOS 首次验证 MUST 使用 PowerShell 7（`pwsh`），从正式 Release 或 GitHub tag 获取同一资产，并在 `~/知识库/logan` 之外的隔离目录执行安装、升级和回滚。
-- 辅助平台验证和发起端回下载交叉验收按 [BZ179 镜像验证参考](../../BZ179-Git标准/BZ179-Git标准-代码托管协作skill/references/mirror-validation.md) 执行，不在本 Skill 复制第二份字段定义。
-- 单端通过只记为 `published_unverified`；Windows 服务端重新下载同一资产并完成隔离验收后，版本才可记为 `verified`。
 
 ## 四、配置
 
@@ -207,7 +198,6 @@ BZ167-版本管理标准-客户端更新skill（客户端）
 ---
 
 ## 变更记录
-- v1.36 (2026-11-24 10:09): 初始化、升级、验收、快照和发布构建改为跨平台路径与复制逻辑；新增 macOS/PowerShell 7 验证和双端交叉验收路由。
 - v1.35 (2026-11-23 13:04): 客户端更新改为 AI 工具中立；任意能操作 Logan 并调用批准脚本的 AI 工具均可执行，移除 Codex 作为默认前置的表述。
 - v1.34 (2026-11-23 11:38): 接入 A 层升级处置预案、当前基线硬门禁、旧客户端补建当前基线和非默认选择记录/聚合；升级事务改为验收前写账本并支持 policy 类型差异回传。
 - v1.33 (2026-11-22 23:30): 接入“升级 Logan”口令、正式 tag 三方比对、扩展冲突状态、SHA-256 事务账本和 plan/apply/verify/rollback 编排；移除旧 master 拉取口径。

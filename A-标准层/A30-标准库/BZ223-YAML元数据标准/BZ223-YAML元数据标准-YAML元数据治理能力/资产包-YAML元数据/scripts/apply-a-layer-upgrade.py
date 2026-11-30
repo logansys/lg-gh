@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """O1：BZ223 升 A 层 —— 一次性升级脚本（带备份、可干跑、可回滚）。
 
@@ -25,11 +25,12 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-ROOT = str(Path(__file__).resolve().parents[4])
+ROOT = str(Path(__file__).resolve().parents[6])
 CAND = ""
-A30 = os.path.join(ROOT, r"A-标准层\A30-标准库")
-A98 = os.path.join(ROOT, r"A-标准层\A98-回收站")
+A30 = os.path.join(ROOT, "A-标准层", "A30-标准库")
+A98 = os.path.join(ROOT, "A-标准层", "A98-回收站")
 DEST = os.path.join(A30, "BZ223-YAML元数据标准")
+ASSET_DEST = os.path.join(DEST, "BZ223-YAML元数据标准-YAML元数据治理能力", "资产包-YAML元数据")
 SRC137 = os.path.join(A30, "BZ137-Schema标准")
 DST137 = os.path.join(A98, "BZ137-Schema标准-20260928")
 COPY_SUBSETS = ["schema", "registry", "scripts"]
@@ -39,21 +40,21 @@ TS = datetime.now().strftime("%Y-%m-%d %H:%M")
 STAMP = datetime.now().strftime("%Y%m%d-%H%M")
 
 REF_FILES = [
-    r"A-标准层\A10-标准导航\README.md",
-    r"A-标准层\A30-标准库\BZ114-术语标准\术语对照表.md",
-    r"A-标准层\A30-标准库\BZ114-术语标准\BZ114-术语标准.md",
-    r"A-标准层\A30-标准库\BZ125-Skill设计标准\BZ125-Skill设计标准-评审skill\SK101-评审-定稿方案.md",
-    r"A-标准层\A30-标准库\BZ138-分级分类标准\BZ138-分级分类标准.md",
-    r"A-标准层\A30-标准库\BZ139-ID体系标准\BZ139-ID体系标准.md",
-    r"A-标准层\A30-标准库\BZ140-关系标准\BZ140-关系标准.md",
-    r"A-标准层\A30-标准库\BZ141-追溯标准\BZ141-追溯标准.md",
-    r"A-标准层\A30-标准库\BZ145-质量元标准\BZ145-质量元标准.md",
-    r"A-标准层\A30-标准库\BZ146-生命周期标准\BZ146-生命周期标准.md",
-    r"A-标准层\A30-标准库\BZ147-采集数据标准\BZ147-采集数据标准.md",
-    r"A-标准层\A30-标准库\BZ152-合规标准\BZ152-合规标准.md",
-    r"A-标准层\A30-标准库\BZ154-所有权标准\BZ154-所有权标准.md",
-    r"A-标准层\A30-标准库\BZ173-编码标准\BZ173-编码标准.md",
-    r"A-标准层\A30-标准库\BZ174-文档开发标准\BZ174-文档开发标准.md",
+    r"A-标准层/A10-标准导航/README.md",
+    r"A-标准层/A30-标准库/BZ114-术语标准/术语对照表.md",
+    r"A-标准层/A30-标准库/BZ114-术语标准/BZ114-术语标准.md",
+    r"A-标准层/A30-标准库/BZ125-Skill设计标准/BZ125-Skill设计标准-评审skill/SK101-评审-定稿方案.md",
+    r"A-标准层/A30-标准库/BZ138-分级分类标准/BZ138-分级分类标准.md",
+    r"A-标准层/A30-标准库/BZ139-ID体系标准/BZ139-ID体系标准.md",
+    r"A-标准层/A30-标准库/BZ140-关系标准/BZ140-关系标准.md",
+    r"A-标准层/A30-标准库/BZ141-追溯标准/BZ141-追溯标准.md",
+    r"A-标准层/A30-标准库/BZ145-质量元标准/BZ145-质量元标准.md",
+    r"A-标准层/A30-标准库/BZ146-生命周期标准/BZ146-生命周期标准.md",
+    r"A-标准层/A30-标准库/BZ147-采集数据标准/BZ147-采集数据标准.md",
+    r"A-标准层/A30-标准库/BZ152-合规标准/BZ152-合规标准.md",
+    r"A-标准层/A30-标准库/BZ154-所有权标准/BZ154-所有权标准.md",
+    r"A-标准层/A30-标准库/BZ173-编码标准/BZ173-编码标准.md",
+    r"A-标准层/A30-标准库/BZ174-文档开发标准/BZ174-文档开发标准.md",
 ]
 OLD_NAME = "BZ137-Schema标准"
 NEW_NAME = "BZ223-YAML元数据标准"
@@ -90,7 +91,7 @@ def write(path, text):
 def backup(path):
     name = os.path.basename(path)
     stem = os.path.splitext(name)[0]
-    bdir = os.path.join(os.path.dirname(path), "历史版本-%s" % stem)
+    bdir = os.path.join(os.path.dirname(os.path.realpath(ROOT)), "LoganYamlMigrationTransactions", os.path.relpath(os.path.dirname(path), ROOT), stem)
     os.makedirs(bdir, exist_ok=True)
     dst = os.path.join(bdir, "%s-%s" % (STAMP, name))
     shutil.copy2(path, dst)
@@ -135,8 +136,8 @@ def step1_create_a_layer(dry):
     for sub in COPY_SUBSETS:
         s = os.path.join(CAND, sub)
         if os.path.isdir(s):
-            shutil.copytree(s, os.path.join(DEST, sub), dirs_exist_ok=True)
-            shutil.rmtree(os.path.join(DEST, sub, "__pycache__"), ignore_errors=True)
+            shutil.copytree(s, os.path.join(ASSET_DEST, sub), dirs_exist_ok=True)
+            shutil.rmtree(os.path.join(ASSET_DEST, sub, "__pycache__"), ignore_errors=True)
     log("    正文 + %s 已复制" % "、".join(COPY_SUBSETS))
 
 

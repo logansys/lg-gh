@@ -3,7 +3,7 @@ title: "注册一致性资产包-部署说明"
 id: BZ222-registry-consistency-asset-pack
 type: 部署说明
 status: current
-version: "1.03"
+version: "1.05"
 created: "2026-09-23 23:40"
 updated: "2026-11-22 01:01"
 creator: logan-codex-260704
@@ -34,7 +34,7 @@ lifecycle: 长期有效
 # 1) 每日对账 / 流程收尾断言（只读，不写盘）
 pwsh -File Sync-SessionRegistry.ps1 -Check
 
-# 2) 补登记并写回（写前自动备份到 历史版本-会话注册表/）
+# 2) 补登记并写回（写前恢复副本放系统临时目录 LoganSessionRegistryTransactions/）
 pwsh -File Sync-SessionRegistry.ps1 -Fix
 
 # 3) 出对账摘要（落 K runtime_management；上下文只注入一行摘要）
@@ -68,8 +68,12 @@ pwsh -File Remove-DuplicateSessionNotes.ps1 -Apply
 | 备份与回滚 | 每次写盘前备份；回收站批次含迁移清单与回滚说明 |
 
 ## 变更记录
+
+- v1.05 (2026-11-30 22:08): 将 v1.04 变更记录归位到变更记录首项，修复发布门禁版本识别；部署说明不变。
 - v1.03 (2026-11-22 01:01): 对账摘要改落 K `runtime_management`；会话源由 AI 原生目录与 K20 adapter 只读解析。
 - v1.02 (2026-11-17): U-运行层退役，现行运行证据路径重接到 Logan 外置运行面；历史变更记录不改写。
 
 - v1.01 (2026-11-06 02:27): 两个会话注册脚本改为显式参数优先、脚本路径自动发现实例根；移除服务端绝对路径默认值。
 - v1.00 (2026-09-23 23:40): 随 BZ222 标准 A 层发布；记录部署要求、命令、判定口径与 6 项验证结果。
+
+- v1.04 (2026-11-24): 更新注册表生成器的库外事务副本说明。

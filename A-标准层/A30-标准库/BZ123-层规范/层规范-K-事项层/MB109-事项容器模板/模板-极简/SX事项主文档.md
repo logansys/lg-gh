@@ -1,53 +1,120 @@
 ﻿---
-apiVersion: "logan/v1"
-kind: "item"
-profile: "logan/item@1.0.0"
-id: "SX{n}"
-title: "SX{n}-{事项名称}"
-status: "{status}"
-version: "0.1.1"
-created: "{YYYY-MM-DDTHH:mm:ss}"
-updated: "{YYYY-MM-DDTHH:mm:ss}"
-creator: "{creator}"
+title: "{{模板名称}}"
+id: "{{模板ID}}"
+type: "模板文档"
+constraint: "低"
+status: "current"
+version: "1.0.2"
+created: "2026-11-24 22:10:45"
+creator: "logan-codex-260704"
 owner: "主人"
-layer: "K"
-data_class: "business"
-item_type: "{item_type}"
-state: "pending"
-importance: "{importance}"
-urgency: "{urgency}"
-relations: []
-tags: ["topic/{主题}"]
+template_of: "bz229-item-container-architecture"
+parent_standard: "BZ229-事项容器架构标准"
+source_standard_id: "BZ229"
+source_standard_title: "BZ229-事项容器架构标准"
+source_standard_ref: "[[BZ229-事项容器架构标准]]"
+depends_on: ["bz229-item-container-architecture"]
+lifecycle: "随母标准"
+container_profile: "BZ229-v1"
+architecture_exception: false
+architecture_exception_scope: null
+architecture_approved_by: null
 ---
 
-# SX{n}-{事项名称}
+# SX{n}-{事项名称}-10-主文档
 
-## 定位
+> ⚠️ **执行标准**：创建本文档前 MUST 阅读 [[BZ229-事项容器架构标准]]。
+>
+> 本模板用于新建事项初始化。主人后续调整事项结构时，实际结构即时有效；AI MUST 识别现状并继续工作，不得仅因与模板不同而判违规或自动重置。
 
-{一句话说明本事项是什么。}
+## 1. 事项概览
 
-## 当前状态
+- 事项 ID：`SX{n}`
+- 事项名称：{事项名称}
+- 当前负责人：{负责人}
+- 当前目标：{目标}
+
+## 2. 当前状态
 
 - 状态：{state}
 - 当前进展：{摘要}
 - 下一步：{下一步}
+- 当前结构：BZ229 默认初始化结构
+- 运行期结构：以事项当前实际目录和入口为准
+- 结构调整：无；主人调整后在此登记或引用实际入口
 
-## Top 3
+## 2.1 运行期结构调整
 
-| 任务 | 状态 | 下一步 |
-|---|---|---|
-| {任务摘要} | {状态} | {动作} |
+主人调整当前事项结构后按需填写。本记录用于追溯，不是变更生效前提；未填本记录不使主人的调整失效。
 
-## 关键入口
+- 调整范围：
+- 调整人：主人
+- 调整时间：
+- 关联决策：
+- 实际结构入口：
+- 失效链接及替代入口：
 
-- [SX{n}-需求](SX{n}-需求.md)
-- [SX{n}-任务](SX{n}-任务.md)
-- [SX{n}-决策](SX{n}-决策.md)
-- [SX{n}-进度](SX{n}-进度.md)
-- [SX{n}-记忆](SX{n}-记忆.md)
-- [SX{n}-导航](SX{n}-导航/SX{n}-导航.md)
-- [SX{n}-对象登记](SX{n}-注册/SX{n}-对象登记.md)
+## 2.2 事项记忆入口
+
+> 本节是事项启动时的记忆导航，只保存一句话摘要和唯一来源。摘要与来源冲突时，以来源文档为准。
+
+| 记忆主题 | 一句话摘要 | 唯一来源 | 状态 | 最近核验 |
+|---|---|---|---|---|
+| {主题} | {一句话摘要} | {唯一来源链接} | current | YYYY-MM-DD |
+
+## 3. 范围与边界
+
+### 包含
+
+- {包含范围}
+
+### 排除
+
+- {排除范围}
+
+## 4. 决策记录
+
+| 决策ID | 日期 | 决策 | 理由 | 影响 | 来源 |
+|---|---|---|---|---|---|
+| D-YYYYMMDD-01 | YYYY-MM-DD | {决策} | {理由} | {影响} | {来源或session链接} |
+
+## 5. 推进记录
+
+### YYYY-MM-DD HH:MM — {事件}
+
+- 产出：{产出}
+- 关联任务：{任务ID}
+- 证据：{证据链接}
+
+## 6. 稳定事实与经验
+
+- {事实}
+- {经验}
+
+## 7. 来源会话
+
+### {session_id}/{turn range}
+
+- 工具：{tool}
+- 实例：{instance}
+- 稳定引用：`session://{tool}/{instance}/{session_id}/{turn_range}`
+- 原生路径：{native_path}
+- 路径作用域：`host:{instance}`
+- 可达状态：{live|exported|unavailable}
+- 摘要：{摘要}
+- 关联位置：{章节或记录ID}
+
+## 8. 关键入口
+
+- [需求说明](SX{n}-{事项名称}-20-需求说明.md)
+- [待办任务](SX{n}-{事项名称}-30-待办任务.md)
+- [专属标准](SX{n}-{事项名称}-40-专属标准.md)
+- [文件库注册表](SX{n}-{事项名称}-50-文件库注册表/SX{n}-{事项名称}-50-文件库注册表.md)
+- [文件库导航](SX{n}-{事项名称}-60-文件库导航表/)
+- [文件库](SX{n}-{事项名称}-70-文件库/)
 
 ## 变更记录
 
-- v0.1.1 ({YYYY-MM-DDTHH:mm:ss}): 创建 K30 直接平铺事项。
+- v1.0.2（{创建时间}）：新增事项记忆入口；独立 `SX-记忆.md` 永久退役，详细事实由唯一责任文档承载。
+- v0.1.1（{创建时间}）：明确模板只约束初始化；主人运行期调整结构后以实际结构为准，登记用于追溯而非生效前提。
+- v0.1.0（{创建时间}）：按 BZ229 初始化事项主文档。

@@ -5,17 +5,18 @@ Invoke-CodeHostingWorkflow.ps1
 不自动发送邮件，不自动 push/PR/Issue/Release。
 
 示例：
-  .\Invoke-CodeHostingWorkflow.ps1 -Action doctor -Repository loganos/logan -Provider gitee
-  .\Invoke-CodeHostingWorkflow.ps1 -Action clone -Repository loganos/logan -Provider gitee -Branch publish/a-layer -TargetPath D:\work\logan
+  .\Invoke-CodeHostingWorkflow.ps1 -Action doctor -Repository loganhk/lg-gh-hk -Provider github
+  .\Invoke-CodeHostingWorkflow.ps1 -Action clone -Repository loganhk/lg-gh-hk -Provider github -Branch <contribution-branch> -TargetPath D:\work\logan-candidate
+  .\Invoke-CodeHostingWorkflow.ps1 -Action resolve-remote -RepositoryPath D:\work\logan-candidate -Repository loganhk/lg-gh-hk -Provider github
   .\Invoke-CodeHostingWorkflow.ps1 -Action sync -RepositoryPath D:\work\logan
-  .\Invoke-CodeHostingWorkflow.ps1 -Action prepare-branch -RepositoryPath D:\work\logan -Branch fix/example -BaseBranch main
-  .\Invoke-CodeHostingWorkflow.ps1 -Action download-release -Repository loganos/logan -Provider gitee -AssetPattern 'Logan-*.zip' -OutputDirectory C:\downloads
+  .\Invoke-CodeHostingWorkflow.ps1 -Action prepare-branch -RepositoryPath D:\work\logan -Branch fix/example -BaseBranch publish/a-layer
+  .\Invoke-CodeHostingWorkflow.ps1 -Action download-release -Repository logansys/lg-gh -Provider github -AssetPattern 'Logan-*.zip' -OutputDirectory C:\downloads
   .\Invoke-CodeHostingWorkflow.ps1 -Action feedback-draft -ReportType bug -Title 'Example' -Expected 'A' -Actual 'B' -OutputDirectory .\feedback
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('doctor','clone','sync','prepare-branch','download-release','feedback-draft')]
+    [ValidateSet('doctor','clone','resolve-remote','sync','prepare-branch','download-release','feedback-draft')]
     [string]$Action,
 
     [ValidateSet('auto','github','gitee')]
@@ -26,7 +27,7 @@ param(
     [string]$RepositoryPath = '.',
     [string]$Branch,
     [string]$BaseBranch = 'HEAD',
-    [string]$Remote = 'origin',
+    [string]$Remote,
     [string]$Tag = 'latest',
     [string]$AssetPattern = '*.zip',
     [string]$OutputDirectory,
@@ -49,7 +50,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$ScriptVersion = '1.00'
+$ScriptVersion = '1.04'
 $Utf8Bom = New-Object System.Text.UTF8Encoding($true)
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $env:GIT_TERMINAL_PROMPT = '0'
@@ -203,6 +204,113 @@ function Get-GitText {
     return (($output | ForEach-Object { $_.ToString() }) -join "`n").Trim()
 }
 
+function Get-GitRemotes {
+    param([Parameter(Mandatory)][string]$RepoPath)
+    $names = & git -C $RepoPath remote 2>&1
+    if ($LASTEXITCODE -ne 0) { throw '无法读取 git remote' }
+    $rows = @()
+    foreach ($item in @($names)) {
+        $name = $item.ToString().Trim()
+        if (-not $name) { continue }
+        $fetchUrl = Get-GitText -RepoPath $RepoPath -Arguments @('remote','get-url',$name)
+        $pushUrl = Get-GitText -RepoPath $RepoPath -Arguments @('remote','get-url','--push',$name)
+        $rows += [pscustomobject]@{ name = $name; fetch_url = $fetchUrl; push_url = $pushUrl }
+    }
+    return @($rows)
+}
+
+function Get-NormalizedRemoteRepository {
+    param([Parameter(Mandatory)][string]$Url)
+    $value = $Url.Trim()
+    $hostName = $null
+    $ownerRepo = $null
+    if ($value -match '^git@([^:]+):(.+?)(?:\.git)?/?$') {
+        $hostName = $matches[1].ToLowerInvariant()
+        $ownerRepo = $matches[2]
+    } elseif ($value -match '^ssh://(?:[^@/]+@)?([^/]+)/(.+?)(?:\.git)?/?$') {
+        $hostName = $matches[1].ToLowerInvariant()
+        $ownerRepo = $matches[2]
+    } elseif ($value -match '^https?://(?:[^@/]+@)?([^/]+)/(.+?)(?:\.git)?/?$') {
+        $hostName = $matches[1].ToLowerInvariant()
+        $ownerRepo = $matches[2]
+    } else {
+        return $null
+    }
+    $ownerRepo = ($ownerRepo.Trim('/') -replace '\.git$','')
+    $provider = if ($hostName -eq 'github.com') { 'github' } elseif ($hostName -eq 'gitee.com') { 'gitee' } else { 'other' }
+    return [pscustomobject]@{ provider = $provider; host = $hostName; owner_repo = $ownerRepo }
+}
+
+function Resolve-GitRemote {
+    param(
+        [Parameter(Mandatory)][string]$RepoPath,
+        [string]$RequestedRemote,
+        [string]$TargetRepository,
+        [string]$RequestedProvider = 'auto',
+        [string]$BranchName
+    )
+    $remotes = @(Get-GitRemotes -RepoPath $RepoPath)
+    if ($remotes.Count -eq 0) { throw '仓库没有配置远端' }
+    $target = $null
+    if ($TargetRepository) { $target = Resolve-HostingInfo -Repo $TargetRepository -RequestedProvider $RequestedProvider }
+
+    if ($RequestedRemote) {
+        $selected = @($remotes | Where-Object { $_.name -eq $RequestedRemote })
+        if ($selected.Count -ne 1) {
+            $candidates = ($remotes | ForEach-Object { "$($_.name)=$($_.fetch_url)" }) -join '; '
+            throw "指定远端不存在: $RequestedRemote。候选: $candidates"
+        }
+        if ($target) {
+            foreach ($url in @($selected[0].fetch_url, $selected[0].push_url)) {
+                $normalized = Get-NormalizedRemoteRepository -Url $url
+                if (-not $normalized -or $normalized.provider -ne $target.provider -or $normalized.owner_repo -ne $target.owner_repo) {
+                    throw "远端 $RequestedRemote 的 URL 与目标仓库 $($target.provider):$($target.owner_repo) 不匹配: $url"
+                }
+            }
+        }
+        return [pscustomobject]@{ remote = $selected[0]; resolution = 'explicit' }
+    }
+
+    if ($BranchName) {
+        $upstreamRemote = & git -C $RepoPath for-each-ref '--format=%(upstream:remotename)' "refs/heads/$BranchName" 2>&1
+        if ($LASTEXITCODE -ne 0) { throw '无法读取当前分支 upstream' }
+        $upstreamName = (($upstreamRemote | ForEach-Object { $_.ToString() }) -join '').Trim()
+        if ($upstreamName) {
+            $selected = @($remotes | Where-Object { $_.name -eq $upstreamName })
+            if ($selected.Count -eq 1) {
+                if ($target) {
+                    $normalized = Get-NormalizedRemoteRepository -Url $selected[0].fetch_url
+                    if ($normalized -and ($normalized.provider -ne $target.provider -or $normalized.owner_repo -ne $target.owner_repo)) {
+                        throw "upstream 远端 $upstreamName 指向 $($normalized.owner_repo)，与目标仓库 $($target.owner_repo) 不一致"
+                    }
+                }
+                return [pscustomobject]@{ remote = $selected[0]; resolution = 'branch-upstream' }
+            }
+        }
+    }
+
+    if ($target) {
+        $matchesByUrl = @($remotes | Where-Object {
+            $normalized = Get-NormalizedRemoteRepository -Url $_.fetch_url
+            $normalized -and $normalized.provider -eq $target.provider -and $normalized.owner_repo -eq $target.owner_repo
+        })
+        if ($matchesByUrl.Count -eq 1) {
+            return [pscustomobject]@{ remote = $matchesByUrl[0]; resolution = 'repository-url-match' }
+        }
+        if ($matchesByUrl.Count -gt 1) {
+            $candidates = ($matchesByUrl | ForEach-Object { "$($_.name)=$($_.fetch_url)" }) -join '; '
+            throw "多个远端匹配目标仓库，拒绝猜选。候选: $candidates"
+        }
+    }
+
+    if ($remotes.Count -eq 1) {
+        return [pscustomobject]@{ remote = $remotes[0]; resolution = 'single-remote' }
+    }
+
+    $candidates = ($remotes | ForEach-Object { "$($_.name)=$($_.fetch_url)" }) -join '; '
+    throw "存在多个远端且无法唯一解析。请检查 branch upstream 或显式提供 -Remote 与 -Repository。候选: $candidates"
+}
+
 try {
     $result = [ordered]@{
         status = 'ok'
@@ -226,6 +334,17 @@ try {
                 $result['github_cli_authenticated'] = $false
             }
             $result['powershell'] = $PSVersionTable.PSVersion.ToString()
+
+            $repoFull = [IO.Path]::GetFullPath($RepositoryPath)
+            if (Test-Path -LiteralPath (Join-Path $repoFull '.git')) {
+                $branchName = if ($Branch) { $Branch } else { (Get-GitText -RepoPath $repoFull -Arguments @('branch','--show-current')) }
+                $resolvedRemote = Resolve-GitRemote -RepoPath $repoFull -RequestedRemote $Remote -TargetRepository $Repository -RequestedProvider $Provider -BranchName $branchName
+                $result['repository_path'] = $repoFull
+                $result['resolved_remote'] = $resolvedRemote.remote.name
+                $result['remote_resolution'] = $resolvedRemote.resolution
+                $result['remote_fetch_url'] = $resolvedRemote.remote.fetch_url
+                $result['remote_push_url'] = $resolvedRemote.remote.push_url
+            }
 
             if ($Repository) {
                 $hosting = Resolve-HostingInfo -Repo $Repository -RequestedProvider $Provider
@@ -280,6 +399,21 @@ try {
             $result['branch'] = $Branch
             $result['target_path'] = $targetFull
             $result['clone_method'] = $cloneMethod
+            $result['remotes'] = @(Get-GitRemotes -RepoPath $targetFull)
+        }
+
+        'resolve-remote' {
+            $repoFull = [IO.Path]::GetFullPath($RepositoryPath)
+            if (-not (Test-Path -LiteralPath (Join-Path $repoFull '.git'))) { throw "不是 Git 仓库: $repoFull" }
+            $branchName = if ($Branch) { $Branch } else { (Get-GitText -RepoPath $repoFull -Arguments @('branch','--show-current')) }
+            $resolved = Resolve-GitRemote -RepoPath $repoFull -RequestedRemote $Remote -TargetRepository $Repository -RequestedProvider $Provider -BranchName $branchName
+            $result['repository_path'] = $repoFull
+            $result['branch'] = $branchName
+            $result['remote'] = $resolved.remote.name
+            $result['fetch_url'] = $resolved.remote.fetch_url
+            $result['push_url'] = $resolved.remote.push_url
+            $result['resolution'] = $resolved.resolution
+            $result['candidates'] = @(Get-GitRemotes -RepoPath $repoFull)
         }
 
         'sync' {
@@ -290,19 +424,25 @@ try {
             $dirty = @($statusText).Count -gt 0
             $branchName = if ($Branch) { $Branch } else { (Get-GitText -RepoPath $repoFull -Arguments @('branch','--show-current')) }
             if (-not $branchName) { throw '当前分支为空，无法 sync' }
-            & git -C $repoFull fetch $Remote 2>&1 | Out-Null
+            $resolvedRemote = Resolve-GitRemote -RepoPath $repoFull -RequestedRemote $Remote -TargetRepository $Repository -RequestedProvider $Provider -BranchName $branchName
+            $remoteName = $resolvedRemote.remote.name
+            & git -C $repoFull fetch $remoteName 2>&1 | Out-Null
             if ($LASTEXITCODE -ne 0) { throw "git fetch 失败，退出码 $LASTEXITCODE" }
-            $counts = Get-GitText -RepoPath $repoFull -Arguments @('rev-list','--left-right','--count',"HEAD...$Remote/$branchName")
+            $counts = Get-GitText -RepoPath $repoFull -Arguments @('rev-list','--left-right','--count',"HEAD...$remoteName/$branchName")
             $ahead, $behind = $counts -split '\s+'
             $result['repository_path'] = $repoFull
             $result['branch'] = $branchName
+            $result['remote'] = $remoteName
+            $result['remote_fetch_url'] = $resolvedRemote.remote.fetch_url
+            $result['remote_push_url'] = $resolvedRemote.remote.push_url
+            $result['remote_resolution'] = $resolvedRemote.resolution
             $result['dirty'] = $dirty
             $result['ahead'] = [int]$ahead
             $result['behind'] = [int]$behind
             if ($Update) {
                 if ($dirty) { throw '工作区不干净，拒绝 Update' }
                 if ([int]$ahead -gt 0 -or [int]$behind -gt 0) {
-                    & git -C $repoFull merge --ff-only "$Remote/$branchName"
+                    & git -C $repoFull merge --ff-only "$remoteName/$branchName"
                     if ($LASTEXITCODE -ne 0) { throw "fast-forward 失败，退出码 $LASTEXITCODE" }
                     $result['updated'] = $true
                 } else {

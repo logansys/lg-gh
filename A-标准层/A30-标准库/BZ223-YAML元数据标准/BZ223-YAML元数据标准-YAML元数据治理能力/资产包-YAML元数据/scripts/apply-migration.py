@@ -5,7 +5,7 @@
 原则：
   1. 不丢字段——除显式映射（type→kind、depends_on→relations 等）外，原键一律保留；
   2. 不改正文——正文按原文逐字节回写；
-  3. 改前备份——默认写入同目录 `历史版本-{文件名}/`；
+  3. 改前备份——默认写入系统临时目录 `LoganYamlMigrationTransactions/`；
   4. 可干跑——`--dry-run` 只出报告，不写盘。
 
 用法：
@@ -28,7 +28,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import logan_registry as lr  # noqa: E402
 
-ROOT = str(Path(__file__).resolve().parents[4])
+ROOT = str(Path(__file__).resolve().parents[6])
 TS = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
 STAMP = datetime.now().strftime("%Y%m%d-%H%M")
 EXCLUDE_PARTS = ()
@@ -279,7 +279,7 @@ def main():
             continue
         if not args.no_backup:
             stem = os.path.splitext(os.path.basename(p))[0]
-            bdir = os.path.join(os.path.dirname(p), "历史版本-%s" % stem)
+            bdir = os.path.join(os.path.dirname(os.path.realpath(ROOT)), "LoganYamlMigrationTransactions", os.path.relpath(os.path.dirname(p), ROOT), stem)
             os.makedirs(bdir, exist_ok=True)
             shutil.copy2(p, os.path.join(bdir, "%s-%s" % (STAMP, os.path.basename(p))))
         with open(p, "w", encoding="utf-8-sig", newline="\n") as fh:

@@ -18,12 +18,12 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$ScriptVersion = '1.23'
+$ScriptVersion = '1.22'
 $Now = Get-Date
 if (-not $LoganRoot) { $LoganRoot = (Get-Location).Path }
 $LoganRoot = [IO.Path]::GetFullPath($LoganRoot)
 $runtimeRel = $null
-$bindingPath = Join-Path $LoganRoot 'K-事项层/K20-事项注册/实例启动绑定.json'
+$bindingPath = Join-Path $LoganRoot 'K-事项层\K20-事项注册\实例启动绑定.json'
 if (Test-Path -LiteralPath $bindingPath -PathType Leaf) {
     try {
         $binding = Get-Content -LiteralPath $bindingPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -31,7 +31,7 @@ if (Test-Path -LiteralPath $bindingPath -PathType Leaf) {
     } catch { }
 }
 $RuntimeRoot = if (-not [string]::IsNullOrWhiteSpace($runtimeRel)) {
-    [IO.Path]::GetFullPath((Join-Path $LoganRoot ($runtimeRel -replace '\\','/')))
+    [IO.Path]::GetFullPath((Join-Path $LoganRoot ($runtimeRel -replace '/','\')))
 } else {
     $null
 }
@@ -252,13 +252,13 @@ function New-Spec {
 function Initialize-ClientRuntimeGovernance {
     param([string]$Root)
 
-    $defaultArea = Join-Path $Root 'K-事项层/K30-事项库'
+    $defaultArea = Join-Path $Root 'K-事项层\K30-事项库'
     if (-not (Test-Path -LiteralPath $defaultArea -PathType Container)) {
         New-Item -ItemType Directory -Force -Path $defaultArea | Out-Null
         $script:createdDirs++
     }
 
-    $registryPath = Join-Path $Root 'K-事项层/K20-事项注册/事项注册表-Item-Registry.md'
+    $registryPath = Join-Path $Root 'K-事项层\K20-事项注册\事项注册表-Item-Registry.md'
     $registryText = if (Test-Path -LiteralPath $registryPath -PathType Leaf) { [IO.File]::ReadAllText($registryPath, [Text.Encoding]::UTF8) } else { '' }
     $used = @([regex]::Matches($registryText, '(?m)^\|\s*SX(\d+)\s*\|') | ForEach-Object { [int]$_.Groups[1].Value })
     $nextNumber = if ($used.Count -gt 0) { ([Math]::Max(99, ($used | Measure-Object -Maximum).Maximum)) + 1 } else { 100 }
@@ -267,7 +267,7 @@ function Initialize-ClientRuntimeGovernance {
     $itemDir = Join-Path $defaultArea "$itemId-$itemName"
     $itemRegistryPath = "K30-事项库/$itemId-$itemName"
     $itemPathRel = "K-事项层/$itemRegistryPath"
-    foreach ($dir in @($itemDir, (Join-Path $itemDir "$itemId-导航"), (Join-Path $itemDir "$itemId-注册"), (Join-Path $itemDir "$itemId-文件库"), (Join-Path $itemDir "$itemId-文件库/运行面"), (Join-Path $itemDir "$itemId-文件库/运行面/active"), (Join-Path $itemDir "$itemId-文件库/运行面/active/注册"), (Join-Path $itemDir "$itemId-文件库/运行面/active/管理"), (Join-Path $itemDir "$itemId-文件库/运行面/active/管理/脚本"), (Join-Path $itemDir "$itemId-文件库/运行面/active/记录"), (Join-Path $itemDir "$itemId-文件库/运行面/archive"))) {
+    foreach ($dir in @($itemDir, (Join-Path $itemDir "$itemId-导航"), (Join-Path $itemDir "$itemId-注册"), (Join-Path $itemDir "$itemId-文件库"), (Join-Path $itemDir "$itemId-文件库\运行面"), (Join-Path $itemDir "$itemId-文件库\运行面\active"), (Join-Path $itemDir "$itemId-文件库\运行面\active\注册"), (Join-Path $itemDir "$itemId-文件库\运行面\active\管理"), (Join-Path $itemDir "$itemId-文件库\运行面\active\管理\脚本"), (Join-Path $itemDir "$itemId-文件库\运行面\active\记录"), (Join-Path $itemDir "$itemId-文件库\运行面\archive"))) {
         if (-not (Test-Path -LiteralPath $dir -PathType Container)) {
             New-Item -ItemType Directory -Force -Path $dir | Out-Null
             $script:createdDirs++
@@ -336,7 +336,7 @@ item_id: "$itemId"
 
 - v1.00 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端冷启动创建。
 "@
-    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-导航/$itemId-导航.md") -Content $navDoc) { $script:createdFiles++ }
+    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-导航\$itemId-导航.md") -Content $navDoc) { $script:createdFiles++ }
 
     $objectDoc = @"
 ---
@@ -360,7 +360,7 @@ item_id: "$itemId"
 
 - v1.00 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端冷启动创建。
 "@
-    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-注册/$itemId-对象登记.md") -Content $objectDoc) { $script:createdFiles++ }
+    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-注册\$itemId-对象登记.md") -Content $objectDoc) { $script:createdFiles++ }
 
     $changeDoc = @"
 ---
@@ -380,7 +380,7 @@ item_id: "$itemId"
 
 - v1.00 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端冷启动创建运行治理事项。
 "@
-    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-注册/$itemId-变更日志.md") -Content $changeDoc) { $script:createdFiles++ }
+    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-注册\$itemId-变更日志.md") -Content $changeDoc) { $script:createdFiles++ }
 
     $fileLibDoc = @"
 ---
@@ -402,7 +402,7 @@ item_id: "$itemId"
 
 - v1.00 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端冷启动创建。
 "@
-    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-文件库/README.md") -Content $fileLibDoc) { $script:createdFiles++ }
+    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-文件库\README.md") -Content $fileLibDoc) { $script:createdFiles++ }
 
     $runtimeDoc = @"
 ---
@@ -424,7 +424,7 @@ item_id: "$itemId"
 
 - v1.00 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端冷启动创建运行面骨架。
 "@
-    $runtimeReadme = Join-Path $itemDir "$itemId-文件库/运行面/README.md"
+    $runtimeReadme = Join-Path $itemDir "$itemId-文件库\运行面\README.md"
     if (Write-Utf8BomFileIfMissing -Path $runtimeReadme -Content $runtimeDoc) { $script:createdFiles++ }
 
     if ($registryText -and $registryText -notmatch ('(?m)^\|\s*' + [regex]::Escape($itemId) + '\s*\|')) {
@@ -437,7 +437,7 @@ item_id: "$itemId"
         $script:createdFiles++
     }
 
-    $logRegistryPath = Join-Path $Root 'K-事项层/K20-事项注册/AI日志源注册表-Agent-Log-Source-Registry.md'
+    $logRegistryPath = Join-Path $Root 'K-事项层\K20-事项注册\AI日志源注册表-Agent-Log-Source-Registry.md'
     $logRegistry = @"
 ---
 title: "AI日志源注册表"
@@ -463,7 +463,7 @@ updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
 "@
     if (Write-Utf8BomFileIfMissing -Path $logRegistryPath -Content $logRegistry) { $script:createdFiles++ }
 
-    $ledgerPath = Join-Path $Root 'K-事项层/K20-事项注册/跨工具日志访问授权台账.md'
+    $ledgerPath = Join-Path $Root 'K-事项层\K20-事项注册\跨工具日志访问授权台账.md'
     $ledger = @"
 ---
 title: "跨工具日志访问授权台账"
@@ -488,7 +488,7 @@ updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
     if (Write-Utf8BomFileIfMissing -Path $ledgerPath -Content $ledger) { $script:createdFiles++ }
 
     $runtimeRel = "$itemPathRel/$itemId-文件库/运行面"
-    $bindingPath = Join-Path $Root 'K-事项层/K20-事项注册/实例启动绑定.json'
+    $bindingPath = Join-Path $Root 'K-事项层\K20-事项注册\实例启动绑定.json'
     $binding = if (Test-Path -LiteralPath $bindingPath -PathType Leaf) {
         try { Get-Content -LiteralPath $bindingPath -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $null }
     } else { $null }
@@ -525,7 +525,7 @@ updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
 
 # 客户端 Logan 内目标：K。A 层由发布包同步；T/Y/V/U/Z/H/B/F/Q/S 均为退役层，不得重建。
 $specs = @(
-    (New-Spec 'K-事项层' 'k-layer' 'business' '承载事项推进与管理入口，正式事项进入 K30 事项库。' @('K02-草稿箱','K10-事项导航','K20-事项注册','K30-事项库','K90-事项管理区','K98-回收站') @{ 'K02-草稿箱'='未定稿事项、临时规划与待归类收件'; 'K10-事项导航'='事项总览、看板与状态视图'; 'K20-事项注册'='事项注册表与字段字典'; 'K30-事项库'='正式事项实体库'; 'K90-事项管理区'='事项流程性管理材料'; 'K98-回收站'='废弃事项与迁移备份' } @('K20-事项注册/事项注册表-Item-Registry.md','K10-事项导航/K1002-事项总导航.md','K10-事项导航/K1004-本周推进看板.md','K10-事项导航/K1006-重大项目.md','K10-事项导航/K1008-重复事项.md','K10-事项导航/K1010-重要且紧急事项.md','K10-事项导航/K1012-重要事项.md','K10-事项导航/K1014-紧急事项.md','K10-事项导航/K1016-普通事项.md','K10-事项导航/K1018-待办汇总.md','K10-事项导航/K1020-待处理事项.md','K10-事项导航/K1022-进行中事项.md','K10-事项导航/K1024-已暂停事项.md','K10-事项导航/K1026-已终止事项.md','K10-事项导航/K1028-已完成事项.md','K10-事项导航/K1030-主题导航.md'))
+    (New-Spec 'K-事项层' 'k-layer' 'business' '承载事项推进与管理入口，正式事项进入 K30 事项库。' @('K02-草稿箱','K10-事项导航','K20-事项注册','K30-事项库','K90-事项管理区','K98-回收站') @{ 'K02-草稿箱'='未定稿事项、临时规划与待归类收件'; 'K10-事项导航'='事项总览、看板与状态视图'; 'K20-事项注册'='事项注册表与字段字典'; 'K30-事项库'='正式事项实体库'; 'K90-事项管理区'='事项流程性管理材料'; 'K98-回收站'='废弃事项与迁移备份' } @('K20-事项注册\事项注册表-Item-Registry.md','K10-事项导航\K1002-事项总导航.md','K10-事项导航\K1004-本周推进看板.md','K10-事项导航\K1006-重大项目.md','K10-事项导航\K1008-重复事项.md','K10-事项导航\K1010-重要且紧急事项.md','K10-事项导航\K1012-重要事项.md','K10-事项导航\K1014-紧急事项.md','K10-事项导航\K1016-普通事项.md','K10-事项导航\K1018-待办汇总.md','K10-事项导航\K1020-待处理事项.md','K10-事项导航\K1022-进行中事项.md','K10-事项导航\K1024-已暂停事项.md','K10-事项导航\K1026-已终止事项.md','K10-事项导航\K1028-已完成事项.md','K10-事项导航\K1030-主题导航.md'))
 )
 
 $createdDirs = 0
@@ -550,12 +550,12 @@ foreach ($spec in $specs) {
 
 if ([string]::IsNullOrWhiteSpace($runtimeRel)) {
     $runtimeRel = Initialize-ClientRuntimeGovernance -Root $LoganRoot
-    $RuntimeRoot = [IO.Path]::GetFullPath((Join-Path $LoganRoot ($runtimeRel -replace '\\','/')))
+    $RuntimeRoot = [IO.Path]::GetFullPath((Join-Path $LoganRoot ($runtimeRel -replace '/','\')))
 }
 
 # K 运行摘要面：由 runtime_management 角色解析，不建立 Logan 一级目录，也不进入 A 层发布面。
 if ($RuntimeRoot) {
-    $runtimeSpec = New-Spec 'runtime_management' 'logan-runtime' 'program' '承载结构化运行摘要、管理脚本和必要审计快照；不复制 AI 原生日志。' @('active','active/注册','active/管理','active/管理/脚本','active/记录') @{ 'active'='当前活跃运行摘要面'; 'active/注册'='运行与 KEDB 索引'; 'active/管理'='工具、脚本和受保护本地配置'; 'active/管理/脚本'='运行与发布管理脚本'; 'active/记录'='结构化摘要、审计引用与必要快照' } @()
+    $runtimeSpec = New-Spec 'runtime_management' 'logan-runtime' 'program' '承载结构化运行摘要、管理脚本和必要审计快照；不复制 AI 原生日志。' @('active','active\注册','active\管理','active\管理\脚本','active\记录') @{ 'active'='当前活跃运行摘要面'; 'active\注册'='运行与 KEDB 索引'; 'active\管理'='工具、脚本和受保护本地配置'; 'active\管理\脚本'='运行与发布管理脚本'; 'active\记录'='结构化摘要、审计引用与必要快照' } @()
     if (-not (Test-Path -LiteralPath $RuntimeRoot -PathType Container)) { New-Item -ItemType Directory -Force -Path $RuntimeRoot | Out-Null; $createdDirs++ }
     foreach ($dir in $runtimeSpec.Dirs) {
         $dirPath = Join-Path $RuntimeRoot $dir
@@ -570,7 +570,7 @@ if ($RuntimeRoot) {
 # 服务端目录已存在根 AGENTS.md，此处为无操作，不会影响服务端。
 $agentsTarget = Join-Path $LoganRoot 'AGENTS.md'
 if (-not (Test-Path -LiteralPath $agentsTarget -PathType Leaf)) {
-    $agentsTemplatePath = Join-Path $LoganRoot 'A-标准层/A30-标准库/BZ219-模板管理标准/AGENTS-模板.md'
+    $agentsTemplatePath = Join-Path $LoganRoot 'A-标准层\A30-标准库\BZ219-模板管理标准\AGENTS-模板.md'
     if (Test-Path -LiteralPath $agentsTemplatePath -PathType Leaf) {
         if (New-ClientAgentsFromTemplate -TemplatePath $agentsTemplatePath -TargetPath $agentsTarget -Now $Now.ToString('yyyy-MM-dd HH:mm')) { $createdFiles++ }
     }
@@ -582,24 +582,10 @@ if ($BootstrapBaseline) {
     } elseif ([string]::IsNullOrWhiteSpace($BootstrapSource)) {
         throw 'BootstrapBaseline 需要 BootstrapSource；必须用正式 Release A 层证明当前文件集合'
     } else {
-        $upgradeScript = Join-Path $LoganRoot 'A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新skill/scripts/Invoke-LoganClientUpgrade.ps1'
+        $upgradeScript = Join-Path $LoganRoot 'A-标准层\A30-标准库\BZ167-版本管理标准\BZ167-版本管理标准-客户端更新skill\scripts\Invoke-LoganClientUpgrade.ps1'
         if (Test-Path -LiteralPath $upgradeScript -PathType Leaf) {
-            $upgradeArgs = @('-NoProfile','-File',$upgradeScript,'-Action','bootstrap-baseline','-LoganRoot',$LoganRoot,'-TargetSource',$BootstrapSource,'-TargetTag',$ReleaseTag,'-ConfirmBootstrap','-Json')
-            if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) {
-                $upgradeArgs = @('-NoProfile','-ExecutionPolicy','Bypass') + $upgradeArgs
-            }
-            $quote = {
-                param([string]$Value)
-                if ($Value -match '[\s"]') { return '"' + ($Value -replace '"','\"') + '"' }
-                return $Value
-            }
-            $psi = New-Object System.Diagnostics.ProcessStartInfo
-            $psi.FileName = (Get-Process -Id $PID).Path
-            $psi.Arguments = (($upgradeArgs | ForEach-Object { & $quote $_ }) -join ' ')
-            $psi.UseShellExecute = $false
-            $process = [System.Diagnostics.Process]::Start($psi)
-            $process.WaitForExit()
-            if ($process.ExitCode -ne 0) { throw "同步账本初始化失败，退出码 $($process.ExitCode)" }
+            & (Get-Process -Id $PID).Path -NoProfile -ExecutionPolicy Bypass -File $upgradeScript -Action bootstrap-baseline -LoganRoot $LoganRoot -TargetSource $BootstrapSource -TargetTag $ReleaseTag -ConfirmBootstrap -Json | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "同步账本初始化失败，退出码 $LASTEXITCODE" }
         } else {
             Write-Warning "未找到升级事务脚本，无法初始化 SHA-256 同步账本: $upgradeScript"
         }

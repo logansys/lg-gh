@@ -1,0 +1,136 @@
+{
+  "target": "BZ124-Agent设计标准",
+  "version": "0.22",
+  "change": "MUST-18 问题解决与既有知识复用",
+  "review_type": "standard-change",
+  "level": "L2",
+  "scope": "发现问题先归入K事项；优先复用Logan和外部既有答案；分析来源质量、适应性、安全和可逆性；在授权范围内自主执行，缺少事实/授权或高风险时联系主人；验证后回写。",
+  "result": "passed",
+  "reviewed_at": "2026-11-30 10:23:16 +0800",
+  "owner_directive": {
+    "source": "2026-11-30 主人对“清理器拒绝shell rm”回复的注释",
+    "summary": "问题先记录对应事项，无事项则新建；优先寻找现成答案并分析其适配性；需要主人补充或授权时联系，其余可判定环节自主执行。"
+  },
+  "evidence": {
+    "external_sources": [
+      {
+        "title": "Google SRE — Effective Troubleshooting",
+        "url": "https://sre.google/sre-book/effective-troubleshooting/",
+        "used_for": "以系统模型、观测证据和假设验证驱动排障。"
+      },
+      {
+        "title": "Microsoft Learn — Troubleshooting methodology",
+        "url": "https://learn.microsoft.com/en-us/windows-365/enterprise/troubleshoot-with-monitor-cloud-pcs",
+        "used_for": "假设驱动、证明或排除假设并缩小故障范围。"
+      },
+      {
+        "title": "AWS Well-Architected — Develop and test playbooks",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops05-bp02.html",
+        "used_for": "playbook诊断、runbook处置、已知原因复用和升级路径。"
+      }
+    ],
+    "root_template_section_equal": true,
+    "rule_occurrences": 1,
+    "new_links_resolved": true,
+    "dependencies_resolved": true,
+    "dependency_cycle": false,
+    "registry_row_present": true,
+    "manifest_versions_match": true,
+    "sync_index_hashes_match": true,
+    "bom_valid": true,
+    "pua_characters": 0,
+    "replacement_characters": 0,
+    "yaml_parse_valid": true,
+    "guard_audit": "passed"
+  },
+  "pre_existing_debt": {
+    "source": "BZ223-YAML元数据标准 validate-frontmatter.py",
+    "before_after": {
+      "BZ124": {
+        "before": {
+          "error": 12,
+          "warn": 3,
+          "migrate": 3
+        },
+        "after": {
+          "error": 12,
+          "warn": 3,
+          "migrate": 3
+        }
+      },
+      "AGENTS": {
+        "before": {
+          "error": 11,
+          "warn": 3,
+          "migrate": 3
+        },
+        "after": {
+          "error": 11,
+          "warn": 3,
+          "migrate": 3
+        }
+      },
+      "AGENTS-template": {
+        "before": {
+          "error": 11,
+          "warn": 3,
+          "migrate": 3
+        },
+        "after": {
+          "error": 11,
+          "warn": 3,
+          "migrate": 3
+        }
+      },
+      "Manifest": {
+        "before": {
+          "error": 10,
+          "warn": 1,
+          "migrate": 2
+        },
+        "after": {
+          "error": 10,
+          "warn": 1,
+          "migrate": 2
+        }
+      },
+      "SyncIndex": {
+        "before": {
+          "error": 12,
+          "warn": 1,
+          "migrate": 2
+        },
+        "after": {
+          "error": 12,
+          "warn": 1,
+          "migrate": 2
+        }
+      }
+    },
+    "regression": false,
+    "note": "未扩大范围执行BZ223全量迁移；本结论只证明本次增量没有新增元数据债务。"
+  },
+  "file_hashes": {
+    "standard": {
+      "md5": "4eeee30338f57fc203867a5b479e2ea4",
+      "sha256": "3e9b72b1f0d063f6a109a333bc35126e3ce9e2d283fc6c979a5e46413f6bed0e"
+    },
+    "agents": {
+      "md5": "a4ce36ca679a0eaf8ae781efdd6cbf1b",
+      "sha256": "885687ceb662c276b5d909baa58210902f8a82f339510d8c7983415dbeafc7ea"
+    },
+    "template": {
+      "md5": "1dfcc7dbad9fe7d760196aa70643a52a",
+      "sha256": "9f5467dc6d59f4e01e7ef9bc97f175ccda2081611f704b78c3ad004a5aca4b4c"
+    },
+    "manifest": {
+      "md5": "68345990dcb5aadfec6d6a2937961fce",
+      "sha256": "c767e60da58bd07581c29b5440158f5e1f7a157a64927e8708e5f1acae65a8b6"
+    },
+    "sync_index": {
+      "md5": "e08128bd9e46c34b30010944bb8bc6c0",
+      "sha256": "a7f1051be1542d4f991fb68e9afe4647d49dcb444349f692f5488ce6904223b6"
+    }
+  },
+  "decision": "本次增量变更通过。外部来源仅作为设计依据，99%是有主人指定经验假设，不宣称已经得到实证验证；后续以本地运行证据为准。"
+}

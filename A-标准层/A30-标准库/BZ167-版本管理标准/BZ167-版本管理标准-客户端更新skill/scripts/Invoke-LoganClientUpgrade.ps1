@@ -41,7 +41,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$ScriptVersion = '1.05'
+$ScriptVersion = '1.04'
 $Utf8Bom = New-Object System.Text.UTF8Encoding($true)
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
@@ -129,12 +129,12 @@ function Get-TemplateVersion {
 
 function Resolve-RuntimeRoot {
     param([string]$Root)
-    $binding = Join-Path $Root 'K-事项层/K20-事项注册/实例启动绑定.json'
+    $binding = Join-Path $Root 'K-事项层\K20-事项注册\实例启动绑定.json'
     if (-not (Test-Path -LiteralPath $binding)) { return $null }
     try {
         $data = [IO.File]::ReadAllText($binding, [Text.Encoding]::UTF8) | ConvertFrom-Json
         $rel = [string]$data.roles.runtime_management.content_root
-        if ($rel) { return [IO.Path]::GetFullPath((Join-Path $Root ($rel -replace '\\','/'))) }
+        if ($rel) { return [IO.Path]::GetFullPath((Join-Path $Root ($rel -replace '/','\'))) }
     } catch { }
     return $null
 }
@@ -261,7 +261,7 @@ function Get-UpgradePlan {
     }
 
     $localAgents = Join-Path $Root 'AGENTS.md'
-    $targetTemplate = Join-Path $targetA 'A30-标准库/BZ219-模板管理标准/AGENTS-模板.md'
+    $targetTemplate = Join-Path $targetA 'A30-标准库\BZ219-模板管理标准\AGENTS-模板.md'
     $localTemplateVersion = Get-TemplateVersion $localAgents
     $targetTemplateVersion = Get-TemplateVersion $targetTemplate
     if (-not $localTemplateVersion) {
@@ -345,23 +345,8 @@ function Remove-FileRobust {
 
 function Copy-DirectoryTree {
     param([string]$Source, [string]$Destination)
-    $sourceFull = [IO.Path]::GetFullPath($Source)
-    $destinationFull = [IO.Path]::GetFullPath($Destination)
-    $sourceNative = Get-ExtendedPath $sourceFull
-    $destinationNative = Get-ExtendedPath $destinationFull
-    [IO.Directory]::CreateDirectory($destinationNative) | Out-Null
-
-    foreach ($dir in [IO.Directory]::EnumerateDirectories($sourceNative, '*', [IO.SearchOption]::AllDirectories)) {
-        $rel = $dir.Substring($sourceNative.Length).TrimStart([char[]]@('\','/'))
-        [IO.Directory]::CreateDirectory((Get-ExtendedPath (Join-Path $destinationFull $rel))) | Out-Null
-    }
-    foreach ($file in [IO.Directory]::EnumerateFiles($sourceNative, '*', [IO.SearchOption]::AllDirectories)) {
-        $rel = $file.Substring($sourceNative.Length).TrimStart([char[]]@('\','/'))
-        $target = Get-ExtendedPath (Join-Path $destinationFull $rel)
-        $parent = Split-Path -Parent $target
-        if ($parent) { [IO.Directory]::CreateDirectory($parent) | Out-Null }
-        [IO.File]::Copy($file, $target, $true)
-    }
+    $null = robocopy $Source $Destination /E /R:1 /W:1 /NFL /NDL /NJH /NJS /NP
+    if ($LASTEXITCODE -ge 8) { throw "目录快照复制失败，robocopy 退出码 $LASTEXITCODE" }
 }
 
 function Update-Ledger {
@@ -375,7 +360,7 @@ function Update-Ledger {
     )
     if (-not $Path) { return }
     $policySetVersion = $script:PolicySetVersion
-    $policyPath = Join-Path $Root 'A-标准层/A30-标准库/BZ170-客户端热升级标准/BZ170-客户端热升级标准-升级处置预案能力/升级处置预案.json'
+    $policyPath = Join-Path $Root 'A-标准层\A30-标准库\BZ170-客户端热升级标准\BZ170-客户端热升级标准-升级处置预案能力\升级处置预案.json'
     if (Test-Path -LiteralPath $policyPath -PathType Leaf) {
         try { $policySetVersion = [string](([IO.File]::ReadAllText($policyPath, [Text.Encoding]::UTF8) | ConvertFrom-Json).policy_set_version) } catch { }
     }
@@ -420,32 +405,12 @@ function Update-Ledger {
 
 function Invoke-Acceptance {
     param([string]$Root, [string]$TargetTag)
-    $script = Join-Path $Root 'A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新skill/scripts/Logan客户端升级后一键验收.ps1'
+    $script = Join-Path $Root 'A-标准层\A30-标准库\BZ167-版本管理标准\BZ167-版本管理标准-客户端更新skill\scripts\Logan客户端升级后一键验收.ps1'
     if (-not (Test-Path -LiteralPath $script)) { throw "一键验收脚本不存在: $script" }
-    $arguments = if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) {
-        @('-NoProfile','-ExecutionPolicy','Bypass','-File',$script,'-LoganRoot',$Root,'-NoMail','-NoShortcuts')
-    } else {
-        @('-NoProfile','-File',$script,'-LoganRoot',$Root,'-NoMail','-NoShortcuts')
-    }
-    if ($TargetTag) { $arguments += @('-TargetTag',$TargetTag) }
-    $quote = {
-        param([string]$Value)
-        if ($Value -match '[\s"]') { return '"' + ($Value -replace '"','\"') + '"' }
-        return $Value
-    }
-    $psi = New-Object System.Diagnostics.ProcessStartInfo
-    $psi.FileName = (Get-Process -Id $PID).Path
-    $psi.Arguments = (($arguments | ForEach-Object { & $quote $_ }) -join ' ')
-    $psi.UseShellExecute = $false
-    $psi.RedirectStandardOutput = $true
-    $psi.RedirectStandardError = $true
-    $process = [System.Diagnostics.Process]::Start($psi)
-    $stdoutTask = $process.StandardOutput.ReadToEndAsync()
-    $stderrTask = $process.StandardError.ReadToEndAsync()
-    $process.WaitForExit()
-    $stdoutTask.Result | Out-Null
-    $stderrTask.Result | Out-Null
-    return $process.ExitCode
+    $args = @('-NoProfile','-ExecutionPolicy','Bypass','-File',$script,'-LoganRoot',$Root,'-NoMail','-NoShortcuts')
+    if ($TargetTag) { $args += @('-TargetTag',$TargetTag) }
+    & (Get-Process -Id $PID).Path @args 2>&1 | Out-Null
+    return $LASTEXITCODE
 }
 
 function Restore-Snapshot {
@@ -456,16 +421,16 @@ function Restore-Snapshot {
     $snapshotA = Join-Path $SnapshotDirectory 'A-标准层'
     if (-not (Test-Path -LiteralPath $snapshotA -PathType Container)) { throw "快照 A 层不存在: $snapshotA" }
     foreach ($rel in @($meta.files.PSObject.Properties.Name)) {
-        $source = Join-Path $snapshotA ($rel -replace '\\','/')
-        $dest = Join-Path $Root ('A-标准层/' + ($rel -replace '\\','/'))
+        $source = Join-Path $snapshotA ($rel -replace '/','\')
+        $dest = Join-Path $Root ('A-标准层\' + ($rel -replace '/','\'))
         Copy-FileAtomic -Source $source -Destination $dest
     }
     foreach ($rel in @($meta.added_paths)) {
-        $dest = Join-Path $Root ('A-标准层/' + ($rel -replace '\\','/'))
+        $dest = Join-Path $Root ('A-标准层\' + ($rel -replace '/','\'))
         Remove-FileRobust -Path $dest
     }
     foreach ($archive in @($meta.archive_paths)) {
-        $dest = Join-Path $Root ('A-标准层/' + ($archive -replace '\\','/'))
+        $dest = Join-Path $Root ('A-标准层\' + ($archive -replace '/','\'))
         Remove-FileRobust -Path $dest
     }
     if ($meta.ledger_path) {
@@ -491,12 +456,12 @@ try {
     if (-not (Test-Path -LiteralPath (Join-Path $rootFull 'A-标准层'))) { throw "Logan 根目录无效: $rootFull" }
     $runtimeRoot = Resolve-RuntimeRoot $rootFull
     $script:PolicySetVersion = $null
-    $policyPath = Join-Path $rootFull 'A-标准层/A30-标准库/BZ170-客户端热升级标准/BZ170-客户端热升级标准-升级处置预案能力/升级处置预案.json'
+    $policyPath = Join-Path $rootFull 'A-标准层\A30-标准库\BZ170-客户端热升级标准\BZ170-客户端热升级标准-升级处置预案能力\升级处置预案.json'
     if (Test-Path -LiteralPath $policyPath -PathType Leaf) {
         try { $script:PolicySetVersion = [string](([IO.File]::ReadAllText($policyPath, [Text.Encoding]::UTF8) | ConvertFrom-Json).policy_set_version) } catch { }
     }
     if (-not $LedgerPath) {
-        if ($runtimeRoot) { $LedgerPath = Join-Path $runtimeRoot 'active/记录/同步账本-Sync-Ledger.json' }
+        if ($runtimeRoot) { $LedgerPath = Join-Path $runtimeRoot 'active\记录\同步账本-Sync-Ledger.json' }
     }
 
     if ($Action -eq 'verify') {
@@ -565,7 +530,7 @@ try {
         }
         if (-not $runtimeRoot -and -not $SnapshotPath) { throw '无法解析 runtime_management；apply 需要可写运行时根或 -SnapshotPath' }
         $transaction = 'upgrade-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8)
-        $snapshot = if ($SnapshotPath) { [IO.Path]::GetFullPath($SnapshotPath) } else { Join-Path $runtimeRoot ('active/记录/升级快照/' + $transaction) }
+        $snapshot = if ($SnapshotPath) { [IO.Path]::GetFullPath($SnapshotPath) } else { Join-Path $runtimeRoot ('active\记录\升级快照\' + $transaction) }
         if (Test-Path -LiteralPath $snapshot) { throw "快照目录已存在: $snapshot" }
         [IO.Directory]::CreateDirectory((Get-ExtendedPath $snapshot)) | Out-Null
         Copy-DirectoryTree -Source (Join-Path $rootFull 'A-标准层') -Destination (Join-Path $snapshot 'A-标准层')
@@ -599,13 +564,13 @@ try {
         try {
             foreach ($safeAction in $plan.safe_actions) {
                 $rel = [string]$safeAction.path
-                $targetFile = Join-Path $targetA ($rel -replace '\\','/')
-                $localFile = Join-Path $rootFull ('A-标准层/' + ($rel -replace '\\','/'))
+                $targetFile = Join-Path $targetA ($rel -replace '/','\')
+                $localFile = Join-Path $rootFull ('A-标准层\' + ($rel -replace '/','\'))
                 if ($safeAction.action -eq 'copy-target-to-local') {
                     Copy-FileAtomic -Source $targetFile -Destination $localFile
                 } elseif ($safeAction.action -eq 'archive-and-remove') {
                     $archiveRel = 'A98-回收站/上游移除-' + ($plan.target_tag -replace '[^A-Za-z0-9._-]','_') + '/' + $rel
-                    $archiveFull = Join-Path $rootFull ('A-标准层/' + ($archiveRel -replace '\\','/'))
+                    $archiveFull = Join-Path $rootFull ('A-标准层\' + ($archiveRel -replace '/','\'))
                     Copy-FileAtomic -Source $localFile -Destination $archiveFull
                     Remove-FileRobust -Path $localFile
                 }

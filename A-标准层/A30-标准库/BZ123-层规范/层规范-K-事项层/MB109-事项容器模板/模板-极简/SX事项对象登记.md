@@ -4,7 +4,7 @@ kind: "registry"
 profile: "logan/registry@1.0.0"
 id: "SX{n}-objects"
 title: "SX{n}-对象登记"
-status: "active"
+status: "retired"
 version: "0.2.0"
 created: "{YYYY-MM-DDTHH:mm:ss}"
 updated: "{YYYY-MM-DDTHH:mm:ss}"
@@ -16,6 +16,8 @@ registry_scope: "SX{n} 单元、会话来源与关系视图"
 ---
 
 # SX{n}-对象登记
+
+> **已退役（2026-11-24）**：本模板不再用于新事项。请使用 BZ229 的 `10-主文档`、`30-待办任务`、`50-文件库注册表` 和 `60-文件库导航表`模板。
 
 ## 单元
 

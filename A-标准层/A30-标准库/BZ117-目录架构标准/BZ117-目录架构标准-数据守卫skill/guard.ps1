@@ -1,6 +1,8 @@
 ﻿# SK110-数据守卫 — guard.ps1
 # Logan 文件系统操作守卫核心脚本
-# 版本: 2.0 | 创建: 2026-07-08 | creator: logan-codex | commander: logan-nh
+# 版本: 2.2 | 创建: 2026-07-08 | creator: logan-codex | commander: logan-nh
+# v2.2 (2026-11-24): 增加 python3 探测，支持 macOS 执行 BZ223 校验。
+# v2.1 (2026-11-24): BZ223 校验器路径迁入命名能力资产包。
 # v2.0 (2026-11-22): K30 取消事项区，重复编号扫描恢复直接事项清单。
 # v1.8 (2026-11-19): Z 顶层退役；历史检索仅跳过 A98/K98/历史版本，不再识别 Z 路径。
 # v1.7 (2026-11-18): Y 顶层退役；YJ 扫描路径改由 K20 mail_management.content_root 解析。
@@ -76,6 +78,7 @@ $LOG_DIR = Join-Path $RUNTIME_ROOT 'active/记录/操作日志'
 $PY_CMD = $null
 $PY_HEAD = @()
 if (Get-Command py -ErrorAction SilentlyContinue) { $PY_CMD = "py"; $PY_HEAD = @("-3") }
+elseif (Get-Command python3 -ErrorAction SilentlyContinue) { $PY_CMD = "python3"; $PY_HEAD = @() }
 elseif (Get-Command python -ErrorAction SilentlyContinue) { $PY_CMD = "python"; $PY_HEAD = @() }
 
 # 确保日志目录存在
@@ -230,7 +233,7 @@ switch ($Action) {
     # ---- frontmatter 合规（BZ223）----
     "check-frontmatter" {
         if (-not $TargetPath) { Write-Host "SK110: 缺少TargetPath"; exit 1 }
-        $fmValidator = Join-Path $LOGAN_ROOT 'A-标准层/A30-标准库/BZ223-YAML元数据标准/scripts/validate-frontmatter.py'
+        $fmValidator = Join-Path $LOGAN_ROOT 'A-标准层/A30-标准库/BZ223-YAML元数据标准/BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/scripts/validate-frontmatter.py'
         if (-not (Test-Path -LiteralPath $fmValidator)) {
             Write-Host "❌ 未找到 BZ223 校验器: $fmValidator" -ForegroundColor Red
             Write-GuardLog -Level "BLOCKED" -Message "frontmatter校验器缺失" -Details $fmValidator
@@ -342,7 +345,7 @@ Agent: $AgentName
         
         # 检查 frontmatter 合规（BZ223 旁路模式：只告警，不阻塞）
         if ($TargetPath -match '\.md$') {
-            $fmValidator = Join-Path $LOGAN_ROOT 'A-标准层/A30-标准库/BZ223-YAML元数据标准/scripts/validate-frontmatter.py'
+            $fmValidator = Join-Path $LOGAN_ROOT 'A-标准层/A30-标准库/BZ223-YAML元数据标准/BZ223-YAML元数据标准-YAML元数据治理能力/资产包-YAML元数据/scripts/validate-frontmatter.py'
             if ((Test-Path -LiteralPath $fmValidator) -and $PY_CMD) {
                 $fmOut = & $PY_CMD @PY_HEAD $fmValidator --path $TargetPath --quiet 2>&1 | Out-String
                 if ($LASTEXITCODE -ne 0) {

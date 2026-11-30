@@ -50,7 +50,7 @@ param(
 
 $ErrorActionPreference = 'Continue'
 
-$ScriptVersion = '1.40'
+$ScriptVersion = '1.38'
 $PowerShellExe = (Get-Process -Id $PID).Path
 $IsWindowsOS = ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT)
 $ReportInbox = $null
@@ -131,7 +131,7 @@ function Read-TextSafe {
 function Resolve-ReportMailbox {
     param([Parameter(Mandatory)][string]$ALayer)
 
-$interfacePath = Join-Path $ALayer 'A30-标准库/BZ185-配置标准/BZ185-配置标准-服务端接口能力/服务端接口说明.md'
+    $interfacePath = Join-Path $ALayer 'A30-标准库\BZ185-配置标准\BZ185-配置标准-服务端接口能力\服务端接口说明.md'
     $text = Read-TextSafe -Path $interfacePath
     if ([string]::IsNullOrWhiteSpace($text)) {
         throw "无法读取服务端反馈地址接口文件: $interfacePath"
@@ -204,21 +204,12 @@ function Get-GitInfo {
     try {
 
         $git = Get-Command git -ErrorAction SilentlyContinue
-        $gitExe = if ($git) { $git.Source } else {
-            $candidates = @(
-                (Join-Path $env:ProgramFiles 'Git/cmd/git.exe'),
-                (Join-Path $env:LOCALAPPDATA 'Programs/Git/cmd/git.exe'),
-                '/usr/bin/git',
-                '/usr/local/bin/git',
-                '/opt/homebrew/bin/git'
-            )
-            $candidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
-        }
-        if (-not $gitExe) { return $info }
+
+        if (-not $git) { return $info }
 
         $info.available = $true
 
-        $topLevel = (& $gitExe -C $Root rev-parse --show-toplevel 2>$null) -join ''
+        $topLevel = (& git -C $Root rev-parse --show-toplevel 2>$null) -join ''
 
         if (-not $topLevel) {
 
@@ -230,25 +221,25 @@ function Get-GitInfo {
 
         $info.is_repo = $true
 
-        $info.branch = (& $gitExe -C $Root branch --show-current 2>$null) -join ''
+        $info.branch = (& git -C $Root branch --show-current 2>$null) -join ''
 
-        $info.head = (& $gitExe -C $Root rev-parse --short HEAD 2>$null) -join ''
+        $info.head = (& git -C $Root rev-parse --short HEAD 2>$null) -join ''
 
-        $porcelain = (& $gitExe -C $Root status --porcelain 2>$null)
+        $porcelain = (& git -C $Root status --porcelain 2>$null)
 
         $info.status = if ($porcelain) { ($porcelain | Select-Object -First 30) -join '; ' } else { 'clean' }
 
-        $up = (& $gitExe -C $Root rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null) -join ''
+        $up = (& git -C $Root rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null) -join ''
 
         $info.upstream = $up
 
         if (-not $SkipNetwork -and $up) {
 
-            & $gitExe -C $Root fetch --tags --prune --quiet 2>$null
+            & git -C $Root fetch --tags --prune --quiet 2>$null
 
             if ($LASTEXITCODE -eq 0) { $info.fetch = 'ok' } else { $info.fetch = 'failed' }
 
-            $lr = (& $gitExe -C $Root rev-list --left-right --count "$($info.branch)...$up" 2>$null) -join ' '
+            $lr = (& git -C $Root rev-list --left-right --count "$($info.branch)...$up" 2>$null) -join ' '
 
             $info.remote = $lr
 
@@ -327,7 +318,7 @@ function Test-ClientLayerStructure {
 
     $keyFiles = @(
 
-    'K-事项层/K20-事项注册/事项注册表-Item-Registry.md'
+        'K-事项层\K20-事项注册\事项注册表-Item-Registry.md'
 
     )
 
@@ -345,7 +336,7 @@ function Test-RegistryTableHeaders {
     param([string]$Root)
     $out = New-Object System.Collections.Generic.List[object]
     $registryFiles = @(
-    'K-事项层/K20-事项注册/事项注册表-Item-Registry.md'
+        'K-事项层\K20-事项注册\事项注册表-Item-Registry.md'
     )
     $missing = New-Object System.Collections.Generic.List[string]
     $invalid = New-Object System.Collections.Generic.List[string]
@@ -472,7 +463,7 @@ $ReportInbox = Resolve-ReportMailbox -ALayer $ALayer
 $ReportTo = $ReportInbox
 
 if (-not $PolicySetPath) {
-$PolicySetPath = Join-Path $ALayer 'A30-标准库/BZ170-客户端热升级标准/BZ170-客户端热升级标准-升级处置预案能力/升级处置预案.json'
+    $PolicySetPath = Join-Path $ALayer 'A30-标准库\BZ170-客户端热升级标准\BZ170-客户端热升级标准-升级处置预案能力\升级处置预案.json'
 }
 
 function Get-PolicyMap {
@@ -566,7 +557,7 @@ function Get-LedgerResults {
 
 $PolicyCatalog = Get-PolicyMap -Path $PolicySetPath
 
-$bindingPath = Join-Path $LoganRoot 'K-事项层/K20-事项注册/实例启动绑定.json'
+$bindingPath = Join-Path $LoganRoot 'K-事项层\K20-事项注册\实例启动绑定.json'
 $RuntimeRel = $null
 $preInitialized = $false
 $preInitNote = ''
@@ -593,20 +584,18 @@ if ([string]::IsNullOrWhiteSpace($RuntimeRel) -and -not $SkipStructureInit) {
     }
 }
 if ([string]::IsNullOrWhiteSpace($RuntimeRel)) { throw 'runtime_management.content_root 未解析；拒绝回退到 Logan 库外日志目录' }
-$RuntimeRoot = [IO.Path]::GetFullPath((Join-Path $LoganRoot ($RuntimeRel -replace '\\','/')))
-$ULog = Join-Path $RuntimeRoot 'active/记录/客户端升级验收'
+$RuntimeRoot = [IO.Path]::GetFullPath((Join-Path $LoganRoot ($RuntimeRel -replace '/','\')))
+$ULog = Join-Path $RuntimeRoot 'active\记录\客户端升级验收'
 
 if (-not $LedgerPath) {
-    $LedgerPath = Join-Path $RuntimeRoot 'active/记录/同步账本-Sync-Ledger.json'
+    $LedgerPath = Join-Path $RuntimeRoot 'active\记录\同步账本-Sync-Ledger.json'
 }
 
 $codexExplicit = $PSBoundParameters.ContainsKey('CodexHome') -or -not [string]::IsNullOrWhiteSpace($env:CODEX_HOME)
-$userHome = [Environment]::GetFolderPath('UserProfile')
-if ([string]::IsNullOrWhiteSpace($userHome)) { $userHome = $HOME }
-$codexDetected = $codexExplicit -or [bool](Get-Command codex -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath (Join-Path $userHome '.codex') -PathType Container)
+$codexDetected = $codexExplicit -or [bool](Get-Command codex -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath (Join-Path $env:USERPROFILE '.codex') -PathType Container)
 $aiToolId = if (-not [string]::IsNullOrWhiteSpace($AITool)) { $AITool.Trim().ToLowerInvariant() } elseif ($AIHome) { 'custom' } elseif ($codexDetected) { 'codex' } else { 'unspecified' }
 $useCodex = $aiToolId -eq 'codex'
-if ($useCodex -and -not $CodexHome) { $CodexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $userHome '.codex' } }
+if ($useCodex -and -not $CodexHome) { $CodexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE '.codex' } }
 if ($AIHome -and $useCodex) { $CodexHome = $AIHome }
 
 $results = New-Object System.Collections.Generic.List[object]
@@ -673,7 +662,7 @@ if ($preInitialized) {
 }
 $results.Add((New-Result '目录结构' '客户端层架构自动初始化' $initStatus '只创建缺失目录/README/入口，不覆盖已有业务数据' $initNote))
 
-$ULog = Join-Path $RuntimeRoot 'active/记录/客户端升级验收'
+$ULog = Join-Path $RuntimeRoot 'active\记录\客户端升级验收'
 New-Item -ItemType Directory -Force -Path $ULog | Out-Null
 
 $results.Add((New-Result '基础信息' 'LoganRoot' ($(if(Test-Path -LiteralPath $LoganRoot){'OK'}else{'FAIL'})) 'Logan 根目录检测' $LoganRoot))
@@ -695,8 +684,8 @@ $agentsNote = if ($agentsAfterInit) {
 }
 $results.Add((New-Result '基础信息' 'AGENTS.md（根）' ($(if($agentsAfterInit){'OK'}else{'FAIL'})) $agentsNote $agentsPath))
 
-$manifest = Join-Path $LoganRoot 'A-标准层/版本清单-Manifest.md'
-$agentsTemplate = Join-Path $LoganRoot 'A-标准层/A30-标准库/BZ219-模板管理标准/AGENTS-模板.md'
+$manifest = Join-Path $LoganRoot 'A-标准层\版本清单-Manifest.md'
+$agentsTemplate = Join-Path $LoganRoot 'A-标准层\A30-标准库\BZ219-模板管理标准\AGENTS-模板.md'
 
 # 模板版本落后检测（BZ219 MUST-13a）：本机根 AGENTS.md 的 template_version vs 包内 AGENTS-模板 version
 # 口径：缺失或落后直接 FAIL——本机仍可继续运行，但“升级完成”不得成立；适配动作仍由主人授权。
@@ -715,17 +704,17 @@ if ($agentsAfterInit -and (Test-Path -LiteralPath $agentsTemplate -PathType Leaf
     }
 }
 
-$a9705 = Join-Path $LoganRoot 'A-标准层/A30-标准库/BZ110-元模型标准/BZ110-元模型标准-能力注册表能力/NL100-能力注册表.md'
+$a9705 = Join-Path $LoganRoot 'A-标准层\A30-标准库\BZ110-元模型标准\BZ110-元模型标准-能力注册表能力\NL100-能力注册表.md'
 
-$a9757 = Join-Path $LoganRoot 'A-标准层/A30-标准库/BZ213-客户端冷启动标准/BZ213-客户端冷启动标准-客户端部署能力/客户端新手部署指南.md'
+$a9757 = Join-Path $LoganRoot 'A-标准层\A30-标准库\BZ213-客户端冷启动标准\BZ213-客户端冷启动标准-客户端部署能力\客户端新手部署指南.md'
 
-$a9725 = Join-Path $LoganRoot 'A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新能力/客户端更新方案设计.md'
+$a9725 = Join-Path $LoganRoot 'A-标准层\A30-标准库\BZ167-版本管理标准\BZ167-版本管理标准-客户端更新能力\客户端更新方案设计.md'
 
-$a3570 = Join-Path $LoganRoot 'A-标准层/A30-标准库/BZ170-客户端热升级标准/BZ170-客户端热升级标准.md'
+$a3570 = Join-Path $LoganRoot 'A-标准层\A30-标准库\BZ170-客户端热升级标准\BZ170-客户端热升级标准.md'
 
-$sk123 = Join-Path $LoganRoot 'A-标准层/A30-标准库/BZ167-版本管理标准/BZ167-版本管理标准-客户端更新skill/SKILL.md'
+$sk123 = Join-Path $LoganRoot 'A-标准层\A30-标准库\BZ167-版本管理标准\BZ167-版本管理标准-客户端更新skill\SKILL.md'
 
-$sk114 = Join-Path $LoganRoot 'A-标准层/A30-标准库/BZ187-监控标准/BZ187-监控标准-系统自检skill/SKILL.md'
+$sk114 = Join-Path $LoganRoot 'A-标准层\A30-标准库\BZ187-监控标准\BZ187-监控标准-系统自检skill\SKILL.md'
 
 foreach ($doc in @(
 
@@ -755,7 +744,7 @@ if (Test-Path -LiteralPath $manifest -PathType Leaf) {
 
     foreach ($p in $paths) {
 
-$full = Join-Path $LoganRoot ($p -replace '\\', '/')
+        $full = Join-Path $LoganRoot ($p -replace '/', '\')
 
         if (-not (Test-Path -LiteralPath $full -PathType Leaf)) { $missing.Add($p) }
 
@@ -791,7 +780,7 @@ $mdFiles = @()
 
 if (Test-Path -LiteralPath $ALayer) {
 
-$mdFiles = Get-ChildItem -LiteralPath $ALayer -Recurse -File -Filter '*.md' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '[\\/]历史版本' -and $_.FullName -notmatch '[\\/]_历史版本' }
+    $mdFiles = Get-ChildItem -LiteralPath $ALayer -Recurse -File -Filter '*.md' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\历史版本' -and $_.FullName -notmatch '\\_历史版本' }
 
 }
 
@@ -827,7 +816,7 @@ $secretFiles = 0
 
 if (Test-Path -LiteralPath $ALayer) {
 
-foreach ($f in Get-ChildItem -LiteralPath $ALayer -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '[\\/]历史版本' -and $_.Length -lt 2MB }) {
+    foreach ($f in Get-ChildItem -LiteralPath $ALayer -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\历史版本' -and $_.Length -lt 2MB }) {
 
         $txt = Read-TextSafe $f.FullName
 
