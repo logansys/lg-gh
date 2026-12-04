@@ -2,13 +2,13 @@
 title: "BZ179-Git标准-代码托管协作-Skill"
 skill_id: "BZ179-Git标准-代码托管协作skill"
 name: code-hosting-workflow
-version: "1.05"
+version: "1.06"
 level: "L2"
 lifecycle_stage: "operation"
 status: "active"
-description: "Guide GitHub/Gitee repository workflows for Logan clients and maintainers, including safe clone/sync, branch/PR preparation, Release download with checksum verification, and structured bug or feature feedback drafts."
-use_when: "需要处理 GitHub/Gitee 仓库、分支、PR、Release 下载，或生成 Logan 异常/需求反馈草稿时"
-not_when: "仅发送邮件、只读取本地文件、正式发布决策、无授权的外部写入时"
+description: "Guide GitHub/Gitee repository workflows for Logan clients and maintainers, including safe clone/sync, branch/PR preparation, Release publish/download with compact verification, and structured bug or feature feedback drafts."
+use_when: "需要处理 GitHub/Gitee 仓库、分支、PR、Release 发布或下载，或生成 Logan 异常/需求反馈草稿时"
+not_when: "仅发送邮件、只读取本地文件、未获得当前回合授权的正式发布、无授权的外部写入时"
 owner: "主人"
 updated: "2026-11-22 23:30"
 depends_on: ["BZ179-Git标准", "BZ185-配置标准", "BZ190-邮件集成标准"]
@@ -29,6 +29,7 @@ tags: [github, gitee, git, release, feedback, client]
 - 需要克隆、同步、检查 GitHub/Gitee 仓库；
 - 需要创建变更分支、准备 PR 或说明 fork/PR 流程；
 - 需要从 Release 下载 Logan 或项目资产并校验哈希；
+- 需要在已授权、已准备 tag 和资产后，一次完成 GitHub Release 创建、资产上传和回读；
 - 客户端需要反馈 Logan 异常、需求、标准冲突或 Skill 运行问题；
 - 服务端需要检查双平台发布面、标签、提交或下载资产。
 
@@ -36,7 +37,7 @@ tags: [github, gitee, git, release, feedback, client]
 
 - 只需阅读已下载的本地文件；
 - 纯邮件发送，应路由到邮件 Skill；
-- 正式发布和回滚，应同时遵循 BZ167/BZ178 与发布事项；
+- Release 创建必须同时遵循 BZ167/BZ178 与发布事项；本 Skill 只执行明确的发布动作；
 - 需要自动合并、强制推送或修改生产仓库但没有主人明确授权。
 
 ## 前置读取
@@ -112,7 +113,33 @@ pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action download-re
 
 脚本选择唯一资产、下载同名 `.sha256` 并核对哈希。资产不唯一、哈希缺失或校验失败时停止。不要自动执行下载的脚本。
 
-### 6. 交给 Logan 客户端升级事务
+### 6. Release 发布
+
+正式发布必须先由主人明确授权，并完成 tag、发布说明和待上传资产准备。优先用单次调用完成创建、上传和回读：
+
+```powershell
+pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 `
+  -Action publish-release `
+  -Provider github `
+  -Repository logansys/lg-gh `
+  -Tag vX.Y.Z `
+  -ReleaseTitle "Logan vX.Y.Z" `
+  -ReleaseNotesFile <发布说明.md> `
+  -AssetPath <资产1>,<资产2>,<资产2.sha256> `
+  -Prerelease
+```
+
+行为约束：
+
+- tag MUST 已存在；脚本使用 `--verify-tag`，不会自动创建 tag；
+- `-Draft` 与 `-Prerelease` 互斥；
+- 默认拒绝已有 Release；`-AllowExistingRelease` 只允许状态一致且同名资产大小一致时的幂等检查，或上传缺失资产，不覆盖已有资产；
+- `-DryRun` 只验证参数、tag 和冲突，不产生远端写入；
+- Release 资产文件名 MUST 使用 ASCII 字母、数字、点、下划线或短横线；`gh` 会改写中文等文件名，脚本在发布前硬拒绝；
+- 完整 `gh` 输出不得进入模型上下文；脚本只返回紧凑 JSON，资产数组最多展示 20 项；
+- 发布后 MUST 回读 Release 状态、资产名称、大小和平台 digest，核验失败即 `failed`。
+
+### 7. 交给 Logan 客户端升级事务
 
 当用户口令是“升级 Logan”而不是单纯“下载”时：
 
@@ -121,7 +148,7 @@ pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action download-re
 3. 交给 [[BZ167-版本管理标准-客户端更新skill|客户端更新 Skill]] 的 `Invoke-LoganClientUpgrade.ps1` 执行 `plan → apply → verify`；
 4. 不得把下载完成或解压完成等同于 Logan 升级完成。
 
-### 7. 反馈草稿
+### 8. 反馈草稿
 
 ```powershell
 pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action feedback-draft -ReportType bug -Title "<标题>" -Expected "<预期>" -Actual "<实际>" -Steps "<复现步骤>" -Evidence "<最小证据>" -OutputDirectory <目录>
@@ -163,8 +190,17 @@ pwsh -NoProfile -File scripts/Invoke-CodeHostingWorkflow.ps1 -Action feedback-dr
 - 外部副作用是否执行；
 - 失败原因和安全的下一步。
 
+`publish-release` 最小返回：
+
+- provider、repository、tag、release_id、release_url；
+- draft、prerelease、release_existed；
+- external_action、asset_count、assets_verified；
+- 每个资产的 name、bytes、sha256、remote_digest；
+- dry_run 时的 planned_action 与计划资产摘要。
+
 ## 变更记录
 
+- v1.06 (2026-12-04): 新增受控 `publish-release` 动作——单次完成 GitHub Release 创建、资产上传、发布后回读和紧凑 JSON 输出；要求已有 tag、默认拒绝已有 Release、支持 `DryRun` 和幂等缺失资产补齐。
 - v1.05 (2026-11-30): Mike 外部贡献入口改为 `loganhk/lg-gh-hk`，强制按固定 SHA 审核；通过后由 `logansys` 整合并发布到 `logansys/lg-gh`，输出补充来源仓库、提交和 tree。
 - v1.04 (2026-11-30): 示例区分私有协作仓与公开发布仓。
 - v1.03（2026-11-30 10:30:10 +0800）：新增远端解析门禁与 `resolve-remote` 调用。禁止假设 `origin`/`github`，多远端或 URL 不匹配时硬失败。
