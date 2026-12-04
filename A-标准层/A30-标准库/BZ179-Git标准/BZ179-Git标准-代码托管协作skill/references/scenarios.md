@@ -3,7 +3,7 @@ title: "GitHub/Gitee 场景参考"
 id: "bz179-code-hosting-scenarios"
 type: "能力参考"
 status: "current"
-version: "1.03"
+version: "1.04"
 created: "2026-11-22 23:11"
 owner: "主人"
 layer: "A"
@@ -22,7 +22,8 @@ tags: ["GitHub", "Gitee", "场景", "参考"]
 | fork | `gh repo fork` 或网页 | 网页 fork |
 | PR | `gh pr create` 或网页/API | 网页/API |
 | Issue | `gh issue create` 或网页/API | 网页/API |
-| Release | `gh release` 或 REST | 网页/API |
+| Release 发布 | `publish-release`（内部调用 `gh release create`） | 网页/API 或独立受控脚本 |
+| Release 下载 | `gh release view/download` 或 REST | 网页/API |
 
 不要依赖不存在的统一 CLI。Git 是共同底层，平台 API 只用于 Release 查询和特定自动化。
 
@@ -60,6 +61,16 @@ tags: ["GitHub", "Gitee", "场景", "参考"]
 - 只在哈希通过后交给安装/解压流程；
 - 记录最终 URL、字节数和哈希。
 
+## Release 发布
+
+- 只对已存在 tag 发布；使用 `--verify-tag`，不自动创建 tag；
+- 使用单动作 `publish-release` 一次完成创建、资产上传和回读；
+- 资产文件名使用 ASCII 安全字符；避免 `gh` 自动改写中文或特殊字符；
+- 默认拒绝已有 Release；幂等模式不覆盖同名资产，只允许核验或补齐缺失资产；
+- 执行前先用 `-DryRun` 验证仓库、tag、资产和冲突；
+- 模型只接收紧凑 JSON；完整命令输出留在进程内，不写入上下文；
+- 发布后必须回读 release URL、draft/prerelease 状态、资产数量和资产大小。
+
 ## 网络故障
 
 - 先区分认证失败、限频、403、DNS/TLS 和超时；
@@ -69,6 +80,7 @@ tags: ["GitHub", "Gitee", "场景", "参考"]
 
 ## 变更记录
 
+- v1.04 (2026-12-04): 增加单动作 Release 发布约束和回读要求。
 - v1.03 (2026-11-30): 平台参考改为 Mike 自有贡献仓、`logansys` 审核和官方公开仓发布链路。
 - v1.02 (2026-11-30): 平台参考更新为候选与发布仓库分离模型。
 - v1.01 (2026-11-24): 明确 GitHub 官方来源与 Gitee 一致性镜像，不再将双平台表述为无主次的互备。

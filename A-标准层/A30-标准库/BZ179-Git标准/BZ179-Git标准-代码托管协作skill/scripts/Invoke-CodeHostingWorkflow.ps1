@@ -1,8 +1,8 @@
 ﻿<#
 Invoke-CodeHostingWorkflow.ps1
 
-统一处理 GitHub/Gitee 的只读诊断、clone、sync、branch、Release 下载和反馈草稿。
-不自动发送邮件，不自动 push/PR/Issue/Release。
+统一处理 GitHub/Gitee 的诊断、clone、sync、branch、Release 下载、受控发布和反馈草稿。
+不自动发送邮件，不自动 push/PR/Issue；Release 发布必须显式调用 publish-release。
 
 示例：
   .\Invoke-CodeHostingWorkflow.ps1 -Action doctor -Repository loganhk/lg-gh-hk -Provider github
@@ -11,12 +11,13 @@ Invoke-CodeHostingWorkflow.ps1
   .\Invoke-CodeHostingWorkflow.ps1 -Action sync -RepositoryPath D:\work\logan
   .\Invoke-CodeHostingWorkflow.ps1 -Action prepare-branch -RepositoryPath D:\work\logan -Branch fix/example -BaseBranch publish/a-layer
   .\Invoke-CodeHostingWorkflow.ps1 -Action download-release -Repository logansys/lg-gh -Provider github -AssetPattern 'Logan-*.zip' -OutputDirectory C:\downloads
+  .\Invoke-CodeHostingWorkflow.ps1 -Action publish-release -Repository logansys/lg-gh -Provider github -Tag v1.2.3 -ReleaseTitle 'Logan v1.2.3' -ReleaseNotesFile .\release-notes.md -AssetPath .\Logan.zip,.\Logan.zip.sha256 -Prerelease
   .\Invoke-CodeHostingWorkflow.ps1 -Action feedback-draft -ReportType bug -Title 'Example' -Expected 'A' -Actual 'B' -OutputDirectory .\feedback
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('doctor','clone','resolve-remote','sync','prepare-branch','download-release','feedback-draft')]
+    [ValidateSet('doctor','clone','resolve-remote','sync','prepare-branch','download-release','publish-release','feedback-draft')]
     [string]$Action,
 
     [ValidateSet('auto','github','gitee')]
@@ -31,8 +32,15 @@ param(
     [string]$Tag = 'latest',
     [string]$AssetPattern = '*.zip',
     [string]$OutputDirectory,
+    [string[]]$AssetPath,
+    [string]$ReleaseTitle,
+    [string]$ReleaseNotesFile,
     [int]$Depth = 0,
     [switch]$Update,
+    [switch]$Draft,
+    [switch]$Prerelease,
+    [switch]$DryRun,
+    [switch]$AllowExistingRelease,
 
     [ValidateSet('bug','feature','skill-feedback','upgrade')]
     [string]$ReportType = 'bug',
@@ -50,7 +58,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$ScriptVersion = '1.04'
+$ScriptVersion = '1.05'
 $Utf8Bom = New-Object System.Text.UTF8Encoding($true)
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $env:GIT_TERMINAL_PROMPT = '0'
@@ -73,6 +81,19 @@ function Protect-FeedbackText {
     $value = [regex]::Replace($value, '(?i)(authorization\s*:\s*(?:bearer|token)\s+)\S+', '$1***MASKED***')
     $value = [regex]::Replace($value, '(?i)((?:token|password|secret|api[_-]?key)\s*[:=]\s*)\S+', '$1***MASKED***')
     return $value
+}
+
+function Get-ConciseCommandError {
+    param(
+        [object]$Value,
+        [int]$MaxLength = 800
+    )
+    $text = (($Value | ForEach-Object { $_.ToString() }) -join "`n").Trim()
+    $text = Protect-FeedbackText $text
+    if ($text.Length -gt $MaxLength) {
+        return $text.Substring(0, $MaxLength) + '...'
+    }
+    return $text
 }
 
 function Resolve-HostingInfo {
@@ -485,7 +506,9 @@ try {
             $targetFile = Join-Path $outputFull $asset.name
             if ((Test-Path -LiteralPath $targetFile) -and -not $Force) { throw "目标文件已存在，使用 -Force 覆盖: $targetFile" }
             $headers = Get-ApiHeaders $hosting.provider
-            Invoke-Download -Uri $asset.browser_download_url -Path $targetFile -Headers $headers
+            $assetUri = if ($hosting.provider -eq 'github' -and $asset.url) { [string]$asset.url } else { [string]$asset.browser_download_url }
+            if ($hosting.provider -eq 'github') { $headers['Accept'] = 'application/octet-stream' }
+            Invoke-Download -Uri $assetUri -Path $targetFile -Headers $headers
 
             $checksumAsset = @($assets | Where-Object { $_.name -eq ($asset.name + '.sha256') } | Select-Object -First 1)
             if ($checksumAsset.Count -eq 0) {
@@ -497,7 +520,8 @@ try {
             $actualHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $targetFile).Hash.ToLowerInvariant()
             if ($checksumAsset.Count -gt 0) {
                 $checksumPath = Join-Path $outputFull $checksumAsset[0].name
-                Invoke-Download -Uri $checksumAsset[0].browser_download_url -Path $checksumPath -Headers $headers
+                $checksumUri = if ($hosting.provider -eq 'github' -and $checksumAsset[0].url) { [string]$checksumAsset[0].url } else { [string]$checksumAsset[0].browser_download_url }
+                Invoke-Download -Uri $checksumUri -Path $checksumPath -Headers $headers
                 $checksumText = [IO.File]::ReadAllText($checksumPath, [Text.Encoding]::UTF8)
                 $expectedMatch = [regex]::Match($checksumText, '(?i)\b[0-9a-f]{64}\b')
                 if (-not $expectedMatch.Success) { throw "SHA-256 文件无法解析: $checksumPath" }
@@ -514,6 +538,186 @@ try {
             $result['bytes'] = (Get-Item -LiteralPath $targetFile).Length
             $result['sha256'] = $actualHash
             $result['checksum_verified'] = $checksumVerified
+        }
+
+        'publish-release' {
+            if (-not $Repository) { throw 'publish-release 需要 -Repository' }
+            if (-not $Tag -or $Tag -eq 'latest') { throw 'publish-release 需要明确 -Tag，不能使用 latest' }
+            if (-not $AssetPath -or @($AssetPath).Count -eq 0) { throw 'publish-release 需要至少一个 -AssetPath' }
+            if ($Draft -and $Prerelease) { throw '-Draft 与 -Prerelease 不能同时使用' }
+
+            $hosting = Resolve-HostingInfo -Repo $Repository -RequestedProvider $Provider
+            if ($hosting.provider -ne 'github') { throw 'publish-release 当前只支持 GitHub' }
+
+            $ghCommand = Get-Command gh -ErrorAction SilentlyContinue
+            if (-not $ghCommand) { throw '未安装 GitHub CLI（gh）' }
+            & gh auth status --hostname github.com 2>&1 | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw 'GitHub CLI 未认证，拒绝发布' }
+
+            $notesFull = $null
+            if ($ReleaseNotesFile) {
+                $notesFull = [IO.Path]::GetFullPath($ReleaseNotesFile)
+                if (-not (Test-Path -LiteralPath $notesFull -PathType Leaf)) { throw "发布说明文件不存在: $notesFull" }
+                if ((Get-Item -LiteralPath $notesFull).Length -eq 0) { throw "发布说明文件为空: $notesFull" }
+            }
+
+            $assetRows = @()
+            foreach ($item in @($AssetPath)) {
+                if ([string]::IsNullOrWhiteSpace($item)) { continue }
+                $assetFull = [IO.Path]::GetFullPath($item)
+                if (-not (Test-Path -LiteralPath $assetFull -PathType Leaf)) { throw "资产文件不存在: $assetFull" }
+                $assetInfo = Get-Item -LiteralPath $assetFull
+                if ($assetInfo.Length -le 0) { throw "资产文件为空: $assetFull" }
+                if ($assetInfo.Name -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$') {
+                    throw "Release 资产文件名必须使用 ASCII 字母、数字、点、下划线或短横线，避免 gh 自动改名: $($assetInfo.Name)"
+                }
+                $assetRows += [pscustomobject]@{
+                    path = $assetFull
+                    name = $assetInfo.Name
+                    bytes = [long]$assetInfo.Length
+                    sha256 = (Get-FileHash -LiteralPath $assetFull -Algorithm SHA256).Hash.ToLowerInvariant()
+                }
+            }
+            if ($assetRows.Count -eq 0) { throw '没有可上传资产' }
+            $duplicateNames = @($assetRows | Group-Object name | Where-Object Count -gt 1)
+            if ($duplicateNames.Count -gt 0) { throw "资产文件名重复: $($duplicateNames.Name -join ', ')" }
+
+            $titleValue = if ($ReleaseTitle) { $ReleaseTitle } else { $Tag }
+            $releaseFields = 'databaseId,tagName,name,url,isDraft,isPrerelease,assets'
+            $existingRaw = & gh release view $Tag --repo $hosting.owner_repo --json $releaseFields 2>&1
+            $existingExit = $LASTEXITCODE
+            $existingText = ($existingRaw | ForEach-Object { $_.ToString() }) -join "`n"
+            $existingRelease = $null
+            if ($existingExit -eq 0) {
+                $existingRelease = $existingText | ConvertFrom-Json
+            } elseif ($existingText -notmatch '(?i)release not found|HTTP 404|not found') {
+                throw ('读取 Release 状态失败: ' + (Get-ConciseCommandError $existingRaw 500))
+            }
+
+            if (-not $existingRelease) {
+                $encodedTag = [uri]::EscapeDataString($Tag)
+                $tagRef = & gh api "repos/$($hosting.owner_repo)/git/ref/tags/$encodedTag" 2>&1
+                if ($LASTEXITCODE -ne 0) {
+                    throw "tag 不存在，拒绝自动创建: $Tag。请先由发布流程创建并推送 tag。"
+                }
+            } else {
+                if (-not $AllowExistingRelease) { throw "Release 已存在: $Tag" }
+                if ([bool]$existingRelease.isDraft -ne [bool]$Draft -or [bool]$existingRelease.isPrerelease -ne [bool]$Prerelease) {
+                    throw '已有 Release 的 draft/prerelease 状态与请求不一致；本动作不修改已有元数据'
+                }
+            }
+
+            $remoteByName = @{}
+            if ($existingRelease) {
+                foreach ($remoteAsset in @($existingRelease.assets)) {
+                    if ($null -ne $remoteAsset) { $remoteByName[[string]$remoteAsset.name] = $remoteAsset }
+                }
+            }
+            $missingAssets = @()
+            foreach ($asset in $assetRows) {
+                $remoteAsset = $remoteByName[$asset.name]
+                if ($null -eq $remoteAsset) {
+                    $missingAssets += $asset
+                    continue
+                }
+                if ([long]$remoteAsset.size -ne [long]$asset.bytes) {
+                    throw "已有资产大小不一致，拒绝覆盖: $($asset.name)（本地 $($asset.bytes)，远端 $($remoteAsset.size)）"
+                }
+            }
+
+            $result['provider'] = $hosting.provider
+            $result['repository'] = $hosting.owner_repo
+            $result['tag'] = $Tag
+            $result['release_title'] = $titleValue
+            $result['draft'] = [bool]$Draft
+            $result['prerelease'] = [bool]$Prerelease
+            $result['dry_run'] = [bool]$DryRun
+            $result['release_existed'] = [bool]$existingRelease
+
+            if ($DryRun) {
+                $result['external_action'] = 'none'
+                $result['planned_assets'] = @($assetRows | Select-Object -First 20 | ForEach-Object {
+                        [ordered]@{ name = $_.name; bytes = $_.bytes; sha256 = $_.sha256 }
+                    })
+                $result['planned_asset_count'] = $assetRows.Count
+                $result['planned_asset_output_truncated'] = ($assetRows.Count -gt 20)
+                if ($existingRelease) {
+                    $result['planned_action'] = if ($missingAssets.Count -gt 0) { 'upload-missing-assets' } else { 'no-op-existing-release' }
+                } else {
+                    $result['planned_action'] = 'create-release-and-upload-assets'
+                }
+            } else {
+                if ($existingRelease) {
+                    if ($missingAssets.Count -gt 0) {
+                        $uploadArgs = @('release','upload',$Tag) + @($missingAssets.path) + @('--repo',$hosting.owner_repo)
+                        $uploadRaw = & gh @uploadArgs 2>&1
+                        if ($LASTEXITCODE -ne 0) {
+                            throw ('上传缺失资产失败: ' + (Get-ConciseCommandError $uploadRaw))
+                        }
+                        $result['external_action'] = 'uploaded-missing-assets'
+                    } else {
+                        $result['external_action'] = 'none-idempotent'
+                    }
+                } else {
+                    $createArgs = @(
+                        'release','create',$Tag,
+                        '--repo',$hosting.owner_repo,
+                        '--verify-tag',
+                        '--title',$titleValue
+                    )
+                    if ($Draft) { $createArgs += '--draft' }
+                    if ($Prerelease) { $createArgs += '--prerelease' }
+                    if ($notesFull) {
+                        $createArgs += @('--notes-file',$notesFull)
+                    } else {
+                        $createArgs += '--generate-notes'
+                    }
+                    $createArgs += @($assetRows.path)
+                    $createRaw = & gh @createArgs 2>&1
+                    if ($LASTEXITCODE -ne 0) {
+                        throw ('创建 Release 或上传资产失败: ' + (Get-ConciseCommandError $createRaw))
+                    }
+                    $result['external_action'] = 'created-release-and-uploaded-assets'
+                }
+
+                $viewRaw = & gh release view $Tag --repo $hosting.owner_repo --json $releaseFields 2>&1
+                if ($LASTEXITCODE -ne 0) {
+                    throw ('发布后回读失败: ' + (Get-ConciseCommandError $viewRaw))
+                }
+                $releaseView = (($viewRaw | ForEach-Object { $_.ToString() }) -join "`n") | ConvertFrom-Json
+                $verifiedByName = @{}
+                foreach ($remoteAsset in @($releaseView.assets)) {
+                    if ($null -ne $remoteAsset) { $verifiedByName[[string]$remoteAsset.name] = $remoteAsset }
+                }
+                foreach ($asset in $assetRows) {
+                    $remoteAsset = $verifiedByName[$asset.name]
+                    if ($null -eq $remoteAsset) { throw "发布后回读缺少资产: $($asset.name)" }
+                    if ([long]$remoteAsset.size -ne [long]$asset.bytes) {
+                        throw "发布后资产大小不一致: $($asset.name)"
+                    }
+                    if ($remoteAsset.digest) {
+                        $remoteDigest = ([string]$remoteAsset.digest -replace '^sha256:','').ToLowerInvariant()
+                        if ($remoteDigest -ne $asset.sha256) { throw "发布后资产 SHA-256 不一致: $($asset.name)" }
+                    }
+                }
+                if ([bool]$releaseView.isDraft -ne [bool]$Draft) { throw '发布后 draft 状态不一致' }
+                if ([bool]$releaseView.isPrerelease -ne [bool]$Prerelease) { throw '发布后 prerelease 状态不一致' }
+
+                $result['release_id'] = [string]$releaseView.databaseId
+                $result['release_url'] = [string]$releaseView.url
+                $result['assets_verified'] = $true
+                $result['asset_count'] = $assetRows.Count
+                $result['assets'] = @($assetRows | Select-Object -First 20 | ForEach-Object {
+                        $remoteAsset = $verifiedByName[$_.name]
+                        [ordered]@{
+                            name = $_.name
+                            bytes = $_.bytes
+                            sha256 = $_.sha256
+                            remote_digest = if ($remoteAsset.digest) { [string]$remoteAsset.digest } else { $null }
+                        }
+                    })
+                $result['asset_output_truncated'] = ($assetRows.Count -gt 20)
+            }
         }
 
         'feedback-draft' {

@@ -3,8 +3,8 @@ title: "Logan 版本清单"
 id: manifest
 type: 版本清单
 status: current
-version: "8.18"
-logan_version: "L3.66"
+version: "8.19"
+logan_version: "L3.67"
 created: "2026-07-23 18:35"
 creator: "logan-gpt-2607"
 owner: 主人
@@ -30,8 +30,8 @@ lifecycle: 长期有效
 | 客户端安装器模板 | 1.02 | current | 2026-11-30 23:58 | `A-标准层/A30-标准库/BZ213-客户端冷启动标准/BZ213-客户端冷启动标准-客户端部署能力/bootstrap/Install-LoganClient.ps1` |
 | 客户端安装后验收模板 | 1.02 | current | 2026-11-30 23:58 | `A-标准层/A30-标准库/BZ213-客户端冷启动标准/BZ213-客户端冷启动标准-客户端部署能力/bootstrap/Verify-LoganClient.ps1` |
 | GitHub/Gitee代码托管能力说明 | 1.02 | current | 2026-11-30 23:58 | `A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管能力/能力说明.md` |
-| GitHub/Gitee代码托管协作Skill | 1.05 | active | 2026-11-30 23:58 | `A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管协作skill/SKILL.md` |
-| GitHub/Gitee代码托管工作流脚本 | 1.04 | current | 2026-11-30 23:58 | `A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管协作skill/scripts/Invoke-CodeHostingWorkflow.ps1` |
+| GitHub/Gitee代码托管协作Skill | 1.06 | active | 2026-12-04 14:30 | `A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管协作skill/SKILL.md` |
+| GitHub/Gitee代码托管工作流脚本 | 1.05 | current | 2026-12-04 14:30 | `A-标准层/A30-标准库/BZ179-Git标准/BZ179-Git标准-代码托管协作skill/scripts/Invoke-CodeHostingWorkflow.ps1` |
 ## 组件清单
 | 组件 | 版本 | 状态 | 最后更新 | 路径 |
 |------|------|:--:|------|------|
@@ -194,10 +194,11 @@ lifecycle: 长期有效
 | 注册表模板 | 1.05 | current | 2026-11-30 23:58 | A-标准层/A30-标准库/BZ142-索引标准/BZ142-索引标准-注册表模板模板/MB111-注册表模板.md |
 | 通用注册表模板 | 1.01 | current | 2026-08-20 20:36 | A-标准层/A30-标准库/BZ142-索引标准/BZ142-索引标准-注册表模板模板/模板/通用注册表.md |
 | AGENTS-模板 | 3.70 | current | 2026-12-01 00:06 | A-标准层/A30-标准库/BZ219-模板管理标准/AGENTS-模板.md |
-| 版本清单-Manifest | 8.18 | current | 2026-12-01 00:06 | A-标准层/版本清单-Manifest.md |
-| 客户端同步索引 | 1.165 | current | 2026-11-30 10:46:52 +0800 | A-标准层/客户端同步索引.md |
+| 版本清单-Manifest | 8.19 | current | 2026-12-04 14:30 | A-标准层/版本清单-Manifest.md |
+| 客户端同步索引 | 1.166 | current | 2026-12-04 14:30:00 +0800 | A-标准层/客户端同步索引.md |
 
 ## 变更记录
+- v8.19 (2026-12-04 14:30): 发布 BZ179 代码托管协作 Skill v1.06 与工作流脚本 v1.05——新增单动作 `publish-release`（创建、上传、回读、幂等补齐、紧凑 JSON）；修复私有 Release 下载需使用 API asset URL 的问题；资产文件名新增 ASCII 预检。真实发布与下载验证已通过。
 - v8.18 (2026-12-01 00:06): 组件版本/最后更新同步（Sync-LoganManifest.ps1 v1.1）——3 行对齐文件实际 version 与 mtime；版本号变更 3 项：AGENTS.md（服务端实例，不发布） 3.63→3.73、AGENTS-模板（A层） 3.69→3.70、AGENTS-模板 3.69→3.70
 - v8.17 (2026-12-01 00:01): 组件版本/最后更新同步（Sync-LoganManifest.ps1 v1.1）——173 行对齐文件实际 version 与 mtime；版本号变更 1 项：AGENTS.md（服务端实例，不发布） 3.72→3.63
 - v8.16 (2026-11-30 23:55): 组件版本/最后更新同步（Sync-LoganManifest.ps1 v1.1）——172 行对齐文件实际 version 与 mtime；版本号变更 19 项：AGENTS-模板（A层） 3.68→3.69、GitHub/Gitee代码托管协作Skill 1.04→1.05、GitHub/Gitee代码托管工作流脚本 1.03→1.04、命名规范 0.12→0.13、目录架构标准 3.40→3.41、标准注册表（统一） 1.32→1.33、会话与事项绑定标准 7.03→7.04、版本管理标准 2.32→2.33、客户端回传标准 0.28→0.29、Release标准 1.12→1.13 等 19 项
