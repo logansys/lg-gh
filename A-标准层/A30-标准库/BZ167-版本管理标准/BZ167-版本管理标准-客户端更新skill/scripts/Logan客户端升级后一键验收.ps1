@@ -50,7 +50,7 @@ param(
 
 $ErrorActionPreference = 'Continue'
 
-$ScriptVersion = '1.38'
+$ScriptVersion = '1.39'
 $PowerShellExe = (Get-Process -Id $PID).Path
 $IsWindowsOS = ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT)
 $ReportInbox = $null
@@ -290,8 +290,6 @@ function Test-ClientLayerStructure {
 
     $missingDirs = New-Object System.Collections.Generic.List[string]
 
-    $missingReadmes = New-Object System.Collections.Generic.List[string]
-
     $specs = Get-RequiredClientStructure
 
     foreach ($layer in $specs.Keys) {
@@ -299,8 +297,6 @@ function Test-ClientLayerStructure {
         $layerPath = Join-Path $Root $layer
 
         if (-not (Test-Path -LiteralPath $layerPath -PathType Container)) { continue }
-
-        if (-not (Test-Path -LiteralPath (Join-Path $layerPath 'README.md') -PathType Leaf)) { $missingReadmes.Add("$layer/README.md") }
 
         foreach ($dir in $specs[$layer]) {
 
@@ -313,8 +309,6 @@ function Test-ClientLayerStructure {
     }
 
     $out.Add((New-Result '目录结构' '层内二级目录' ($(if($missingDirs.Count -eq 0){'OK'}else{'FAIL'})) (($missingDirs | Select-Object -First 20) -join '; ') ([string]$missingDirs.Count)))
-
-    $out.Add((New-Result '目录结构' '层根README' ($(if($missingReadmes.Count -eq 0){'OK'}else{'WARN'})) (($missingReadmes | Select-Object -First 20) -join '; ') ([string]$missingReadmes.Count)))
 
     $keyFiles = @(
 
@@ -361,6 +355,28 @@ function Test-RegistryTableHeaders {
     if ($invalid.Count -gt 0) { $noteParts += ('表头不可解析：' + (($invalid | Select-Object -First 10) -join '; ')) }
     $out.Add((New-Result '目录结构' '注册表表头' $status (($noteParts -join '；')) ([string]($registryFiles.Count - $missing.Count - $invalid.Count) + '/' + [string]$registryFiles.Count)))
     return $out
+}
+
+function Test-ReadmeGovernance {
+    param([string]$Root)
+    $policy = Join-Path $Root 'A-标准层\A30-标准库\BZ232-README治理标准\BZ232-README治理标准-README治理能力\资产包-README治理\scripts\Test-ReadmePolicy.ps1'
+    if (-not (Test-Path -LiteralPath $policy -PathType Leaf)) {
+        return New-Result 'README治理' 'BZ232检查器' 'WARN' '当前包未包含 README 生命周期检查器' $policy
+    }
+    try {
+        $raw = & $PowerShellExe -NoProfile -ExecutionPolicy Bypass -File $policy -Root $Root -ScanCreators -Json -NoExit 2>&1
+        $text = ($raw | ForEach-Object { $_.ToString() }) -join "`n"
+        $result = $text | ConvertFrom-Json
+        if ($result.violation -gt 0 -or $result.creator -gt 0 -or $result.runtime_added -gt 0) {
+            return New-Result 'README治理' 'BZ232生命周期' 'FAIL' "违规=$($result.violation); 创建源=$($result.creator); 运行新增=$($result.runtime_added)" $policy 'README_GOVERNANCE_FAILED'
+        }
+        if ($result.variant -gt 0 -or $result.legacy -gt 0) {
+            return New-Result 'README治理' 'BZ232生命周期' 'WARN' "存量/变体待迁移=$($result.variant + $result.legacy)" $policy
+        }
+        return New-Result 'README治理' 'BZ232生命周期' 'OK' '未发现 README 违规或生产创建源' $policy
+    } catch {
+        return New-Result 'README治理' 'BZ232生命周期' 'WARN' ('检查器执行失败：' + $_.Exception.Message) $policy
+    }
 }
 
 function Send-AgentMailReport {
@@ -660,7 +676,7 @@ if ($preInitialized) {
     $initNote = '初始化脚本缺失'
 
 }
-$results.Add((New-Result '目录结构' '客户端层架构自动初始化' $initStatus '只创建缺失目录/README/入口，不覆盖已有业务数据' $initNote))
+$results.Add((New-Result '目录结构' '客户端层架构自动初始化' $initStatus '只创建缺失目录、导航/注册入口和 BZ229-v2 运行治理工作台，不创建 README，不覆盖已有业务数据' $initNote))
 
 $ULog = Join-Path $RuntimeRoot 'active\记录\客户端升级验收'
 New-Item -ItemType Directory -Force -Path $ULog | Out-Null
@@ -837,6 +853,7 @@ $results.Add((New-Result '安全' 'A层auth.json' ($(if(Test-Path -LiteralPath (
 foreach ($r in (Test-ClientLayerStructure -Root $LoganRoot)) { $results.Add($r) }
 
 foreach ($r in (Test-RegistryTableHeaders -Root $LoganRoot)) { $results.Add($r) }
+$results.Add((Test-ReadmeGovernance -Root $LoganRoot))
 
 
 
@@ -979,7 +996,7 @@ $report = @"
 
 - WARN 数量：$warn
 
-- 自动处理：客户端层架构缺失项自动补齐（含注册表空表表头）；桌面快捷方式创建/更新（短名 GPT/GPT-Key/ds），旧长名与已合并的 dsflash/dspro 自动清理（除非使用 -NoShortcuts）
+- 自动处理：客户端层架构缺失项自动补齐（含注册表空表表头和 BZ229-v2 运行治理事项）；不创建内部 README；桌面快捷方式创建/更新（短名 GPT/GPT-Key/ds），旧长名与已合并的 dsflash/dspro 自动清理（除非使用 -NoShortcuts）
 - C16 已退役：不再检查旧资产包、不物化 Profile/models.json、不调用旧历史投影修复；模型与 Provider 使用当前 AI 工具自身官方配置（Codex 仅为示例）
 
 - 高风险修复：未执行；文档差异、密钥疑似泄露、乱码等仅报告

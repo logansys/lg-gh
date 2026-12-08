@@ -5,7 +5,7 @@ profile: "logan/registry@1.0.0"
 id: "SX{n}-objects"
 title: "SX{n}-对象登记"
 status: "retired"
-version: "0.2.0"
+version: "0.2.1"
 created: "{YYYY-MM-DDTHH:mm:ss}"
 updated: "{YYYY-MM-DDTHH:mm:ss}"
 creator: "{creator}"
@@ -17,7 +17,7 @@ registry_scope: "SX{n} 单元、会话来源与关系视图"
 
 # SX{n}-对象登记
 
-> **已退役（2026-11-24）**：本模板不再用于新事项。请使用 BZ229 的 `10-主文档`、`30-待办任务`、`50-文件库注册表` 和 `60-文件库导航表`模板。
+> **已退役（2026-12-02）**：本模板不再用于新事项。BZ229-v2 新事项请使用“事项工作台 + 根级文件库注册表 + 70 话题文件夹/话题工作台”模板。
 
 ## 单元
 
@@ -38,5 +38,6 @@ registry_scope: "SX{n} 单元、会话来源与关系视图"
 
 ## 变更记录
 
+- v0.2.1（2026-12-02）：标记为历史兼容模板，新事项不再引用。
 - v0.2.0 ({YYYY-MM-DDTHH:mm:ss}): 增加来源会话门禁、稳定身份和路径失效状态。
 - v0.1.0 ({YYYY-MM-DDTHH:mm:ss}): 创建。

@@ -4,7 +4,7 @@ id: layer-spec-a-standard
 type: 层规范
 constraint: 高
 status: current
-version: "2.07"
+version: "2.08"
 created: "2026-08-04 01:35"
 updated: "2026-08-19 22:35"
 creator: logan-codex-260704
@@ -32,7 +32,6 @@ domain: A15-架构标准/层规范
 
 ```text
 A-标准层/
-├── README.md
 ├── A02-草稿箱/
 ├── A10-标准导航/
 ├── A20-标准注册/
@@ -59,7 +58,9 @@ A-标准层/
 
 ## 5. README/文件清单
 
-A 层 README MUST 声明 `data_type: program`（唯一同步对象）与文件清单；每个子层目录 MUST 带 README 说明用途。
+A 层根目录、每个标准包及其内部模块默认 MUST NOT 创建 README。层入口由 A10、对象注册由 A20、标准本身由其同名主文档承担；文件清单写入唯一责任文档，不再复制到 README。
+
+README 仅按 [[BZ232-README治理标准]] 的外部人类入口、外部工具硬性要求或独立交付物例外规则存在。存量 A 层 README 标记为 `legacy-readme`，按引用和内容迁移情况逐步清理。
 
 ## 6. 状态管理
 
@@ -90,6 +91,7 @@ A 层标准统一采用"导航/注册/库/管理区/回收站"五段制闭环（
 通用血缘字段（分期落地）：关联（模板 related_templates / 规范 depends_on+related_refs / 能力 related_refs / Skill 跨引用）、血缘状态与绑定版本（模板及客户端实例化副本）、变更分级与传播、断绑留痕、合规校验——机制先按模板落地（BZ219 模板血缘与传播治理），成熟后扩展到规范/能力/Skill。
 
 ## 变更记录
+- v2.08 (2026-12-03 14:37): A 层切换 README 默认禁止；根目录和标准包不再以 README 承担层说明、文件清单或导航，例外统一服从 BZ232。
 - v2.07 (2026-11-19): 删除旧孵化层停用提示，未发布 Skill 仅保留来源事项到 A 层标准包的单一路径。
 - v2.06 (2026-11-03 21:42): 未发布 Skill 的回退位置由 B 层改为来源 K 事项的 `SX-专属标准/孵化库/`。
 

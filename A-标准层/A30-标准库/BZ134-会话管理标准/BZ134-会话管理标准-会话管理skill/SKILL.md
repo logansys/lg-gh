@@ -2,7 +2,7 @@
 title: "BZ134-会话管理标准-会话管理skill"
 skill_id: BZ134-会话管理标准-会话管理skill-会话管理-Skill
 name: "会话管理-Skill"
-version: "1.49"
+version: "1.50"
 status: active
 level: L2
 lifecycle_stage: operation
@@ -31,7 +31,7 @@ lifecycle: 长期有效
 
 | 机制 | 状态 | 说明 |
 |------|:--:|------|
-| 来源会话登记 | current | K 事项 `SX-注册/对象登记.md` 记录工具、实例、session_id、turn_ids、原生路径和作用域。 |
+| 来源会话登记 | current | 新建事项在事项工作台或话题工作台的“来源会话”表记录工具、实例、session_id、turn_ids、原生路径和作用域；历史事项继续使用原来源登记对象。 |
 | Codex/WorkBuddy 原生读取 | current | 使用 `scripts/Resolve-SessionSource.ps1` 共享只读解析；路径失效时按 session_id 重定位。 |
 | Logan 内会话层 | retired | H 不得重建；历史资产只保存在库外归档。 |
 | 库外历史归档导出 | legacy-only | 只有主人明确要求且显式指定库外归档根时才允许执行。 |
@@ -281,6 +281,7 @@ ead_cursor(session_id)` | Codex 会话 ID | 读取该会话最后成功抽取位
 ---
 
 ## 变更记录
+- v1.50 (2026-12-02): 来源会话登记目标对齐 BZ229-v2，支持事项工作台、话题工作台及历史来源对象；默认存档仍只登记摘要与稳定引用。
 - v1.49 (2026-11-19 00:20): 取消存档后自动触发记忆提炼/T 同步；BZ129 已 deprecated。
 - v1.48 (2026-11-17): U-运行层退役，现行运行证据路径重接到 Logan 外置运行面；历史变更记录不改写。
 - v1.47 (2026-11-17 17:35): H 退出 Logan；转换/归档脚本改为显式库外根并拒绝 H 路径，默认接口只做 K 来源登记。
