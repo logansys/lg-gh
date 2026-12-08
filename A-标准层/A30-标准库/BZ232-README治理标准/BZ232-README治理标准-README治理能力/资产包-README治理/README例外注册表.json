@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "standard": "BZ232-README治理标准",
+  "updated_at": "2026-12-07T17:52:00+08:00",
+  "entries": [
+    {
+      "id": "README-A10-HUMAN-NAV",
+      "path_glob": "A-标准层/A10-标准导航/README.md",
+      "kind": "external-human-deliverable",
+      "owner": "主人",
+      "purpose": "A 层标准总览与人工导航入口",
+      "evidence": "BZ232 README 例外；A10 是当前唯一获准的人类总览入口",
+      "review_due": "2027-03-07",
+      "status": "approved"
+    },
+    {
+      "id": "README-EXTERNAL-RELEASE-ROOT",
+      "path_glob": "external://release-package/README.md",
+      "kind": "external-release",
+      "owner": "release_management",
+      "purpose": "客户端发布包的安装者入口与包身份说明",
+      "evidence": "BZ167 客户端包 C13 洁净性门禁要求发布包根包含 README.md",
+      "review_due": "2027-03-07",
+      "status": "approved"
+    },
+    {
+      "id": "README-EXTERNAL-PUBLIC-REPO",
+      "path_glob": "external://public-repo/README.md",
+      "kind": "external-public-repo",
+      "owner": "release_management",
+      "purpose": "GitHub/Gitee 公开仓库的外部用户首屏入口",
+      "evidence": "外部公开仓库的人类入口惯例",
+      "review_due": "2027-03-07",
+      "status": "approved"
+    },
+    {
+      "id": "README-EXTERNAL-TOOL-PACKAGE",
+      "path_glob": "external://package/README.md",
+      "kind": "external-tool-package",
+      "owner": "当前标准或工具负责人",
+      "purpose": "外部包管理器或插件平台硬性读取的包说明",
+      "evidence": "必须附具体工具文档或实测证据",
+      "review_due": "2027-03-07",
+      "status": "approved"
+    }
+  ]
+}

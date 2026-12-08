@@ -2,7 +2,8 @@
 Initialize-LoganClientStructure.ps1
 
 定位：Logan 客户端首次激活/升级后本地层架构初始化脚本。
-行为：按 A 层 BZ117/BZ123 层规范创建非 A 层的根 README、二级目录、二级 README 与关键导航/注册入口。
+行为：按 A 层 BZ117/BZ123/BZ232 层规范创建非 A 层目录与关键导航/注册入口。
+      K 层根目录和二级目录默认不创建 README；README 仅按 BZ232 受控例外存在。
       另：根 AGENTS.md 缺失时，从 A 层 `AGENTS-模板` 派生「待适配」客户端实例骨架（BZ213 MUST-02），
           由客户端 AI 后续完成适配；已存在则绝不覆盖。
 安全边界：只创建缺失项；不覆盖、不删除、不移动客户端已有业务数据；不写入密钥/token/auth.json。
@@ -18,7 +19,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$ScriptVersion = '1.22'
+$ScriptVersion = '1.24'
 $Now = Get-Date
 if (-not $LoganRoot) { $LoganRoot = (Get-Location).Path }
 $LoganRoot = [IO.Path]::GetFullPath($LoganRoot)
@@ -43,90 +44,6 @@ function Write-Utf8BomFileIfMissing {
     $normalized = $Content -replace "`r`n", "`n" -replace "`r", "`n" -replace "`n", "`r`n"
     [IO.File]::WriteAllText($Path, $normalized, [Text.UTF8Encoding]::new($true))
     return $true
-}
-
-function New-ReadmeContent {
-    param([object]$Spec)
-    $rows = ($Spec.Dirs | ForEach-Object { "| $_ | $($Spec.DirNotes[$_]) |" }) -join "`n"
-@"
----
-title: "$($Spec.Name) README"
-id: "$($Spec.Id)-readme"
-type: 层说明
-status: current
-version: "1.00"
-created: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-layer: "$($Spec.Name)"
-data_type: $($Spec.DataType)
-generated_by: SK221-Initialize-LoganClientStructure
----
-
-# $($Spec.Name)
-
-> 本文件由客户端结构初始化脚本生成。定位、边界与目录规则以 A-标准层 BZ117/BZ123 层规范为准。
-
-## 文件清单
-
-### 使命
-
-$($Spec.Mission)
-
-### 包含
-
-| 路径 | 说明 |
-|------|------|
-$rows
-
-### 排除
-
-- 不属于本层职责的数据。
-- 密钥、Token、密码明文。
-- 其他层的正式业务对象。
-
-### 关系
-
-- A-标准层 定义规范与模板。
-- 本层 README 和二级目录用于客户端本地业务/运行数据初始化，不随 A 层发布面反向覆盖。
-
-## 变更记录
-
-- v1.00 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端首次激活自动创建层 README 与文件清单。
-"@
-}
-
-function New-SubReadmeContent {
-    param([object]$Spec,[string]$DirName)
-@"
----
-title: "$DirName README"
-id: "$($Spec.Id)-$DirName-readme"
-type: 目录说明
-status: current
-version: "1.00"
-created: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-parent_layer: "$($Spec.Name)"
-data_type: $($Spec.DataType)
-generated_by: SK221-Initialize-LoganClientStructure
----
-
-# $DirName
-
-> 使命：$($Spec.DirNotes[$DirName])
-
-## 文件清单
-
-| 项 | 说明 |
-|----|------|
-| 包含 | 与本目录使命一致的文档、注册表、导航或对象容器。 |
-| 排除 | 其他层正式对象、密钥明文、无归属临时文件。 |
-| 关系 | 服从 $($Spec.Name) README 与 A 层对应层规范。 |
-
-## 变更记录
-
-- v1.00 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端首次激活自动创建目录说明。
-"@
 }
 
 function New-MarkdownTable {
@@ -249,12 +166,138 @@ function New-Spec {
     [pscustomobject]@{ Name=$Name; Id=$Id; DataType=$DataType; Mission=$Mission; Dirs=$Dirs; DirNotes=$DirNotes; KeyFiles=$KeyFiles }
 }
 
+function New-BZ229WorkbenchContent {
+    param(
+        [ValidateSet('item','topic')][string]$Scope,
+        [string]$ItemId,
+        [string]$ItemName,
+        [string]$TopicName,
+        [string]$TopicFolderName
+    )
+
+    $templatePath = Join-Path $LoganRoot 'A-标准层\A30-标准库\BZ123-层规范\层规范-K-事项层\MB109-事项容器模板\模板-紧凑\SX事项工作台.md'
+    if (-not (Test-Path -LiteralPath $templatePath -PathType Leaf)) {
+        throw "BZ229-v2 工作台模板不存在: $templatePath"
+    }
+    $text = [IO.File]::ReadAllText($templatePath, [Text.Encoding]::UTF8).TrimStart([char]0xFEFF)
+    $title = if ($Scope -eq 'item') { "$ItemId-$ItemName-事项工作台" } else { "$TopicFolderName-话题工作台" }
+    $text = $text.Replace('{{模板名称}}', $title)
+    $text = $text.Replace('{{模板ID}}', $title)
+    $text = $text.Replace('type: "模板文档"', 'type: "工作台"')
+    $text = $text.Replace('{{item|topic}}', $Scope)
+    $text = $text.Replace('{{SX{n}}}', $ItemId)
+    $text = $text.Replace('{{topic-id-or-null}}', $(if ($Scope -eq 'topic') { $TopicName } else { 'null' }))
+    $text = $text.Replace('"\{{draft/review/active/deprecated/archived/terminated}}"', '"active"')
+    $text = $text.Replace('{{draft/review/active/deprecated/archived/terminated}}', 'active')
+    $text = $text.Replace('{{pending/in_progress/paused/blocked/done/terminated}}', 'in_progress')
+    $text = $text.Replace('{{项目/事项/里程碑/工作包/领域}}', '事项')
+    $text = $text.Replace('{{high/medium/low}}', 'medium')
+    $text = $text.Replace('{{global/project/shared}}', 'global')
+    $text = $text.Replace('project_ids: []', 'project_ids: []')
+    $text = $text.Replace('relations: []', 'relations: []')
+    $text = $text.Replace('tags: []', 'tags: ["topic/客户端运行治理"]')
+    $text = $text.Replace('version: "1.0.1"', 'version: "1.00"')
+    $text = $text.Replace('created: "2026-12-02 21:53:17 +0800"', 'created: "' + $Now.ToString('yyyy-MM-dd HH:mm') + '"')
+    $text = $text.Replace('{{creator}}', 'Codex')
+    $text = $text.Replace('{{工作台标题}}', $title)
+    $text = $text.Replace('{{事项工作台 / 话题工作台}}', $(if ($Scope -eq 'item') { '事项工作台' } else { '话题工作台' }))
+    $text = $text.Replace('{{事项名称}}', $ItemName)
+    $text = $text.Replace('{{话题ID或—}}', $(if ($Scope -eq 'topic') { $TopicName } else { '—' }))
+    $text = $text.Replace('{{目标}}', '维护客户端结构化运行摘要、注册与必要快照')
+    $text = $text.Replace('{{state}}', '进行中')
+    $text = $text.Replace('{{摘要}}', '客户端冷启动已建立运行治理事项')
+    $text = $text.Replace('{{下一步}}', '按需登记运行摘要、审计引用和脚本')
+    $text = $text.Replace('{{负责人}}', '客户端 AI')
+    $text = $text.Replace('{{YYYY-MM-DD}}', $Now.ToString('yyyy-MM-dd'))
+    $text = $text.Replace('{{G01}}', 'G01')
+    $text = $text.Replace('{{主题}}', '运行治理')
+    $text = $text.Replace('{{综合结论}}', '运行资料由本事项统一承接')
+    $text = $text.Replace('{{为什么重要}}', '避免原生日志和业务事项混放')
+    $text = $text.Replace('{{话题工作台ID/明细ID/70文件链接}}', '本工作台')
+    $text = $text.Replace('{{current/stale/superseded}}', 'current')
+    $text = $text.Replace('{{来源链接}}', '本工作台')
+    $text = $text.Replace('{{范围}}', '结构化运行摘要、注册、脚本和必要审计快照')
+    $text = $text.Replace('{{来源}}', 'BZ167-版本管理标准 / BZ229-事项容器架构标准')
+    $text = $text.Replace('{{排除项}}', 'AI 原生日志全文、密钥与无归属业务文件')
+    $text = $text.Replace('{{RQ01}}', 'RQ01')
+    $text = $text.Replace('{{目标/规划/需求}}', '目标')
+    $text = $text.Replace('{{内容}}', '提供稳定的 runtime_management 本地落点')
+    $text = $text.Replace('{{candidate/active/deferred/rejected/promoted}}', 'active')
+    $text = $text.Replace('{{P0-P3}}', 'P0')
+    $text = $text.Replace('{{任务ID或—}}', 'T01')
+    $text = $text.Replace('{{T01}}', 'T01')
+    $text = $text.Replace('{{任务}}', '初始化运行治理面')
+    $text = $text.Replace('{{RQ/决策ID}}', 'RQ01')
+    $text = $text.Replace('{{pending/active/blocked/review/done/cancelled}}', 'active')
+    $text = $text.Replace('{{未开始/进行中/阻塞/待验收/完成/取消}}', '进行中')
+    $text = $text.Replace('{{证据链接}}', '本工作台')
+    $text = $text.Replace('{{BZ/LS/STD}}', 'BZ167')
+    $text = $text.Replace('{{名称}}', '版本管理标准')
+    $text = $text.Replace('{{规范文档/Skill/脚本/模板/Schema/配置/检查清单/其他}}', '规范文档')
+    $text = $text.Replace('{{global/local}}', 'global')
+    $text = $text.Replace('{{candidate/project-current/archived}}', 'project-current')
+    $text = $text.Replace('{{路径或资料登记键}}', 'BZ167-版本管理标准')
+    $text = $text.Replace('{{D-YYYYMMDD-01}}', 'D-' + $Now.ToString('yyyyMMdd') + '-01')
+    $text = $text.Replace('{{决策}}', '运行治理事项采用 BZ229-v2')
+    $text = $text.Replace('{{理由}}', '内部入口由工作台承担，不建立 README')
+    $text = $text.Replace('{{影响}}', '运行资料使用工作台、注册表和 70 话题结构')
+    $text = $text.Replace('{{YYYY-MM-DD HH:MM}}', $Now.ToString('yyyy-MM-dd HH:mm'))
+    $text = $text.Replace('{{事件}}', '客户端冷启动初始化')
+    $text = $text.Replace('{{产出}}', '事项工作台、文件库注册表和运行治理话题')
+    $text = $text.Replace('{{需求/任务/标准ID}}', 'RQ01 / T01 / BZ167')
+    $text = $text.Replace('{{tool/instance}}', 'obsidian/local-client')
+    $text = $text.Replace('{{session://{{tool}}/{{instance}}/{{session_id}}/{{turn_range}}}}', '—')
+    $text = $text.Replace('{{turn_ids}}', '—')
+    $text = $text.Replace('{{章节锚点}}', '§10')
+    $text = $text.Replace('{{live/exported/unavailable}}', 'live')
+    $text = $text.Replace('{{链接}}', '本工作台')
+    $text = $text.Replace('{{链接或—}}', $(if ($Scope -eq 'topic') { '本工作台' } else { '—' }))
+    $text = $text.Replace('{{创建时间}}', $Now.ToString('yyyy-MM-dd HH:mm'))
+    $text = [regex]::Replace($text, '(?m)^> 模板实例化时.*\r?\n?', '')
+    $text = [regex]::Replace($text, '\{\{[^{}]+\}\}', '待补充')
+    return $text
+}
+
+function New-BZ229RegistryContent {
+    param(
+        [string]$ItemId,
+        [string]$ItemName,
+        [string]$TopicGroup,
+        [string]$TopicFolderName
+    )
+
+    $templatePath = Join-Path $LoganRoot 'A-标准层\A30-标准库\BZ123-层规范\层规范-K-事项层\MB109-事项容器模板\模板-紧凑\SX文件库注册表.md'
+    if (-not (Test-Path -LiteralPath $templatePath -PathType Leaf)) {
+        throw "BZ229-v2 文件库注册表模板不存在: $templatePath"
+    }
+    $text = [IO.File]::ReadAllText($templatePath, [Text.Encoding]::UTF8).TrimStart([char]0xFEFF)
+    $title = "$ItemId-$ItemName-文件库注册表"
+    $text = $text.Replace('{{模板名称}}', $title)
+    $text = $text.Replace('{{模板ID}}', $title)
+    $text = $text.Replace('type: "模板文档"', 'type: "事项文件库注册表"')
+    $text = $text.Replace('{{SX{n}}}', $ItemId)
+    $text = $text.Replace('created: "2026-12-02 21:53:17 +0800"', 'created: "' + $Now.ToString('yyyy-MM-dd HH:mm') + '"')
+    $text = $text.Replace('{{creator}}', 'Codex')
+    $text = $text.Replace('{{事项名称}}', "$ItemId-$ItemName")
+    $text = $text.Replace('{{创建时间}}', $Now.ToString('yyyy-MM-dd HH:mm'))
+    $text = [regex]::Replace($text, '(?m)^> 模板实例化时.*\r?\n?', '')
+    $placeholder = '| {{YYMMDD-话题}} | {{文件名或子文件夹}} | {{来源}} | {{YYMMDD}} | {{YYYYMMDD-HHMMSS}} | {{#资料/类型}} | {{一至三句摘要}} | {{工作台#章节/ID}} | {{pending/active/missing/superseded/archived}} |'
+    $rows = @(
+        "| $TopicGroup | $TopicFolderName-话题工作台.md | 客户端冷启动 | $($Now.ToString('yyMMdd')) | $($Now.ToString('yyyyMMdd-HHmmss')) | #资料/运行治理 | 本话题入口与局部状态 | 事项工作台#12-关键入口 | active |",
+        "| $TopicGroup | active | 客户端冷启动 | $($Now.ToString('yyMMdd')) | $($Now.ToString('yyyyMMdd-HHmmss')) | #资料/运行治理 | 当前运行摘要与控制面 | 事项工作台#2-当前状态 | active |",
+        "| $TopicGroup | archive | 客户端冷启动 | $($Now.ToString('yyMMdd')) | $($Now.ToString('yyyyMMdd-HHmmss')) | #资料/归档 | 历史运行快照 | 事项工作台#10-推进记录 | active |"
+    ) -join "`n"
+    $text = $text.Replace($placeholder, $rows)
+    $text = [regex]::Replace($text, '\{\{[^{}]+\}\}', '待补充')
+    return $text
+}
+
 function Initialize-ClientRuntimeGovernance {
     param([string]$Root)
 
-    $defaultArea = Join-Path $Root 'K-事项层\K30-事项库'
-    if (-not (Test-Path -LiteralPath $defaultArea -PathType Container)) {
-        New-Item -ItemType Directory -Force -Path $defaultArea | Out-Null
+    $k30Root = Join-Path $Root 'K-事项层\K30-事项库'
+    if (-not (Test-Path -LiteralPath $k30Root -PathType Container)) {
+        New-Item -ItemType Directory -Force -Path $k30Root | Out-Null
         $script:createdDirs++
     }
 
@@ -264,171 +307,44 @@ function Initialize-ClientRuntimeGovernance {
     $nextNumber = if ($used.Count -gt 0) { ([Math]::Max(99, ($used | Measure-Object -Maximum).Maximum)) + 1 } else { 100 }
     $itemId = "SX$nextNumber"
     $itemName = '客户端运行治理'
-    $itemDir = Join-Path $defaultArea "$itemId-$itemName"
-    $itemRegistryPath = "K30-事项库/$itemId-$itemName"
+    $itemFolderName = "$itemId-$itemName"
+    $itemDir = Join-Path $k30Root $itemFolderName
+    $itemRegistryPath = "K30-事项库/$itemFolderName"
     $itemPathRel = "K-事项层/$itemRegistryPath"
-    foreach ($dir in @($itemDir, (Join-Path $itemDir "$itemId-导航"), (Join-Path $itemDir "$itemId-注册"), (Join-Path $itemDir "$itemId-文件库"), (Join-Path $itemDir "$itemId-文件库\运行面"), (Join-Path $itemDir "$itemId-文件库\运行面\active"), (Join-Path $itemDir "$itemId-文件库\运行面\active\注册"), (Join-Path $itemDir "$itemId-文件库\运行面\active\管理"), (Join-Path $itemDir "$itemId-文件库\运行面\active\管理\脚本"), (Join-Path $itemDir "$itemId-文件库\运行面\active\记录"), (Join-Path $itemDir "$itemId-文件库\运行面\archive"))) {
+    $topicName = '运行治理'
+    $topicGroup = "$($Now.ToString('yyMMdd'))-$topicName"
+    $topicFolderName = "$itemFolderName-$topicGroup"
+    $libraryRoot = Join-Path $itemDir "$itemFolderName-70-文件库"
+    $topicRoot = Join-Path $libraryRoot $topicFolderName
+
+    foreach ($dir in @(
+        $itemDir,
+        $libraryRoot,
+        $topicRoot,
+        (Join-Path $topicRoot 'active'),
+        (Join-Path $topicRoot 'active\注册'),
+        (Join-Path $topicRoot 'active\管理'),
+        (Join-Path $topicRoot 'active\管理\脚本'),
+        (Join-Path $topicRoot 'active\记录'),
+        (Join-Path $topicRoot 'archive')
+    )) {
         if (-not (Test-Path -LiteralPath $dir -PathType Container)) {
             New-Item -ItemType Directory -Force -Path $dir | Out-Null
             $script:createdDirs++
         }
     }
 
-    $mainDoc = @"
----
-title: "$itemId-$itemName"
-id: "$itemId"
-type: "事项"
-status: "进行中"
-version: "1.0.0"
-created: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-owner: "客户端主人"
-item_id: "$itemId"
-item_type: "事项"
-state: "进行中"
-doc_role: "记录"
-doc_status: "现行"
-related_standards:
-  - BZ117
-  - BZ186
-  - BZ187
-tags:
-  - topic/客户端运行治理
----
+    $itemWorkbenchPath = Join-Path $itemDir "$itemFolderName-事项工作台.md"
+    if (Write-Utf8BomFileIfMissing -Path $itemWorkbenchPath -Content (New-BZ229WorkbenchContent -Scope item -ItemId $itemId -ItemName $itemName -TopicName $topicName -TopicFolderName $topicFolderName)) { $script:createdFiles++ }
 
-# $itemId-$itemName
+    $fileRegistryPath = Join-Path $itemDir "$itemFolderName-文件库注册表.md"
+    if (Write-Utf8BomFileIfMissing -Path $fileRegistryPath -Content (New-BZ229RegistryContent -ItemId $itemId -ItemName $itemName -TopicGroup $topicGroup -TopicFolderName $topicFolderName)) { $script:createdFiles++ }
 
-> 客户端本地运行治理事项。承载结构化运行摘要、注册入口、必要审计快照和运行控制脚本；AI 原生会话、工具日志与原始记忆缓存仍留在各 AI 工具自身目录。
-
-## 关键入口
-
-- [[$itemId-导航/$itemId-导航]]
-- [[$itemId-注册/$itemId-对象登记]]
-- [[$itemId-文件库/README]]
-- [[$itemId-文件库/运行面/README]]
-
-## 变更记录
-
-- v1.0.0 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端冷启动自动创建运行治理事项。
-"@
-    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-$itemName.md") -Content $mainDoc) { $script:createdFiles++ }
-
-    $navDoc = @"
----
-title: "$itemId-导航"
-id: "$itemId-导航"
-type: "事项导航"
-status: "current"
-version: "1.00"
-created: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-item_id: "$itemId"
----
-
-# $itemId-导航
-
-- [[../$itemId-$itemName|事项主文档]]
-- [[../$itemId-注册/$itemId-对象登记|对象登记]]
-- [[../$itemId-文件库/运行面/README|运行面]]
-
-## 变更记录
-
-- v1.00 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端冷启动创建。
-"@
-    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-导航\$itemId-导航.md") -Content $navDoc) { $script:createdFiles++ }
-
-    $objectDoc = @"
----
-title: "$itemId-对象登记"
-id: "$itemId-对象登记"
-type: "对象登记"
-status: "current"
-version: "1.00"
-created: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-item_id: "$itemId"
----
-
-# $itemId-对象登记
-
-| 类型 | 稳定引用 | 状态 | 说明 |
-|---|---|---|---|
-| 运行面 | $itemPathRel/$itemId-文件库/运行面 | active | 客户端结构化运行摘要根 |
-
-## 变更记录
-
-- v1.00 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端冷启动创建。
-"@
-    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-注册\$itemId-对象登记.md") -Content $objectDoc) { $script:createdFiles++ }
-
-    $changeDoc = @"
----
-title: "$itemId-变更日志"
-id: "$itemId-变更日志"
-type: "事项变更日志"
-status: "current"
-version: "1.00"
-created: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-item_id: "$itemId"
----
-
-# $itemId-变更日志
-
-## 变更记录
-
-- v1.00 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端冷启动创建运行治理事项。
-"@
-    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-注册\$itemId-变更日志.md") -Content $changeDoc) { $script:createdFiles++ }
-
-    $fileLibDoc = @"
----
-title: "$itemId-文件库"
-id: "$itemId-文件库"
-type: "目录说明"
-status: "current"
-version: "1.00"
-created: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-item_id: "$itemId"
----
-
-# $itemId-文件库
-
-> 存放客户端运行治理事项的文件库内容。运行摘要位于 `运行面/active`，历史包位于 `运行面/archive`。
-
-## 变更记录
-
-- v1.00 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端冷启动创建。
-"@
-    if (Write-Utf8BomFileIfMissing -Path (Join-Path $itemDir "$itemId-文件库\README.md") -Content $fileLibDoc) { $script:createdFiles++ }
-
-    $runtimeDoc = @"
----
-title: "$itemId 运行面"
-id: "$itemId-runtime-surface"
-type: "目录说明"
-status: "current"
-version: "1.00"
-created: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
-item_id: "$itemId"
----
-
-# $itemId 运行面
-
-> 承载客户端结构化运行摘要、注册、脚本与必要审计快照。AI 原生会话、工具日志和原始记忆缓存不复制到这里。
-
-## 变更记录
-
-- v1.00 ($($Now.ToString('yyyy-MM-dd HH:mm'))): 客户端冷启动创建运行面骨架。
-"@
-    $runtimeReadme = Join-Path $itemDir "$itemId-文件库\运行面\README.md"
-    if (Write-Utf8BomFileIfMissing -Path $runtimeReadme -Content $runtimeDoc) { $script:createdFiles++ }
+    $topicWorkbenchPath = Join-Path $topicRoot "$topicFolderName-话题工作台.md"
+    if (Write-Utf8BomFileIfMissing -Path $topicWorkbenchPath -Content (New-BZ229WorkbenchContent -Scope topic -ItemId $itemId -ItemName $itemName -TopicName $topicName -TopicFolderName $topicFolderName)) { $script:createdFiles++ }
 
     if ($registryText -and $registryText -notmatch ('(?m)^\|\s*' + [regex]::Escape($itemId) + '\s*\|')) {
-        $row = "| $itemId | $itemName | active | 事项 | $($Now.ToString('yyyy-MM-dd')) | $itemRegistryPath | 客户端运行摘要、注册、脚本与必要快照 |"
+        $row = "| $itemId | $itemName | active | 事项 | $($Now.ToString('yyyy-MM-dd')) | $itemRegistryPath | BZ229-v2 客户端运行治理事项；运行资料位于 70-文件库运行治理话题 |"
         $updatedRegistry = $registryText -replace '(?m)(\r?\n)(## 使用说明)', ("`n$row`n`n`$2")
         $updatedRegistry = $updatedRegistry -replace '(?m)^version:\s*"?1\.00"?\s*$', 'version: "1.01"'
         $updatedRegistry = $updatedRegistry -replace '(?m)^updated:\s*"[^"]+"\s*$', ('updated: "' + $Now.ToString('yyyy-MM-dd HH:mm') + '"')
@@ -487,7 +403,7 @@ updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
 "@
     if (Write-Utf8BomFileIfMissing -Path $ledgerPath -Content $ledger) { $script:createdFiles++ }
 
-    $runtimeRel = "$itemPathRel/$itemId-文件库/运行面"
+    $runtimeRel = "$itemPathRel/$itemFolderName-70-文件库/$topicFolderName"
     $bindingPath = Join-Path $Root 'K-事项层\K20-事项注册\实例启动绑定.json'
     $binding = if (Test-Path -LiteralPath $bindingPath -PathType Leaf) {
         try { Get-Content -LiteralPath $bindingPath -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $null }
@@ -509,11 +425,11 @@ updated: "$($Now.ToString('yyyy-MM-dd HH:mm'))"
         }
     }
     if ($null -eq $binding.roles) { $binding | Add-Member -NotePropertyName roles -NotePropertyValue ([pscustomobject]@{}) -Force }
-    $sha = (Get-FileHash -LiteralPath $runtimeReadme -Algorithm SHA256).Hash.ToLowerInvariant()
+    $sha = (Get-FileHash -LiteralPath $topicWorkbenchPath -Algorithm SHA256).Hash.ToLowerInvariant()
     $role = [pscustomobject][ordered]@{
         semantic_name = '系统运行与日志治理'
         item_id = $itemId
-        path = "$runtimeRel/README.md"
+        path = "$runtimeRel/$topicFolderName-话题工作台.md"
         content_root = $runtimeRel
         sha256 = $sha
     }
@@ -533,13 +449,9 @@ $createdFiles = 0
 foreach ($spec in $specs) {
     $layerPath = Join-Path $LoganRoot $spec.Name
     if (-not (Test-Path -LiteralPath $layerPath -PathType Container)) { New-Item -ItemType Directory -Force -Path $layerPath | Out-Null; $createdDirs++ }
-    if (Write-Utf8BomFileIfMissing -Path (Join-Path $layerPath 'README.md') -Content (New-ReadmeContent -Spec $spec)) { $createdFiles++ }
     foreach ($dir in $spec.Dirs) {
         $dirPath = Join-Path $layerPath $dir
         if (-not (Test-Path -LiteralPath $dirPath -PathType Container)) { New-Item -ItemType Directory -Force -Path $dirPath | Out-Null; $createdDirs++ }
-        if (-not $SkipSecondLevelReadme) {
-            if (Write-Utf8BomFileIfMissing -Path (Join-Path $dirPath 'README.md') -Content (New-SubReadmeContent -Spec $spec -DirName $dir)) { $createdFiles++ }
-        }
     }
     foreach ($rel in $spec.KeyFiles) {
         $title = [IO.Path]::GetFileNameWithoutExtension($rel)
@@ -555,13 +467,11 @@ if ([string]::IsNullOrWhiteSpace($runtimeRel)) {
 
 # K 运行摘要面：由 runtime_management 角色解析，不建立 Logan 一级目录，也不进入 A 层发布面。
 if ($RuntimeRoot) {
-    $runtimeSpec = New-Spec 'runtime_management' 'logan-runtime' 'program' '承载结构化运行摘要、管理脚本和必要审计快照；不复制 AI 原生日志。' @('active','active\注册','active\管理','active\管理\脚本','active\记录') @{ 'active'='当前活跃运行摘要面'; 'active\注册'='运行与 KEDB 索引'; 'active\管理'='工具、脚本和受保护本地配置'; 'active\管理\脚本'='运行与发布管理脚本'; 'active\记录'='结构化摘要、审计引用与必要快照' } @()
     if (-not (Test-Path -LiteralPath $RuntimeRoot -PathType Container)) { New-Item -ItemType Directory -Force -Path $RuntimeRoot | Out-Null; $createdDirs++ }
-    foreach ($dir in $runtimeSpec.Dirs) {
+    foreach ($dir in @('active','active\注册','active\管理','active\管理\脚本','active\记录','archive')) {
         $dirPath = Join-Path $RuntimeRoot $dir
         if (-not (Test-Path -LiteralPath $dirPath -PathType Container)) { New-Item -ItemType Directory -Force -Path $dirPath | Out-Null; $createdDirs++ }
     }
-    if (Write-Utf8BomFileIfMissing -Path (Join-Path $RuntimeRoot 'README.md') -Content (New-ReadmeContent -Spec $runtimeSpec)) { $createdFiles++ }
 } else {
     Write-Warning 'runtime_management.content_root 未解析；跳过运行摘要面创建，不创建 Logan 库外日志目录'
 }

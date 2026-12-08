@@ -6,8 +6,9 @@ param(
     [switch]$SkipAcceptance
 )
 
+# README-POLICY-EXTERNAL: 客户端发布包根 README.md 是 BZ167/BZ232 允许的外部分发入口。
 $ErrorActionPreference = 'Stop'
-$ScriptVersion = '1.02'
+$ScriptVersion = '1.03'
 if ([string]::IsNullOrWhiteSpace($LoganRoot)) {
     $LoganRoot = if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) { 'D:\知识库\logan' } else { Join-Path $HOME '知识库/logan' }
 }

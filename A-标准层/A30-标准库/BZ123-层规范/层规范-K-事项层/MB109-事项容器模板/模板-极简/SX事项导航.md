@@ -5,7 +5,7 @@ profile: "logan/nav@1.0.0"
 id: "SX{n}-navigation"
 title: "SX{n}-导航"
 status: "retired"
-version: "0.1.1"
+version: "0.1.2"
 created: "{YYYY-MM-DDTHH:mm:ss}"
 updated: "{YYYY-MM-DDTHH:mm:ss}"
 creator: "{creator}"
@@ -17,7 +17,7 @@ nav_scope: "SX{n}"
 
 # SX{n}-导航
 
-> **已退役（2026-11-24）**：本模板不再用于新事项。请使用 BZ229 的 `10-主文档`、`30-待办任务`、`50-文件库注册表` 和 `60-文件库导航表`模板。
+> **已退役（2026-12-02）**：本模板不再用于新事项。BZ229-v2 新事项请使用“事项工作台 + 根级文件库注册表 + 70 话题文件夹/话题工作台”模板。
 
 - 主文档：[SX{n}-{事项名称}](SX{n}-{事项名称}.md)
 - 需求：[SX{n}-需求](SX{n}-需求.md)
@@ -33,4 +33,5 @@ nav_scope: "SX{n}"
 
 ## 变更记录
 
+- v0.1.2（2026-12-02）：标记为历史兼容模板，新事项不再引用。
 - v0.1.1 ({YYYY-MM-DD HH:MM}): 废止独立 `SX-记忆.md` 链接，事项记忆入口改指 `10-主文档`。

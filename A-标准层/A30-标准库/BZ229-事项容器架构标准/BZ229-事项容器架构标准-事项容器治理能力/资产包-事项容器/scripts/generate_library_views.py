@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate BZ229 file-library navigation views from the 50 registry."""
+"""Generate optional BZ229 file-library views from a v2 or legacy v1 registry."""
 
 from __future__ import annotations
 
@@ -43,18 +43,25 @@ def facet_value(row: dict[str, str], facet: str) -> list[str]:
 
 
 def bullet(row: dict[str, str], item_root: Path, view_dir: Path) -> str:
-    group = display_name(row["资料组"])
+    group = display_name(row.get("话题文件夹") or row.get("资料组") or "")
     obj = display_name(row["资料对象"])
     target = item_root / f"{item_root.name}-70-文件库" / f"{item_root.name}-{group}" / obj
     relative = Path(os.path.relpath(target, start=view_dir.parent))
     source = display_name(row["来源"]) or "未提供"
     summary = row["摘要"].strip() or "无摘要"
-    related = row["关联文档"].strip() or "未关联"
+    related = (row.get("关联章节") or row.get("关联文档") or "").strip() or "未关联"
     status = row["状态"].strip("`") or "unknown"
     return f"- [{obj}](<{relative.as_posix()}>) · {source} · {row['内容日期']} · {status} · {summary} · 关联 {related}"
 
 
-def write_view(path: Path, title: str, rows: list[dict[str, str]], facet: str, item_root: Path) -> None:
+def write_view(
+    path: Path,
+    title: str,
+    rows: list[dict[str, str]],
+    facet: str,
+    item_root: Path,
+    registry_label: str,
+) -> None:
     grouped: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in rows:
         if row["状态"].strip("`") not in {"active", "pending"}:
@@ -65,7 +72,7 @@ def write_view(path: Path, title: str, rows: list[dict[str, str]], facet: str, i
     lines = [
         f"# {title}",
         "",
-        "> 自动生成，请勿手工维护。事实源为 `50-文件库注册表`。",
+        f"> 自动生成，请勿手工维护。事实源为 `{registry_label}`。",
         "",
     ]
     if not grouped:
@@ -86,19 +93,43 @@ def main() -> int:
     args = parser.parse_args()
 
     item_root = args.item_root.resolve()
-    registry_path = item_root / f"{item_root.name}-50-文件库注册表" / f"{item_root.name}-50-文件库注册表.md"
+    compact_registry = item_root / f"{item_root.name}-文件库注册表.md"
+    legacy_registry = (
+        item_root
+        / f"{item_root.name}-50-文件库注册表"
+        / f"{item_root.name}-50-文件库注册表.md"
+    )
+    registry_path = compact_registry if compact_registry.is_file() else legacy_registry
     if not registry_path.is_file():
         raise SystemExit(f"BLOCKED: registry not found: {registry_path}")
     rows, errors = parse_registry(registry_path)
     if errors:
         raise SystemExit("BLOCKED: " + "; ".join(errors))
 
-    output_dir = (args.output_dir or item_root / f"{item_root.name}-60-文件库导航表").resolve()
+    if args.output_dir is not None:
+        output_dir = args.output_dir.resolve()
+    elif registry_path == legacy_registry:
+        output_dir = (item_root / f"{item_root.name}-60-文件库导航表").resolve()
+    else:
+        raise SystemExit(
+            "BLOCKED: BZ229-v2 does not embed a navigation directory; "
+            "pass --output-dir for an optional external view"
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
+    registry_label = (
+        "根级文件库注册表" if registry_path == compact_registry else "50-文件库注册表"
+    )
     outputs = []
     for suffix, facet in VIEWS.items():
         path = output_dir / f"{item_root.name}-60-{suffix}.md"
-        write_view(path, f"{item_root.name}-60-{suffix}", rows, facet, item_root)
+        write_view(
+            path,
+            f"{item_root.name}-60-{suffix}",
+            rows,
+            facet,
+            item_root,
+            registry_label,
+        )
         outputs.append(str(path))
 
     index_path = output_dir / f"{item_root.name}-60-文件库导航.md"
